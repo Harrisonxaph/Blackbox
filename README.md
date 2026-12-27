@@ -16,4 +16,12 @@ Load online once and let the service worker finish caching. Reopen the same URL 
 
 ## Scope
 
-M0 and M1 only. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison. No general Python runtime, training, telemetry or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
+M0 through M2. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, or one score comparison in M2. No general Python runtime, training, telemetry or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
+
+## M2 · False Alarm
+
+Open **Case Library → Start False Alarm**. The first two case numbers already belong to The Miscount and its football transfer exercise, so False Alarm is Case 003. Starting archives the current attempt.
+
+Trace Kestrel's decision at exactly 60 points, count two types of mistake and write a Boolean expression that passes unfamiliar boundary checks. Use Model Inspector to compare three thresholds with fixed validation scores. Explain why equal error rates can have different consequences.
+
+[Desktop](docs/rover1440.png) · [Phone](docs/rover390.png) · [Cost comparison](docs/costs390.png)

@@ -21,3 +21,5 @@
 |PyTorch|Tensor.backward propagates loss derivatives by the chain rule into gradients.|Numerical instability and runtime weight.|
 |SHAP|Explainer maps a predictor and reference data to feature contributions relative to a baseline.|Background choice matters. No causality.|
 |MLflow|Optional log_metric records a scalar and step for version comparison without changing the value.|Requires tracking infrastructure and privacy review.|
+
+M2 uses standard Python comparisons and Boolean logic in alarm.py to record software controls and validation totals. The browser independently computes the decisions, score bars, error counts and costs. The four-line debugger is simulated. No training or probability estimation takes place.

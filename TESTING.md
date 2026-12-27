@@ -7,3 +7,9 @@ For browser verification run `npm ci`, `npx playwright install --with-deps chrom
 The browser walkthrough checks horizontal overflow at 375, 390, 430, 768, 820, 1024 and 1440 pixels on the desk and workshop, plus an 844 by 390 desk. It checks reduced motion, keyboard activation, seven lessons, manual evidence, a controlled change, replay controls, breakpoints, first divergence, hints, reveal, bad and good edits, completion, reload, reset, backup round trip, transfer and offline reload. Chromium runs axe on the desk, debugger and workshop.
 
 Before release, test real Safari storage eviction, VoiceOver reading order and live updates, external keyboard navigation and rotation during replay. Review instruction clarity with a beginner. Check that the learner can explain why fixing the evaluator leaves the guesses untouched. Automated checks cannot determine this.
+
+## M2 additions
+
+Regenerate with `python alarm.py` and inspect public/rover.json. The combined suite now has six unittest and six Node checks. It compares all four configurations to CPython, verifies the tie, rejects invalid data and misleading edits, and checks both operand orders across all integer score and threshold pairs in 0–100.
+
+The browser walkthrough continues offline after M1. Check M2 counts, trace, repair, higher-cost rejection, completion, reload, reveal reset and free experiment mode. The same viewport checks cover the rover desk and cost view. Two additional Chromium axe scans cover those pages. Screenshots include scripted example notes.

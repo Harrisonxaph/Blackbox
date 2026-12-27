@@ -8,3 +8,7 @@
 6. Write an explanation and limitation. Completion requires correct verdicts and percentage, trace engagement, notes and a passing current edit. Written answers require human review. Archive and replay or transfer to a football evaluator that compares a list with itself.
 
 All examples are synthetic. A human label could be wrong. Independent review can distinguish that from an evaluator error. No sample establishes generalisation.
+
+## Case 003 · False Alarm
+
+Kestrel drives past a hazard at 60 despite a rule requiring a stop. Count errors under the strict original comparison, predict its output, step to the tie, diagnose the operator and test an edited expression at new limits. Use the required inclusive rule for controlled threshold trials independent of the edit. Log 40, 60 and 80 before recording the least costly choice. Review the explanation separately. Boundary tests verify software, while validation observations compare settings. Neither estimates performance on a final test set.

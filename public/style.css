@@ -623,3 +623,60 @@ summary {
     font-size: 11px;
   }
 }
+.hero.rover {
+  background:
+    linear-gradient(90deg, #18141d 38%, transparent 68%),
+    url(rover.svg) right bottom / auto 100% no-repeat,
+    #241823;
+  border-color: #603d38;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 15px/1.5 var(--mono);
+  text-align: left;
+}
+caption {
+  text-align: left;
+  color: var(--muted);
+  padding: 16px 0;
+}
+th,
+td {
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.meter {
+  display: block;
+  width: clamp(54px, 15vw, 220px);
+  background: linear-gradient(
+    90deg,
+    #195262 var(--points),
+    #212935 var(--points)
+  );
+  padding: 4px 8px;
+}
+@media (max-width: 850px) {
+  .hero.rover {
+    background-size:
+      auto,
+      65% auto,
+      auto;
+  }
+}
+@media (max-width: 560px) {
+  .hero.rover {
+    background:
+      linear-gradient(0deg, #18141d 51%, transparent 72%),
+      url(rover.svg) center top / 100% auto no-repeat,
+      #241823;
+    padding-top: 51%;
+  }
+  table {
+    font-size: 12px;
+  }
+  th,
+  td {
+    padding: 9px 2px;
+  }
+}
