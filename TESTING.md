@@ -51,3 +51,7 @@ The browser walkthrough exercises all six input probes, calculation feedback, th
 ## M8 additions
 
 Run python clue.py with scikit-learn 1.8.0 and NumPy 2.3.5. Compare the committed fixture and run npm test. Four new Python tests skip without scikit-learn. Check preservation of the untouched column and the shuffled multiset, repeated score drops, input guards, all three fits and both validation panels. Node tests check replay, selection syntax, attempt integrity and arithmetic. The offline browser sequence exercises both feature logs, incorrect and corrected answers, repair rejection, edited trace, completion, reload and reveal reset. Check kart and shuffle layouts at all existing widths and scan both with axe.
+
+## M9 additions
+
+Run python flare.py and compare public/flare.json. Run npm test. Compare individual signed and squared contributions exactly and aggregated floating-point means within 1e-12 across Python and JavaScript. Check bin endpoints, empty groups, malformed pairs, invalid labels, missing-rate fallback and fitting independence. Verify that final results require both validation logs and a prediction. Browser checks cover probability rejection, hand arithmetic, both traces, failed and successful edits, final lock, offline reload and reset. Scan the solar desk and reliability page at the existing widths and with Chromium axe.

@@ -1,6 +1,6 @@
 # Build 07 review
 
-M0 through M8 implemented. M9–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
+M0 through M9 implemented. M10–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
 
 - Beginner and educational review found a need for a distinct transfer defect. The football case now compares a prediction with itself. Foundation examples remain available. No learner study conducted.
 - Engineering, mathematical and scientific review confirmed first divergence at index 2, unchanged inputs, 3 of 5 correct, 2 misses and 60%. Only deterministic synthetic examples are used. Invalid samples stop before scoring.
@@ -58,4 +58,10 @@ Case 009 traces a seeded scikit-learn tree, compares repeated shuffles and tests
 
 29 Python and 32 JavaScript tests passed. Chromium and WebKit completed the offline walkthrough. All 17 Chromium axe scans reported no violations. Desktop and phone screenshot review caught wrapping on the chart. Adjusted point labels and repeated the M8 checks in both engines. Physical iOS, VoiceOver and learner trials remain open.
 
-Next planned milestone is M9 The Confident Liar.
+## M9 The Confident Liar
+
+Case 010 exposes cancellation in a signed solar forecast score. The learner traces a miss, computes frequencies and a paired Brier score, repairs the loss and compares a fixed calibration lookup with the original forecasts. Validation improves from 0.195 to 0.185 while final Brier worsens from 0.165 to 0.175. The final breakdown supports manual verification.
+
+33 Python and 36 JavaScript tests passed. Counts and individual losses agree exactly. Mean comparisons allow floating-point differences below 1e-12. Chromium and WebKit passed the offline walkthrough. All 19 Chromium axe scans reported no violations. Inspected desktop and phone screenshots and reran M9 in both engines with the final breakdown. Physical iOS, VoiceOver and learner trials remain open.
+
+Next planned milestone is M10 The Changing World.

@@ -42,3 +42,7 @@ Log the original configuration, conversion alone, conversion with ordering, and 
 ## Case 009 · The Wrong Clue
 
 A fictional kart crew suspects a beacon causes skids. Predict the sensitive feature, trace the original on reversed lights and diagnose its decision. Log five shuffles for each feature. Compute the beacon mean and range. Remove one column, refit on the same practice data and require at least eight correct on each panel. Explain the trade-off and propose a simulator control. The reversed panel is a paired stress test, never a final evaluation.
+
+## Case 010 · The Confident Liar
+
+Trace window 11 after predicting its printed contribution. Diagnose the zero signed mean. Test a squared penalty on the individual losses, inspect empty and occupied bins and log raw and adjusted scores. A written prediction precedes release of the final comparison. The prediction and scoring line then lock for the attempt. Explain why the two comparisons differ. Practice keeps final results closed.
