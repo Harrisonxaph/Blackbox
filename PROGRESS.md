@@ -1,6 +1,6 @@
 # Build 07 review
 
-M0 through M3 implemented. M4–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
+M0 through M4 implemented. M5–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
 
 - Beginner and educational review found a need for a distinct transfer defect. The football case now compares a prediction with itself. Foundation examples remain available. No learner study conducted.
 - Engineering, mathematical and scientific review confirmed first divergence at index 2, unchanged inputs, 3 of 5 correct, 2 misses and 60%. Only deterministic synthetic examples are used. Invalid samples stop before scoring.
@@ -20,4 +20,12 @@ Six Python and six JavaScript tests passed. Chromium and WebKit completed the ex
 
 Evidence Matrix is Case 004. The case teaches dictionary keys and missing-key behavior before a nested count. The first wrong update occurs at index 1. Independent checks reconcile all eight observations and the margins. The optional recording filter ties each cell and margin back to specific examples. The controlled change holds the actual label fixed. No training or inference took place.
 
-Nine Python and ten JavaScript tests passed. Chromium and WebKit completed the extended walkthrough, including M3 offline, failed repair rejection, progress reload and reveal reset. Seven Chromium axe scans reported no violations. Reviewed rendered phone and desktop screenshots including repair comparisons. The case reuses attempt storage and playback controls without adding dependencies. Physical devices, screen readers and human review of explanations remain outstanding. M4 The Forgotten Minority is next.
+Nine Python and ten JavaScript tests passed. Chromium and WebKit completed the extended walkthrough, including M3 offline, failed repair rejection, progress reload and reveal reset. Seven Chromium axe scans reported no violations. Reviewed rendered phone and desktop screenshots including repair comparisons. The case reuses attempt storage and playback controls without adding dependencies. Physical devices, screen readers and human review of explanations remain outstanding. M4 is recorded below.
+
+## M4 review
+
+Case 005 separates an accurate but misleading majority score from a faulty Python recall function. The interactive imbalance exercise holds missed climbers fixed while adding easy examples. The trace exposes parameter binding, early return, caller assignment and printing. The mission requires prioritising recall under an explicit alert budget. All data are synthetic.
+
+Thirteen Python and fifteen JavaScript tests passed. scikit-learn 1.8.0 agreed on all four metrics across 67 inputs, including the three detector runs. Both Chromium and WebKit passed the full walkthrough including offline M4. Nine Chromium axe scans reported no violations. Inspected phone and desktop screenshots and adjusted contrast behind the desk text. The case registry shares replay and progress behavior across cases. No runtime dependencies added.
+
+Remaining limits include browser emulation, no physical iOS or screen reader checks, restricted assignment syntax and human assessment of written explanations. M5 The Memoriser is next.

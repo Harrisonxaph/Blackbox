@@ -10,7 +10,7 @@ Version 1 localStorage key bb07 contains speed, active case and archived attempt
 
 ## Extension seams
 
-Extend step records with dictionary keys, function arguments, return values and exceptions when M3–4 introduce them. Add evidence producers with provenance, input contracts and plain-language readers for matrices, curves, residuals, feature distributions, calibration, gradients, attributions and version histories in their respective milestones. Require explicit invalid states. No later model features are active.
+M3 and M4 expose dictionary keys, function arguments and return values in their own trace adapters. Add evidence producers with provenance, input contracts and plain-language readers for matrices, curves, residuals, feature distributions, calibration, gradients, attributions and version histories in their respective milestones. Require explicit invalid states. No later model features are active.
 
 ## False Alarm
 
@@ -25,3 +25,11 @@ matrix.py produces public/matrix.json with deterministic synthetic lists, CPytho
 The learner parser accepts exactly two keys selected from truth, guess, 0 and 1 followed by an assignment or addition of one digit. It evaluates key values and updates counts locally. Live cell filters compute membership directly from raw pairs. Prefix checks compare every cell against Python after every incident update. Invalid samples go through a common guard independently of the learner instruction.
 
 Attempt index 3 uses version 1 notes, test history, trace state, assistance and flipped indexes. Restore rejects invalid indexes, inconsistent edits and out-of-range replay positions. Recompute completion before display. Cache v3 includes the module, fixture and original SVG.
+
+## M4 · Rescue functions
+
+minority.py produces public/minority.json from synthetic binary lists, including counts, metrics, faulty function output and independent recall controls. Input pairs are checked before scoring. The optional cross_check function compares handwritten calculations with scikit-learn during development.
+
+public/minority.js computes browser metrics independently. Its parser accepts an assignment to total with two count names or digits joined by addition. A seven-step simulation separates definition, argument binding, assignment, branching, return, caller assignment and printing. The call line appears twice for teaching. This is a semantic simulation rather than a CPython event recording. Tests compare results and control branches. The trace stores local arguments only while the call is active.
+
+The case registry supplies each later case's engine, page and title. Case index 4 retains the version 1 backup format, validating the trace sample, class mix, edit, trial indexes and step before restoring completion. The mix experiment leaves assessment inputs untouched. Cache v4 adds the module, fixture and drone illustration.

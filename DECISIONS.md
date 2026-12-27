@@ -9,3 +9,5 @@
 M2 uses integer points rather than probabilities to keep the investigation focused on a precise boundary. A fixed synthetic validation sample and three allowed settings make costs auditable by hand. Keep the decision implementation separate from policy selection so a broken comparison cannot silently alter a threshold trial.
 
 M3 uses unequal error counts deliberately. A symmetric matrix could hide a transpose even when inspecting all four final values. Check the full prefix history as well, since opposite mistakes can cancel later. A single signature for the labelling convention keeps row and column comparisons explicit. Defer imbalanced classification metrics to M4.
+
+M4 keeps the denominator guard outside the editable line so a beginner can isolate the population being counted. Checking only the returned value could accept an incorrect divisor when the numerator is zero. Compare both. Undefined ratios use Python None and JSON null. A development-only scikit-learn comparison checks the convention without a runtime download.

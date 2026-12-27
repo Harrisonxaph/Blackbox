@@ -7,3 +7,13 @@ For M1 the numerator counts equal labels at aligned indexes and the denominator 
 M2 uses false alarms plus missed hazards divided by the number of runs. Both error types contribute equally to error rate. A separate fictional cost assigns one unit per false alarm and three per miss. At thresholds 60 and 80, two errors in ten give the same 20% rate but different costs of 4 and 6. These costs express a policy choice. The three validation trials establish no universal optimum.
 
 For M3 rows are actual labels and columns are predictions. The noise row has 3 true negatives and 1 false positive. The signal row has 2 false negatives and 2 true positives. Row sums are 4 and 4. Column sums are 5 and 3. Each direction adds to 8. The 5 diagonal agreements and 3 errors survive transposition. The types of error exchange places. State the orientation before interpreting any matrix. A missing class keeps its zero row or column. No loss or cost follows without a stated policy.
+
+For M4 the positive class is an occupied sector. Precision divides hits by alerts. Recall divides hits by occupied sectors. F1 divides twice the hits by the sum of those two denominators. Use None for each undefined ratio and display Undefined. No alerts with actual positives gives undefined precision, zero recall and zero F1. With neither alerts nor positives all three are undefined. Reject empty, mismatched and nonbinary evidence before counting. Round percentages only for presentation and accept Scout F1 rounded to one decimal place.
+
+|Detector|Accuracy|Precision|Recall|F1|Alerts|
+|---|---:|---:|---:|---:|---:|
+|Quiet|90%|Undefined|0%|0%|0|
+|Scout|95%|100%|50%|66.7%|1|
+|Sweep|85%|40%|100%|57.1%|5|
+
+The highest accuracy and F1 belong to Scout. Sweep finds both people within the stated budget. No single score establishes safety or the cost of a miss.
