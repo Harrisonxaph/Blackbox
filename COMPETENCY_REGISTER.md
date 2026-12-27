@@ -1,0 +1,7 @@
+# Competency register
+
+Record evidence separately per attempt for A Python programming, B mathematics and statistics, C AI engineering and D debugging and investigation. Use 0 unfamiliar, 1 recognition, 2 understanding, 3 prediction, 4 application, 5 diagnosis, 6 independent implementation and 7 transfer.
+
+Viewing and predictions are retained as activity. No multiple-choice tests are used. A verified loop edit records A4. A correct numeric percentage records B4. Correct row comparisons record C2. Trace engagement with a verified edit records D4. Missing evidence defaults to 0 and does not diagnose ability. Record mode, hints, reference access and submitted bodies. A free experiment contributes no levels.
+
+These provisional indicators measure observable actions. A scoped edit does not establish independent implementation. Read the diagnosis, reasoning and explanation separately. For level 5 require an explanation of the first invalid change and an alternative test. For 6 require a fresh unaided implementation. For 7 require justified application in unfamiliar conditions. Review the football attempt manually. No automatic award of those levels.

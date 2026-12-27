@@ -1,0 +1,14 @@
+{
+  "name": "black-box-academy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "python -m unittest discover tests && node tests/engine.test.js",
+    "browser": "node tests/browser.cjs",
+    "start": "python -m http.server 8100 -b 127.0.0.1 -d public"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "@axe-core/playwright": "4.14.1"
+  }
+}

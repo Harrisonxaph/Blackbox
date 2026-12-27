@@ -1,0 +1,152 @@
+const { chromium, webkit } = require("playwright");
+const AxeBuilder = require("@axe-core/playwright").default;
+const assert = require("node:assert/strict");
+const ref = require("../public/data.json")
+  .reference.split("\n")
+  .slice(2, 4)
+  .join("\n");
+async function run(engine, executablePath) {
+  const b = await engine.launch({ executablePath });
+  try {
+    const ctx = await b.newContext({ reducedMotion: "reduce" });
+    const p = await ctx.newPage();
+    const errors = [];
+    p.on("pageerror", (e) => errors.push(e.message));
+    p.setDefaultTimeout(4500);
+    await p.goto("http://127.0.0.1:8100/");
+    const click = (a) => p.locator('[data-action="' + a + '"]').click();
+    const go = async (k) => {
+      if (await p.isVisible("#menu")) await p.click("#menu");
+      await p.locator('nav [data-go="' + k + '"]').click();
+    };
+    const note = (k, v) => p.fill('[data-note="' + k + '"]', v);
+    const content = () => p.innerText("main");
+    await p.waitForSelector(".hero");
+    assert.equal(
+      await p
+        .locator(".primary")
+        .evaluate((el) => getComputedStyle(el).transitionDuration),
+      "0s",
+    );
+    for (const width of [375, 390, 430, 768, 820, 1024, 1440, 844]) {
+      await p.setViewportSize({ width, height: width === 844 ? 390 : 980 });
+      assert.ok(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        "desk " + width,
+      );
+      if (engine === chromium && [390, 1440].includes(width))
+        await p.screenshot({ path: "docs/" + width + ".png", fullPage: true });
+    }
+    await p.setViewportSize({ width: 390, height: 844 });
+    async function audit() {
+      if (engine !== chromium) return;
+      const report = await new AxeBuilder({ page: p }).analyze();
+      assert.deepEqual(
+        report.violations.map((v) => v.id),
+        [],
+      );
+    }
+    await audit();
+    await p.focus(".primary");
+    await p.keyboard.press("Enter");
+    await p.waitForSelector("[data-action=next]");
+    for (let i = 0; i < 6; i++) await click("next");
+    await p.click("main .primary");
+    for (const [i, v] of ["Match", "Match", "Miss", "Match", "Miss"].entries())
+      await p.selectOption('[data-mark="' + i + '"]', v);
+    await click("check");
+    assert.match(await content(), /All verdicts/);
+    await note("percent", "60");
+    await click("flip2");
+    await p.click("main .primary");
+    await note("prediction", "1.0");
+    await note("hypothesis", "counter");
+    await click("line3");
+    await p.selectOption("#speed", "400");
+    await click("run");
+    await p.waitForFunction(
+      () => document.querySelector("[data-action=run]").textContent === "Run",
+    );
+    assert.match(await content(), /Step 3 /);
+    await click("back");
+    await click("step");
+    await click("line3");
+    await click("run");
+    await click("run");
+    await click("restart");
+    for (let j = 0; j < 6; j++) await click("step");
+    assert.match(await content(), /First divergence/);
+    await audit();
+    await go("Repair");
+    await click("verify");
+    assert.match(await content(), /failed checks/);
+    for (let i = 0; i < 3; i++) {
+      await click("hint");
+      assert.doesNotMatch(await content(), /CPython reference/);
+    }
+    await click("hint");
+    assert.match(await content(), /CPython reference/);
+    await p.fill("#body", ref);
+    await click("verify");
+    assert.match(await content(), /Verified on/);
+    await note("diagnosis", "incremented on misses");
+    await note("explanation", "The guesses stayed fixed.");
+    await click("close");
+    assert.match(await content(), /Case saved/);
+    await audit();
+    for (const width of [375, 390, 430, 768, 820, 1024, 1440]) {
+      await p.setViewportSize({ width, height: 820 });
+      assert.ok(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        "repair " + width,
+      );
+    }
+    await p.reload();
+    await p.waitForSelector("#body");
+    assert.equal(await p.inputValue("#body"), ref);
+    await p.click("#settings");
+    const dl = p.waitForEvent("download");
+    await click("export");
+    const file = await (await dl).path();
+    await click("reset");
+    await go("Repair");
+    assert.doesNotMatch(await content(), /CPython reference/);
+    assert.notEqual(await p.inputValue("#body"), ref);
+    await p.click("#settings");
+    p.once("dialog", (d) => d.accept());
+    await p.setInputFiles("#import", file);
+    await p.waitForFunction(() => JSON.parse(localStorage.bb07).current.done);
+    await go("Challenges");
+    await click("transfer");
+    await go("Repair");
+    assert.doesNotMatch(await content(), /CPython reference/);
+    await click("verify");
+    assert.match(await content(), /failed checks/);
+    await p.fill("#body", ref);
+    await click("verify");
+    assert.match(await content(), /Verified on/);
+    await p.fill("#body", "    correct = 3");
+    await click("verify");
+    assert.doesNotMatch(await content(), /Verified on/);
+    await p.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    await ctx.setOffline(true);
+    await p.reload();
+    await p.waitForSelector("#body");
+    assert.equal(await p.inputValue("#body"), "    correct = 3");
+    assert.deepEqual(errors, []);
+    console.log(engine.name(), "passed");
+  } finally {
+    await b.close();
+  }
+}
+(async () => {
+  await run(chromium, process.env.CHROMIUM);
+  await run(webkit, process.env.WEBKIT);
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});
