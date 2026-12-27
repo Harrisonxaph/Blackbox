@@ -1,6 +1,6 @@
 # Build 07 review
 
-M0 through M11 implemented. M12–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
+M0 through M12 implemented. M13–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
 
 - Beginner and educational review found a need for a distinct transfer defect. The football case now compares a prediction with itself. Foundation examples remain available. No learner study conducted.
 - Engineering, mathematical and scientific review confirmed first divergence at index 2, unchanged inputs, 3 of 5 correct, 2 misses and 60%. Only deterministic synthetic examples are used. Invalid samples stop before scoring.
@@ -76,4 +76,10 @@ Case 012 contrasts a sign error with instability during correct SGD. The hand-ca
 
 41 Python and 44 JavaScript tests passed with CPU PyTorch 2.16.0. Chromium and WebKit completed the full offline walkthrough and targeted checks of the training chart and activation history. All 23 Chromium axe scans reported no violations. Inspected phone and desktop screenshots. Physical iOS, VoiceOver and learner trials remain open. The browser replays recorded training and evaluates the scalar edit locally.
 
-Next planned milestone is M12 Inside the Black Box.
+## M12 Inside the Black Box
+
+Case 013 audits a polar drone energy explanation. The panel reports 26 Wh after discarding the sign of a negative contribution. Signed terms recover 22 Wh. Changing reference groups changes the attribution without changing that prediction. Removing one pack reduces the estimate to 18 Wh. The investigation separates model behaviour from physical causation.
+
+45 Python and 48 JavaScript tests passed with SHAP 0.54.1. Chromium and WebKit completed the full offline walkthrough and targeted checks of both feature orders. All 25 Chromium axe scans reported no violations. Inspected phone and desktop screenshots. Physical iOS, VoiceOver and learner trials remain open. The browser computes the independent linear case locally using a fixed synthetic model.
+
+Next planned milestone is M13 The Regression.

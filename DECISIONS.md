@@ -25,3 +25,5 @@ M9 keeps all forecast probabilities above 50% in the main case so event probabil
 M10 uses groups of five to keep the arithmetic hand-checkable. Two controlled changes each produce 85% accuracy, so the learner needs the conditional rates to distinguish them. Simulated inspections arrive in a biased order. Only complete weeks enter performance alerts. This simple policy can delay detection, so real operations would also need a check on overdue labels.
 
 M11 separates an uphill programming error from instability with correct SGD. The third hidden bias is deliberately negative so one ReLU stays inactive on these inputs. The extreme rate is a numerical guard demonstration. A short full-batch run is reproducible and small enough for offline inspection. It cannot establish an optimal learning rate.
+
+M12 uses a declared additive energy rule instead of fitting a predictor. Two features let learners enumerate both Shapley orders. Independent masking gives an exact small calculation but breaks correlations. Contrasting explicit backgrounds shows sensitivity without changing model weights. These are synthetic predictions with no empirical performance claim.

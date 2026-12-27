@@ -37,3 +37,5 @@ M9 separates one surprising event from evidence about a group. Start with two eq
 M10 introduces distributions as counts of calm and rough readings. Keep the warning rule fixed and separate the monitoring bug, changing input mix and changing outcome relationship. Use the same score from different scenarios to motivate further evidence. Ask the learner to choose a trigger, explain a false alarm and design a check.
 
 M11 begins with a single position dial and a bowl of squared losses. Predict the opposite-direction case before inspecting automatic differentiation. Trace one update and test an edit against independent starting positions. Then change only the learning rate, inspect every unit over time and justify a further controlled experiment.
+
+M12 builds from a typical prediction and signed adjustments to mean absolute feature contributions. A plausible global ranking can be misleading on one flight. Learners diagnose a sign error and distinguish changing a comparison group from changing a feasible model input.

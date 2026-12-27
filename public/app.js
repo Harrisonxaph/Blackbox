@@ -1,3 +1,4 @@
+import * as attribution from "./attribution.js";
 import * as brain from "./brain.js";
 import * as drift from "./drift.js";
 import * as flare from "./flare.js";
@@ -56,6 +57,12 @@ const pages = {
   Settings: "Settings",
 };
 const casesById = {
+  12: {
+    title: "013 · Inside the Black Box",
+    engine: attribution,
+    page: attribution.page,
+    prefix: "attr",
+  },
   11: {
     title: "012 · The Unstable Brain",
     engine: brain,
@@ -151,7 +158,7 @@ function read(raw) {
           Array.isArray(c[k]) !== Array.isArray(template[k]),
       ) ||
       !Object.hasOwn(pages, c.page) ||
-      ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].includes(c.id) ||
+      ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].includes(c.id) ||
       !Object.hasOwn(modes, c.mode) ||
       !Number.isInteger(c.mode) ||
       !Number.isInteger(c.lesson) ||
@@ -559,6 +566,8 @@ function page() {
         btn("drift", "Start The Changing World", "primary") +
         "<h2>012 · The Unstable Brain</h2><p>Audit a robot arm training run. Starting archives your current attempt.</p>" +
         btn("brain", "Start The Unstable Brain", "primary") +
+        "<h2>013 · Inside the Black Box</h2><p>Audit an Antarctic flight explanation. Starting archives your current attempt.</p>" +
+        btn("attribution", "Start Inside the Black Box", "primary") +
         "</section>"
       );
     case "Settings":
@@ -687,6 +696,7 @@ document.addEventListener("click", (e) => {
   if (a === "flare") return fresh(9, 0);
   if (a === "drift") return fresh(10, 0);
   if (a === "brain") return fresh(11, 0);
+  if (a === "attribution") return fresh(12, 0);
   if (s.id >= 3) {
     error = feedback = "";
     if (a === "inspect" || a === "proposal") {
