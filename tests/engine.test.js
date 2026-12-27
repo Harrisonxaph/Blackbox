@@ -318,3 +318,74 @@ test("Selection lock, saved score, failed checks and practice boundary", () => {
   assert.throws(() => lab.restore({ ...c, lock: { ...c.lock, model: 2 } }));
   assert.throws(() => lab.restore({ ...c, final: 41 }));
 });
+import * as leakage from "../public/genius.js";
+import plant from "../public/genius.json" with { type: "json" };
+const cleanPipeline = 'train = eligible\nfeature = "heat"\nfit = train';
+test("All 18 live experiments agree with independent Pandas calculations", () => {
+  for (const control of plant.runs) {
+    const { overlap, late, ...actual } = leakage.audit(control);
+    assert.deepEqual(actual, control);
+  }
+  const original = { notes: {}, trace: "broken" };
+  leakage.initialize(original);
+  assert.equal(leakage.steps(original).at(-1).output, "4");
+  assert.equal(leakage.steps({ trace: "fixed" }).at(-1).output, "3");
+});
+test("Passing requires isolation, not high accuracy", () => {
+  for (const { split, feature, scope } of plant.runs) {
+    const body =
+      "train = " +
+      split +
+      '\nfeature = "' +
+      feature +
+      '"\nfit = ' +
+      (scope === "train" ? "train" : "pd.concat([train, valid])");
+    assert.equal(
+      leakage.verify(body).every(([ok]) => ok),
+      body === cleanPipeline,
+    );
+  }
+  assert.throws(() => leakage.parse(cleanPipeline + "\nprint(0)"));
+  assert.throws(() => leakage.parse(cleanPipeline.replace("heat", "fault")));
+  assert.ok(
+    leakage
+      .verify(cleanPipeline.replace('"heat"', "'heat'"))
+      .every(([ok]) => ok),
+  );
+});
+test("Unseen group split, shift control, invalid and empty cases", () => {
+  const { early, eligible } = leakage.partition(plant.archive, plant.valid);
+  assert.equal(early.length, 9);
+  assert.equal(eligible.length, 8);
+  assert.ok(
+    eligible.every(
+      (x) => x.day < 9 && !plant.valid.some((y) => y.robot === x.robot),
+    ),
+  );
+  const changed = plant.valid.map((r) => ({ ...r, heat: r.heat + 40 }));
+  const config = leakage.parse(cleanPipeline);
+  assert.equal(leakage.audit(config, plant.archive, changed).centre, 6);
+  assert.throws(() => leakage.partition([], plant.valid));
+  assert.throws(() => leakage.partition(plant.archive, []));
+  assert.throws(() => leakage.partition(plant.valid, plant.valid));
+  assert.throws(() =>
+    leakage.partition([{ ...plant.archive[0], fault: 2 }], plant.valid),
+  );
+});
+test("Clean score alone cannot complete an uninvestigated or practice attempt", () => {
+  const c = {
+    notes: { edit: cleanPipeline },
+    body: cleanPipeline,
+    tests: [],
+    experiments: [],
+    mode: 0,
+    trace: "broken",
+    step: 0,
+  };
+  leakage.action(c, "leakTests");
+  leakage.action(c, "leakFinish");
+  assert.equal(c.done, false);
+  c.mode = 3;
+  assert.match(leakage.action(c, "leakFinish"), /Practice only/);
+  assert.throws(() => leakage.restore({ ...c, config: "broken" }));
+});

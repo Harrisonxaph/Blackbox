@@ -1,3 +1,4 @@
+import * as genius from "./genius.js";
 import * as memoriser from "./memoriser.js";
 import * as minority from "./minority.js";
 import * as matrix from "./matrix.js";
@@ -50,6 +51,12 @@ const pages = {
   Settings: "Settings",
 };
 const casesById = {
+  6: {
+    title: "007 · The Apparent Genius",
+    engine: genius,
+    page: genius.page,
+    prefix: "leak",
+  },
   5: {
     title: "006 · The Memoriser",
     engine: memoriser,
@@ -109,7 +116,7 @@ function read(raw) {
           Array.isArray(c[k]) !== Array.isArray(template[k]),
       ) ||
       !Object.hasOwn(pages, c.page) ||
-      ![0, 1, 2, 3, 4, 5].includes(c.id) ||
+      ![0, 1, 2, 3, 4, 5, 6].includes(c.id) ||
       !Object.hasOwn(modes, c.mode) ||
       !Number.isInteger(c.mode) ||
       !Number.isInteger(c.lesson) ||
@@ -188,7 +195,7 @@ const link = (k, t = pages[k], cl = "") =>
 const next = (k, t) => link(k, t + " " + icon("Arrow"), "primary");
 const code = (x) => "<pre>" + esc(x) + "</pre>";
 const note = (k, t) =>
-  `<label>${t}<textarea data-note="${k}" rows="2" maxlength="${k === "edit" ? 160 : 4000}" autocapitalize="off" autocorrect="off">${esc(s.notes[k] || "")}</textarea></label>`;
+  `<label>${t}<textarea data-note="${k}" rows="${k === "edit" && s.id === 6 ? 5 : 2}" maxlength="${k === "edit" ? 160 : 4000}" autocapitalize="off" autocorrect="off">${esc(s.notes[k] || "")}</textarea></label>`;
 function go(k) {
   if (k !== s.page)
     main.querySelectorAll("details[open]").forEach((d) => (d.open = false));
@@ -505,6 +512,8 @@ function page() {
         btn("rescue", "Start The Forgotten Minority", "primary") +
         "<h2>006 · The Memoriser</h2><p>Audit a football predictor with a perfect practice score. Starting archives your current attempt.</p>" +
         btn("memoriser", "Start The Memoriser", "primary") +
+        "<h2>007 · The Apparent Genius</h2><p>Audit a warehouse robot’s perfect fault predictions. Starting archives your current attempt.</p>" +
+        btn("genius", "Start The Apparent Genius", "primary") +
         "</section>"
       );
     case "Settings":
@@ -627,6 +636,7 @@ document.addEventListener("click", (e) => {
   if (a === "matrix") return fresh(3, 0);
   if (a === "rescue") return fresh(4, 0);
   if (a === "memoriser") return fresh(5, 0);
+  if (a === "genius") return fresh(6, 0);
   if (s.id >= 3) {
     error = feedback = "";
     if (a === "inspect" || a === "proposal") {

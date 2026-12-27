@@ -21,3 +21,7 @@ Begin with a football function and explain the journey from arguments to paramet
 ## The Memoriser
 
 Use practice, rehearsal and match day to teach the purpose of each split. Trace an absolute distance and a vote before introducing training size. Compare the three candidates at the full size, then change sample size for one candidate. Ask why training accuracy can be perfect and what observation could distinguish unlucky sample variation from memorisation. Do not promise that adding examples increases the validation score. Require a written rationale before a one-time evaluation and a statement about uncertainty after it.
+
+## The Apparent Genius
+
+Start with the difference between a useful clue and a copy of the answer. Establish the prediction deadline before inspecting scores. Read a tiny table, compare exact duplication with repeat visits and practise subtracting a training mean. Learners should explain why a future measurement can leak information even if it is noisy, and why an unchanged score does not prove that the calculation was isolated. Ask what independent robot shifts would be needed before relying on the result.

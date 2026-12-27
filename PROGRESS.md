@@ -1,6 +1,6 @@
 # Build 07 review
 
-M0 through M5 implemented. M6–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
+M0 through M6 implemented. M7–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
 
 - Beginner and educational review found a need for a distinct transfer defect. The football case now compares a prediction with itself. Foundation examples remain available. No learner study conducted.
 - Engineering, mathematical and scientific review confirmed first divergence at index 2, unchanged inputs, 3 of 5 correct, 2 misses and 60%. Only deterministic synthetic examples are used. Invalid samples stop before scoring.
@@ -36,4 +36,12 @@ Case 006 uses genuine browser fits on synthetic football shots. Reviewed the nea
 
 Corrected a mismatch between the workshop button and its action handler. Seventeen Python and twenty JavaScript tests passed. scikit-learn independently reproduced all 24 training and validation counts. Chromium and WebKit completed the extended offline walkthrough, including locked reload and backup restoration. WebKit ran separately after restarting the local test server. Eleven Chromium axe scans reported no violations. Inspected phone and desktop screenshots. No runtime dependency was added.
 
-Final results vary by attempt. Local state is learner-controlled and unsuitable for secure examinations. Physical devices, screen readers and human reasoning review remain open. Next planned milestone is M6 The Apparent Genius.
+Final results vary by attempt. Local state is learner-controlled and unsuitable for secure examinations. Physical devices, screen readers and human reasoning review remain open. M6 is recorded below.
+
+## M6 review
+
+Case 007 uses a deterministic warehouse audit. Reviewed the distinction between exact copies and repeated robots, the prediction deadline, the arithmetic of centring and the limitation of a four-row validation score. The original billing field yields 4/4. The isolated pipeline yields 3/4. Both contaminated and isolated means can yield the same score. A separate perturbation checks whether validation values move the learned centre.
+
+Twenty-one Python and twenty-four JavaScript tests passed with Pandas 2.2.3. All 18 live browser configurations matched the recorded Pandas evidence. Chromium and WebKit passed the extended offline walkthrough. Thirteen Chromium axe scans reported no violations. Inspected desktop and phone screenshots. The implementation uses existing case routing, playback and storage with no browser dependency.
+
+Physical devices, screen readers and human review of explanations remain outstanding. The interpreter supports only the case assignments. No final evaluation or real robot deployment is implied. Next planned milestone is M7 The Broken Pipeline.

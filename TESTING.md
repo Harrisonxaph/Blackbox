@@ -35,3 +35,9 @@ Run `python memoriser.py` to regenerate the development fixture. The combined su
 The offline Playwright sequence compares models, logs sample sizes, traces both selectors, rejects the original and a test-data assignment, locks the verified choice and scores it once. It checks reload, backup and restore, locked editing, restart and free experiment mode. Both engines exercise desk and curve widths. Chromium runs axe on both views.
 
 With scikit-learn available, run `python -c "from memoriser import cross_check; cross_check()"` without disabling assertions to compare 24 development counts with independent library implementations. This optional check never generates the final set.
+
+## M6 additions
+
+For the full development suite install Pandas in a local Python environment (tested with 2.2.3). Run `python genius.py` to recreate the recorded fixture and `npm test` for 21 Python and 24 JavaScript tests. The four Pandas tests explicitly skip when Pandas is unavailable. The static app needs no Python package.
+
+Check exact duplication, different shifts for the same robot, time boundaries, empty and invalid inputs, all 18 configurations and the validation perturbation. Only the isolated configuration should pass, including when a contaminated configuration has the same score. Playwright exercises the duplicate mask, time and group filters, manual arithmetic, original and repaired traces, a partial repair, both mean scopes, completion, reload and reset offline. Desk and comparison layouts cover the existing widths. Chromium also scans the desk and evidence table with axe.

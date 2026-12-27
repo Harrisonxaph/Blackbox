@@ -16,7 +16,7 @@ Load online once and let the service worker finish caching. Reopen the same URL 
 
 ## Scope
 
-M0 through M5. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, a two-key dictionary update in M3, a denominator assignment in M4, or a score-list assignment in M5. No general Python runtime, training, telemetry or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
+M0 through M6. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, a two-key dictionary update in M3, a denominator assignment in M4, a score-list assignment in M5, or three pipeline assignments in M6. No general Python runtime, training, telemetry or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
 
 ## M2 · False Alarm
 
@@ -45,3 +45,11 @@ Open **Case Library → Start The Memoriser**. Case 006 investigates a football 
 The final test is a single 40-shot evaluation per assessed attempt. Reloading preserves the result. Replaying archives the attempt and starts a fresh test stream. Report all attempts, including disappointing scores. Free experimentation uses training and validation only.
 
 [Desktop desk](docs/stadium1440.png) · [Phone desk](docs/stadium390.png) · [Learning curves](docs/curves390.png)
+
+## M6 · The Apparent Genius
+
+Open **Case Library → Start The Apparent Genius**. Case 007 audits a perfect warehouse battery fault report. Inspect synthetic shift records, filter by date and robot ID, follow a Pandas-style calculation and repair three assignments. Compare two pipelines with equal validation scores but different learned averages.
+
+Pandas runs during evidence generation and testing. The browser uses its own restricted interpreter and local arithmetic. No Python installation is needed for learners. Contaminated examples are explicitly labelled and isolated from other cases.
+
+[Desktop desk](docs/warehouse1440.png) · [Phone desk](docs/warehouse390.png) · [Controlled experiment](docs/isolation390.png)
