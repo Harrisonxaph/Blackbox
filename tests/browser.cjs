@@ -529,6 +529,92 @@ async function run(engine, executablePath) {
       await p.inputValue('[data-note="edit"]'),
       /feature = "ticket"/,
     );
+    await go("Cases");
+    await click("pipeline");
+    const incident = require("../public/pipeline.json").controls[0].output[0];
+    assert.ok(
+      (await content()).includes(
+        "soaring to " + incident.toLocaleString("en-US") + " kg",
+      ),
+    );
+    await layouts("lunar");
+    await audit();
+    await p.click("main .primary");
+    await p.click("main .primary");
+    for (const [index, pattern] of [
+      /Accepted/,
+      /Shape error/,
+      /Missing or invalid/,
+      /Schema error/,
+      /Unit error/,
+      /Zero range/,
+    ].entries()) {
+      await click("probe" + index);
+      assert.match(await content(), pattern);
+    }
+    await note("metres", "300");
+    await note("speedShare", "0.25");
+    await note("heightShare", "0.5");
+    await click("calibrate");
+    assert.match(await content(), /All three values agree/);
+    await note("prediction", incident + ". Numeric shape alone is valid.");
+    await go("Debugger");
+    for (let i = 0; i < 6; i++) await click("step");
+    assert.match(await content(), /First divergence at line 3/);
+    assert.ok((await content()).includes("Output (text) · " + incident));
+    await note(
+      "diagnosis",
+      "Convert cm, put speed first and reuse training ranges.",
+    );
+    await go("Repair");
+    await click("pipeTests");
+    assert.match(await content(), /Review failed checks/);
+    const adapter =
+      "height = height_cm / 100\nrow = np.array([[speed, height]])\nscaled = (row - low) / span";
+    await note("edit", adapter.replace("(row - low) / span", "row"));
+    await click("pipeTests");
+    assert.match(await content(), /Review failed checks/);
+    await note("edit", adapter);
+    await click("pipeTests");
+    assert.match(await content(), /Pipeline checks passed/);
+    await click("inspect");
+    for (let i = 0; i < 6; i++) await click("step");
+    assert.match(await content(), /Output .text. · 7.0/);
+    assert.doesNotMatch(await content(), /First divergence/);
+    await go("Model");
+    await click("logPipe");
+    for (const i of [0, 1, 2]) {
+      await click("toggle" + i);
+      await click("logPipe");
+    }
+    await layouts("outlier");
+    await audit();
+    await note("mae", "2.5");
+    await note("mse", "7");
+    await click("checkErrors");
+    assert.match(await content(), /Square each error/);
+    await note("mse", "13");
+    await click("checkErrors");
+    assert.match(await content(), /Math ✓/);
+    await note(
+      "explanation",
+      "Squaring magnifies the large miss. Verify the input contract on fresh landings.",
+    );
+    await click("pipeFinish");
+    assert.match(await content(), /Case saved/);
+    await p.reload();
+    await p.waitForSelector('[data-action="pipeFinish"]');
+    assert.match(await content(), /Completed/);
+    await go("Progress");
+    assert.match(await content(), /008 · The Broken Pipeline/);
+    await go("Repair");
+    for (let i = 0; i < 4; i++) await click("hint");
+    assert.match(await content(), /Verified reference/);
+    await p.click("#settings");
+    await click("reset");
+    await go("Repair");
+    assert.doesNotMatch(await content(), /Verified reference/);
+    assert.match(await p.inputValue('[data-note="edit"]'), /scaled = row/);
     assert.deepEqual(errors, []);
     console.log(engine.name(), "passed");
   } finally {

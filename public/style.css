@@ -902,3 +902,38 @@ td {
     padding: 8px 1px;
   }
 }
+.hero.lunar {
+  background:
+    linear-gradient(90deg, #101728 46%, transparent 71%),
+    url(lunar.svg) right center / auto 100% no-repeat,
+    #101728;
+}
+.lunar h1 {
+  max-width: 51%;
+  font-size: clamp(34px, 4vw, 60px);
+}
+.ruler {
+  height: 20px;
+  background: #313d4d;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.ruler span {
+  display: block;
+  width: 25%;
+  background: var(--cyan);
+  height: 100%;
+}
+@media (max-width: 680px) {
+  .hero.lunar {
+    background:
+      linear-gradient(0deg, #101728 46%, transparent 68%),
+      url(lunar.svg) center top / 100% auto no-repeat,
+      #101728;
+    padding-top: 56%;
+  }
+  .lunar h1,
+  .hero.lunar p {
+    max-width: none;
+  }
+}

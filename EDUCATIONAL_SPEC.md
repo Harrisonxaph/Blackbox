@@ -25,3 +25,7 @@ Use practice, rehearsal and match day to teach the purpose of each split. Trace 
 ## The Apparent Genius
 
 Start with the difference between a useful clue and a copy of the answer. Establish the prediction deadline before inspecting scores. Read a tiny table, compare exact duplication with repeat visits and practise subtracting a training mean. Learners should explain why a future measurement can leak information even if it is noisy, and why an unchanged score does not prove that the calculation was isolated. Ask what independent robot shifts would be needed before relying on the result.
+
+## The Broken Pipeline
+
+Start with a list, a flat NumPy array and an array containing a single row. Ask learners to explain what shape proves and what requires feature names and units. Use the ruler example before calculating scaled inputs. Separate errors Python raises from valid arithmetic on the wrong numbers. Ask for a prediction and a diagnosis before changing the adapter. Keep the weights fixed so that learners can attribute changes to preprocessing. Review whether the explanation distinguishes an implementation repair from a model that still makes ordinary prediction errors.

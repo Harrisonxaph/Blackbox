@@ -32,3 +32,9 @@ A football lab reuses practice results to choose its predictor. Compute the vali
 Predict at 08:00 for unseen robots on days 9–12. A ticket is calculated from the confirmed fault. The later sensor reading arrives at noon. R09 has an exact copied record, R11 has a previous visit and R13 belongs to a later day. Reconstruct the eligible pool, calculate its heat mean and trace the contaminated printout.
 
 Select the training table, measurement and fit scope. Inspect each separation check, then hold the eligible pool and heat feature fixed. Log the combined and training-only means. Explain why the two validation scores coincide, why the original perfect score was unreliable and how to verify the repair beyond this sample.
+
+## Case 008 · The Broken Pipeline
+
+A sensor update reverses the order of the two fields and sends height in centimetres. The old adapter also skips training-time scaling. Inspect the training schema and guards, prepare the first row by hand and trace the malfunction through print. Repair three assignments and check the same physical input represented in equivalent units. The first estimate becomes 7 kg against 8 kg observed. The difference is a prediction error even after the implementation checks pass.
+
+Log the original configuration, conversion alone, conversion with ordering, and all three interventions. Inspect validation errors. In a separate stress test hold predictions fixed and change the last observed fuel use from 15 to 21 kg. Explain the effect on both error measures and propose a follow-up check.
