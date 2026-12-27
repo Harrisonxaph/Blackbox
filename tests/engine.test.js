@@ -835,3 +835,94 @@ test("require tested update, logged runs, activity diagnosis and safe replay bou
   c.frame = 1;
   assert.throws(() => brain.restore(c));
 });
+
+import * as attr from "../public/attribution.js";
+import flights from "../public/attribution.json" with { type: "json" };
+test("local and global attributions match Python SHAP under both backgrounds", () => {
+  flights.backgrounds.forEach((bg, i) => {
+    const group = flights.audit[i];
+    assert.deepEqual(attr.globalMean(bg), group.importance);
+    flights.flights.forEach((row, j) => {
+      const s = attr.explain(row, bg);
+      assert.deepEqual(s.parts, group.contributions[j]);
+      assert.equal(s.base, group.base);
+      assert.equal(s.output, group.outputs[j]);
+      assert.equal(attr.parse("total = cargo + distance + base")(s), s.output);
+    });
+  });
+  assert.equal(attr.steps({ trace: "broken" }).at(-1).output, 26);
+  assert.equal(attr.steps({ trace: "fixed" }).at(-1).output, 22);
+});
+test("feasible loads and every supported flight preserve additivity", () => {
+  flights.backgrounds.forEach((bg, i) => {
+    for (let km = 1; km <= 6; km++)
+      for (let load = 0; load <= 2; load++) {
+        const s = attr.explain([km, load], bg);
+        assert.equal(s.base + s.parts[0] + s.parts[1], s.output);
+        if (km === 2) {
+          assert.equal(s.output, flights.trials[i].outputs[load]);
+          assert.deepEqual(s.parts, flights.trials[i].contributions[load]);
+        }
+      }
+  });
+});
+test("reject malformed inputs, backgrounds and edits", () => {
+  for (const r of [
+    [],
+    [2],
+    [1, 1, 1],
+    [0, 2],
+    [7, 1],
+    [2, 3],
+    [2, -1],
+    [2, 1.5],
+    [1, true],
+  ])
+    assert.throws(() => attr.predict(r));
+  assert.throws(() => attr.explain([1, 0], []));
+  for (const b of [
+    "total=22",
+    "total=base+base+cargo",
+    "total = base + distance + cargo; print(22)",
+    "total = base + abs(distance + cargo)",
+  ])
+    assert.throws(() => attr.parse(b));
+});
+test("a one-flight repair fails and comparisons are required before completion", () => {
+  const c = {
+    notes: {
+      baseline: "20",
+      km: "-2",
+      packs: "4",
+      fleet: "4",
+      prediction: "p",
+      diagnosis: "d",
+      explanation: "e",
+    },
+    mode: 2,
+    experiments: [],
+    tests: [],
+    traced: true,
+    step: 0,
+  };
+  attr.initialize(c);
+  const act = (a) => attr.action(c, a);
+  c.body = c.notes.edit = "total = base + distance + abs(cargo)";
+  act("attrTests");
+  assert.equal(c.tests.at(-1).ok, false);
+  c.body = c.notes.edit = "total = base + distance + cargo";
+  act("attrTests");
+  act("logAttr");
+  act("bg1");
+  act("logAttr");
+  act("attrFinish");
+  assert.equal(c.done, false);
+  act("bg0");
+  act("load1");
+  act("logAttr");
+  act("attrFinish");
+  attr.restore(c);
+  assert.equal(c.done, true);
+  c.load = 3;
+  assert.throws(() => attr.restore(c));
+});

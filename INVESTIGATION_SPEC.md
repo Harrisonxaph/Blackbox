@@ -54,3 +54,7 @@ Buoy 07 reports a fall from 95% to 35%. Reconstruct rough-water shares, predict 
 ## Case 012 · The Unstable Brain
 
 A robot arm moves away from its goal. Calculate a loss, signed slope and downhill step. Trace the original and repair line 7. Check four examples including a stationary point. Log all four training recordings. Separate a unit inactive throughout from units disabled by a large update. Explain validation performance, the safety stop and a proposed bias intervention.
+
+## Case 013 · Inside the Black Box
+
+Audit flight A under the Mixed reference. Predict the unsigned panel output, trace the first divergence and repair the total. Check four original flights and three feasible cargo counts under both backgrounds. Log two packs under each background and one pack under Mixed. Compare local and global rankings. Explain why changing a prediction does not establish a physical cause and propose a measurement.

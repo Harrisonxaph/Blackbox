@@ -75,3 +75,7 @@ drift.py builds four deterministic combinations of rough-water frequency and con
 ## Case 012
 
 brain.py records four double-precision scalar SGD checks and four CPU training runs in public/brain.json. Each run resets seed 41. A single input feeds three ReLU units and one linear output. The fixture stores pre-update losses, largest absolute gradient across parameters, hidden activation counts and incoming weight gradients. The generator rejects nonfinite values before continuing. JavaScript interprets one signed product assignment, checks the result against the recording and replays frames locally. Service worker v11 caches the module, fixture and arm illustration.
+
+## Case 013
+
+attribution.py records deterministic SHAP explanations for a fixed linear model in public/attribution.json. Both reference groups are equally weighted within group. The browser independently computes background means, feature deviations, both replacement orders and mean absolute attributions. A bounded expression interpreter checks a proposed sum against the recording. Only the local trial changes when cargo changes. The global audit always uses four original flights. Service worker v12 caches the case module, evidence and illustration.

@@ -25,3 +25,5 @@ M9 caps evidence at application. A4 requires a verified loss assignment, B4 two 
 M10 records A4 for a verified guarded division, B4 for two input shares and the provisional score, C4 for all four simulations with reports received and a passing repair, and D4 for tracing the original and repairing it. Completion also needs a selected trigger and written reasoning for review. Free mode remains unassessed.
 
 M11 records A4 for an update passing all scalar controls, B4 for loss, signed gradient and new weight, C4 for all rate logs plus identifying the persistently silent unit, and D4 for the original trace and a verified repair. Written rate justification and proposed bias experiment need human review. Recording inspection provides no evidence of independent PyTorch implementation.
+
+M12 records A4 for an edit passing all recorded reconstructions, B4 for the local arithmetic and global mean magnitude, C4 for a verified edit plus the controlled background and load comparisons, and D4 for tracing the original and repairing it. The causal discussion needs human review. Inspection of a SHAP recording cannot demonstrate independent library use.

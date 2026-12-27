@@ -63,3 +63,7 @@ Run python drift.py and compare public/drift.json. Run npm test. Compare all six
 ## M11 additions
 
 Install CPU PyTorch in the development Python environment (tested with 2.16.0+cpu). Run python brain.py to recreate the recorded controls. Run npm test. Four Python tests skip when torch is absent. Check symmetric finite differences, SGD parity, identical initial frames, separate validation inputs, persistent and late silence, invalid rates and a rejected nonfinite update. Compare recorded float32 values within tolerance. The offline walkthrough checks hand feedback, both traces, failed and verified edits, rate replay, activation history, safety stop, completion, reload and reset. Apply the existing layouts and axe checks to the arm desk and training inspector.
+
+## M12 additions
+
+With SHAP 0.54.1 installed, run python attribution.py to regenerate the recording. Run npm test. Four Python tests skip without SHAP. Compare both reference groups with the direct formula and all feasible flights with the additive identity. Reject invalid loads, malformed edits and a repair that works only for positive cargo. Check both replacement orders, background sensitivity, fixed global rows, counterfactual energy, completion, offline reload and reset. Apply the existing layouts and axe checks to the polar desk and attribution view.
