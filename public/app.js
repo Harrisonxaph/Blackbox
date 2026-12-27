@@ -1,3 +1,4 @@
+import * as minority from "./minority.js";
 import * as matrix from "./matrix.js";
 import * as alarm from "./alarm.js";
 import { score, simulate, verify } from "./engine.js";
@@ -47,6 +48,21 @@ const pages = {
   Progress: "Learning Progress",
   Settings: "Settings",
 };
+const casesById = {
+  2: { title: "003 · False Alarm", engine: alarm, page: alarm.alarmPage },
+  3: {
+    title: "004 · Evidence Matrix",
+    engine: matrix,
+    page: matrix.matrixPage,
+    prefix: "matrix",
+  },
+  4: {
+    title: "005 · The Forgotten Minority",
+    engine: minority,
+    page: minority.page,
+    prefix: "rescue",
+  },
+};
 const modes = ["Guided", "Assisted", "Independent", "Free experiment"];
 const blank = (id = 0, mode = id ? 2 : 0) => ({
   id,
@@ -86,7 +102,7 @@ function read(raw) {
           Array.isArray(c[k]) !== Array.isArray(template[k]),
       ) ||
       !Object.hasOwn(pages, c.page) ||
-      ![0, 1, 2, 3].includes(c.id) ||
+      ![0, 1, 2, 3, 4].includes(c.id) ||
       !Object.hasOwn(modes, c.mode) ||
       !Number.isInteger(c.mode) ||
       !Number.isInteger(c.lesson) ||
@@ -111,7 +127,7 @@ function read(raw) {
     )
       throw Error("Invalid content");
     if (c.trace === "fixed" && c.help < 4) c.trace = "broken";
-    if (c.id === 3) matrix.restore(c);
+    if (c.id >= 3) casesById[c.id].engine.restore(c);
     else if (c.id === 2) {
       if (
         ![4, 5, 6].includes(c.sample) ||
@@ -148,7 +164,7 @@ function persist() {
 function fresh(id, mode) {
   db.history.push(s);
   s = db.current = blank(id, mode);
-  if (id === 3) matrix.initialize(s);
+  if (id >= 3) casesById[id].engine.initialize(s);
   if (id === 2) {
     s.body = s.notes.edit = alarm.original;
     s.limit = 60;
@@ -220,8 +236,7 @@ function model() {
   return `<section><h2>Frozen model output</h2>${code(lists())}<p>The model made these guesses before scoring began. The evaluator is a separate program. Compare the same two lists before and after each change.</p><p>These few fictional labels cannot tell us how well the model will work tomorrow. A bad guess and a bad reference label can look alike. Ask a second reviewer to check the original images before blaming the model.</p>${next("Evidence", "Compare pairs")}</section>`;
 }
 function trace() {
-  if (s.id === 3) return matrix.steps(s);
-  if (s.id === 2) return alarm.steps(s);
+  if (casesById[s.id]) return casesById[s.id].engine.steps(s);
   const c = cas();
   return s.trace === "proposal" ? simulate(s.body, c.p, c.a) : c[s.trace];
 }
@@ -350,11 +365,11 @@ function repair() {
  <section><h2>Case notes</h2>${note("explanation", "Why did the score change while the model stayed the same? What remains uncertain?")}${s.mode === 3 ? "Free experiments are excluded from assessment." : '<span id="completion">' + (s.done ? "✓ Case saved. " + link("Challenges", "Try another case") : btn("close", "Complete investigation", "primary")) + "</span>"}<p role="status">${feedback}</p></section>`;
 }
 function register(c) {
-  if (c.id === 2 || c.id === 3)
-    return `<section><h2>${c.id === 3 ? "004 · Evidence Matrix" : "003 · False Alarm"} · ${modes[c.mode]}</h2><p>${c.done ? "Completed" : "Open"} · ${c.help === 4 ? "Reference viewed" : c.help + " hints"} ${c.support ? "· learning support used" : ""}</p>${
+  if (casesById[c.id])
+    return `<section><h2>${casesById[c.id].title} · ${modes[c.mode]}</h2><p>${c.done ? "Completed" : "Open"} · ${c.help === 4 ? "Reference viewed" : c.help + " hints"} ${c.support ? "· learning support used" : ""}</p>${
       c.mode === 3
         ? "Practice only"
-        : (c.id === 3 ? matrix : alarm)
+        : casesById[c.id].engine
             .levels(c)
             .map(
               (v, i) =>
@@ -430,8 +445,8 @@ function register(c) {
    )}${c.tests.map((t) => "<p>" + (t.ok ? "Passed" : "Revise") + " · help " + esc(t.help) + "</p>" + code(t.body)).join("")}</details></section>`;
 }
 function page() {
-  if (s.id === 2 || s.id === 3) {
-    const view = (s.id === 3 ? matrix.matrixPage : alarm.alarmPage)(s, {
+  if (casesById[s.id]) {
+    const view = casesById[s.id].page(s, {
       btn,
       link,
       next,
@@ -479,6 +494,8 @@ function page() {
         btn("alarm", "Start False Alarm", "primary") +
         "<h2>004 · Evidence Matrix</h2><p>Audit a deep space receiver’s confusion matrix. Starting archives your current attempt.</p>" +
         btn("matrix", "Start Evidence Matrix", "primary") +
+        "<h2>005 · The Forgotten Minority</h2><p>Audit a mountain rescue detector and repair a Python function. Starting archives your current attempt.</p>" +
+        btn("rescue", "Start The Forgotten Minority", "primary") +
         "</section>"
       );
     case "Settings":
@@ -568,7 +585,12 @@ function advance() {
   if (
     s.step > 1 &&
     (s.id < 2 ||
-      (s.trace === "broken" && (s.id === 2 ? s.sample === 5 : s.step >= 8)))
+      (s.trace === "broken" &&
+        (s.id === 2
+          ? s.sample === 5
+          : s.id === 3
+            ? s.step >= 8
+            : s.sample === 1 && s.step >= 4)))
   )
     s.traced = true;
   render();
@@ -592,18 +614,19 @@ document.addEventListener("click", (e) => {
   const { p, a: y } = cas() ?? {};
   if (a === "alarm") return fresh(2, 0);
   if (a === "matrix") return fresh(3, 0);
-  if (s.id === 3) {
+  if (a === "rescue") return fresh(4, 0);
+  if (s.id >= 3) {
     error = feedback = "";
     if (a === "inspect" || a === "proposal") {
       try {
-        matrix.parse(s.body);
+        casesById[s.id].engine.parse(s.body);
       } catch (e) {
         error = e.message;
         render();
         return;
       }
     }
-    const message = matrix.action(s, a);
+    const message = casesById[s.id].engine.action(s, a);
     if (message !== undefined) {
       feedback = message;
       render();
@@ -812,19 +835,21 @@ document.addEventListener("input", (e) => {
       $("[data-action=run]").textContent = "Run";
     }
     s.notes[t.dataset.note] = t.value;
-    if (s.id === 3) {
+    if (s.id >= 3) {
+      const prefix = casesById[s.id].prefix;
       feedback = "";
       if (t.dataset.note === "edit") {
         s.body = t.value;
         s.trace = "broken";
         s.step = 0;
-        $("#matrixResults").textContent = "Edit changed. Test again.";
+        $("#" + prefix + "Results").textContent = "Edit changed. Test again.";
+        if (s.id === 4) $("#preview").textContent = minority.preview(s.body);
       }
-      if ($("#reconcile")) $("#reconcile").textContent = "";
-      if ($("#matrixStatus")) $("#matrixStatus").textContent = "";
-      if ($('[data-action="matrixFinish"]'))
-        $('[data-action="matrixFinish"]').textContent =
-          "Complete investigation";
+      for (const selector of ["#reconcile", "#" + prefix + "Status"]) {
+        if ($(selector)) $(selector).textContent = "";
+      }
+      const finish = $('[data-action="' + prefix + 'Finish"]');
+      if (finish) finish.textContent = "Complete investigation";
     }
     if (s.id === 2) {
       if (["fp", "fn", "percent"].includes(t.dataset.note)) {

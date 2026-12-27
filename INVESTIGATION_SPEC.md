@@ -18,3 +18,7 @@ Kestrel drives past a hazard at 60 despite a rule requiring a stop. Count errors
 Relay Orion reports two false alarms and one miss. A reviewer disputes the count. Signal is class 1. Reconstruct the four cells and the four row and column totals from eight frozen examples. Predict the update at index 1. A key-order error is invisible at index 0 because the two labels agree. Trace through the first unequal pair before diagnosing the mismatch.
 
 Write a nested counter update, test it against repeated observations, absent classes and invalid data, then reverse one prediction in isolation. Explain why the implementation repair preserves guesses while the experiment changes a guess. Discuss the costs that would need to be supplied by mission planners.
+
+## Case 005 · The Forgotten Minority
+
+Two of twenty fixed synthetic sectors contain one climber each. Quiet always predicts clear. Audit its accuracy and recall, then calculate Scout precision, recall and F1. Predict the faulty call, trace Scout through return and diagnose the wrong denominator. Keep the guard and other lines fixed. Require both the correct divisor and correct return on all nine control calls. The three logged detector trials compare the same actual labels. Choose a primary metric and a detector to find the largest possible share of climbers with at most five alerts. Explain what would change under a tighter constraint. These are fixed outputs, with no training or real rescue deployment.

@@ -16,7 +16,7 @@ Load online once and let the service worker finish caching. Reopen the same URL 
 
 ## Scope
 
-M0 through M3. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, or a two-key dictionary update in M3. No general Python runtime, training, telemetry or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
+M0 through M4. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, a two-key dictionary update in M3, or a denominator assignment in M4. No general Python runtime, training, telemetry or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
 
 ## M2 · False Alarm
 
@@ -31,3 +31,9 @@ Trace Kestrel's decision at exactly 60 points, count two types of mistake and wr
 Open **Case Library → Start Evidence Matrix**. Case 004 asks why a deep space receiver reports the wrong number of misses while accounting for every transmission. Learn dictionary keys, rebuild the counts and follow one update at a time. Use **Trace a total back to its recordings** in Evidence Laboratory to investigate a disputed count. Repair the update, test it on unfamiliar data and flip one guess in Model Inspector.
 
 [Desktop desk](docs/matrix1440.png) · [Phone desk](docs/matrix390.png) · [Repair checks](docs/checks390.png)
+
+## M4 · The Forgotten Minority
+
+Open **Case Library → Start The Forgotten Minority**. Case 005 asks why a rescue detector can score 90% accuracy and miss both climbers. Adjust the balance of occupied and clear sectors, trace a call to a faulty recall function and repair one line. Compare three sets of predictions and recommend a detector for a crew that can investigate five alerts.
+
+[Desktop desk](docs/rescue1440.png) · [Phone desk](docs/rescue390.png) · [Dispatch comparison](docs/dispatch390.png)

@@ -9,3 +9,5 @@ Accept help at any stage. Show the complete repair only after explicit reveal. A
 M2 introduces Boolean variables, comparison order and the meaning of and and not. Demonstrate a strict boundary and an inclusive one with concrete integers. Explain why assignment stores the result after evaluating the comparison and why only the matching error counter increments. The rover editor accepts only a comparison, without the assignment prefix.
 
 M3 introduces dictionary braces, key-value colons, commas, string versus integer keys, nested lookup, augmented assignment and missing-key behavior. Compare an indexed list with a keyed mapping. Explain why each row must be independent, why reading an absent key raises KeyError and why resetting a counter loses earlier observations.
+
+M4 distinguishes defining a function from calling it. Identify each parameter, the argument bound to it and where local names stop being available. Explain why the caller waits, why print cannot replace return and how an early return of None avoids division by zero. Predict calls with both an empty group and a real zero fraction. Keep the first edit focused on one assignment inside the function.

@@ -290,6 +290,82 @@ async function run(engine, executablePath) {
       await p.inputValue('[data-note="edit"]'),
       "counts[guess][truth] += 1",
     );
+    await go("Cases");
+    await click("rescue");
+    await layouts("rescue");
+    await audit();
+    await p.click("main .primary");
+    await click("clear98");
+    assert.match(await content(), /98 correct ÷ 100 sectors = 98%/);
+    assert.match(await content(), /0 found ÷ 2 climbers = 0%/);
+    await click("clear8");
+    await p.click("main .primary");
+    await click("rescueMath");
+    assert.match(await content(), /clear/);
+    for (const [k, v] of Object.entries({
+      quietAccuracy: 90,
+      quietRecall: 0,
+      precision: 100,
+      recall: 50,
+      f1: 66.7,
+    }))
+      await note(k, String(v));
+    await click("rescueMath");
+    assert.match(await content(), /All five percentages agree/);
+    await note("prediction", "1.0, because it counts the alerts.");
+    await go("Debugger");
+    for (let i = 0; i < 4; i++) await click("step");
+    assert.match(await content(), /First divergence at line 2/);
+    assert.match(await content(), /Returned · 1.0/);
+    await click("call0");
+    for (let i = 0; i < 4; i++) await click("step");
+    assert.match(await content(), /Returned · None/);
+    await click("call1");
+    await note(
+      "diagnosis",
+      "Quiet ignores rare cases. Scout uses false alarms in place of misses.",
+    );
+    await go("Repair");
+    await click("rescueTests");
+    assert.match(await content(), /Review failed checks/);
+    await note("edit", "total = tp + 1");
+    await click("rescueTests");
+    assert.match(await content(), /Review failed checks/);
+    await note("edit", "total = tp + fn");
+    await click("rescueTests");
+    assert.match(await content(), /Function checks passed/);
+    await click("inspect");
+    for (let i = 0; i < 6; i++) await click("step");
+    assert.match(await content(), /Printed · 0.5/);
+    await go("Model");
+    for (const j of [0, 1, 2]) await click("trial" + j);
+    await audit();
+    await layouts("dispatch");
+    await note("metric", "accuracy");
+    await note("detector", "Scout");
+    await note(
+      "explanation",
+      "Sweep finds both people using five alerts. Fewer crews could limit follow-up.",
+    );
+    await click("rescueFinish");
+    assert.doesNotMatch(await content(), /Case saved/);
+    await note("metric", "recall");
+    await note("detector", "Sweep");
+    await click("rescueFinish");
+    assert.match(await content(), /Case saved/);
+    await p.reload();
+    await p.waitForSelector('[data-action="rescueFinish"]');
+    assert.match(await content(), /Completed/);
+    await go("Progress");
+    assert.match(await content(), /005 · The Forgotten Minority/);
+    await go("Repair");
+    for (let i = 0; i < 4; i++) await click("hint");
+    assert.match(await content(), /Verified reference/);
+    await p.click("#settings");
+    await click("reset");
+    await go("Repair");
+    assert.doesNotMatch(await content(), /Verified reference/);
+    assert.equal(await p.inputValue('[data-note="edit"]'), "total = tp + fp");
     assert.deepEqual(errors, []);
     console.log(engine.name(), "passed");
   } finally {

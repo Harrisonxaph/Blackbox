@@ -19,3 +19,11 @@ The browser walkthrough continues offline after M1. Check M2 counts, trace, repa
 Run `python matrix.py` to regenerate the committed controls. The combined suite contains nine Python and ten JavaScript tests. Compare both key orders to CPython at every update. Check totals, contributor indexes, absent classes, invalid inputs, overwrite errors, parser limits and backup state.
 
 The browser walkthrough remains offline from M1 onward. M3 checks cell and margin filters, manual totals, stepping backwards over divergence, failed edits, a successful edit, a controlled trial, completion after reload and reveal reset. The matrix desk and repair result are measured at the seven specified widths and landscape. Chromium also runs axe on the matrix desk and debugger. Screenshots are scripted examples.
+
+## M4 additions
+
+Run `python minority.py` to regenerate the case. The combined suite has thirteen Python and fifteen JavaScript tests. M4 covers the function and guard, all-clear predictions, class mix, CPython parity, incorrect edits, invalid lists and backup validation.
+
+With scikit-learn 1.3 or later available, run `python -c "from minority import cross_check; cross_check()"` without disabling assertions. This separate check covers all 64 pairs of three binary labels and the three full detector lists. It is optional for routine tests.
+
+Playwright continues offline into M4, changes the class mix, checks written percentages, inspects a None return, rejects faulty updates and a mismatched recommendation, verifies a repaired return and tests completion, reload and reset. Layout checks cover desk and dispatch at the existing viewport sizes. Both screens also have Chromium axe scans.

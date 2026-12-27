@@ -13,3 +13,7 @@ Begin with a height requirement to distinguish strict and inclusive comparisons.
 ## Evidence Matrix
 
 Use coloured hit counters to teach key lookup before introducing a second key. Demonstrate a missing entry and the difference between safely initialising a known category and admitting an invalid label. Use a single missed signal to connect a Python entry to a labelled cell. Ask for hand totals first. The optional recording filter supplies remedial support. A good explanation should distinguish a counting defect from an incorrect classification and identify which error consequences the counts cannot establish.
+
+## The Forgotten Minority
+
+Begin with a football function and explain the journey from arguments to parameters to the value stored by the caller. Vary only the count of easy examples while a majority predictor misses the same two positive cases. Introduce alert reliability, detection coverage and their harmonic mean using a separate worked example. Ask learners to distinguish a misleading but correct number from a programming defect. An adequate briefing names the resource constraint, the metric that answers the dispatch question, the number of people found, the unnecessary searches and uncertainty about a new mountain.

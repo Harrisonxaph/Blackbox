@@ -157,3 +157,70 @@ test("Each cell and margin lists exactly its contributing transmissions", () => 
   assert.deepEqual(matrix.contributors(1), [2]);
   assert.deepEqual(matrix.contributors(2), [1, 4]);
 });
+import * as rescue from "../public/minority.js";
+import mission from "../public/minority.json" with { type: "json" };
+test("Detector metrics and displayed function outputs agree with Python", () => {
+  for (const [sample, r] of mission.cases.entries()) {
+    assert.deepEqual(rescue.measure(mission.actual, r.predicted), r.metrics);
+    const context = { sample, trace: "broken" };
+    assert.equal(
+      rescue.evaluate("total = tp + fp", r.metrics).value,
+      r.reported,
+    );
+    const steps = rescue.steps(context);
+    assert.deepEqual(
+      steps.map((v) => v.line),
+      [1, 6, 2, 3, r.reported === null ? 4 : 5, 6, 7],
+    );
+    assert.equal(steps[4].returned, steps[6].output);
+    assert.equal(steps[5].local, undefined);
+    assert.equal(steps[2].diverged, true);
+  }
+});
+test("Unsupported data and zero denominators are distinct", () => {
+  for (const [a, p] of [
+    [[], []],
+    [[0], []],
+    [[2], [1]],
+    [[false], [1]],
+  ])
+    assert.throws(() => rescue.measure(a, p));
+  const clear = rescue.measure([0], [0]);
+  for (const key of ["precision", "recall", "f1"])
+    assert.equal(clear[key], null);
+  assert.equal(rescue.measure([1], [0]).recall, 0);
+  assert.equal(rescue.measure([1], [0]).f1, 0);
+  assert.equal(rescue.measure([0], [1]).precision, 0);
+});
+test("Verify divisor as well as result on unseen inputs", () => {
+  for (const line of ["total = tp + fn", "total=fn+tp"])
+    assert.ok(rescue.verify(line).every((t) => t.ok));
+  for (const line of ["total = tp + fp", "total = tp + 1", "total = tp + tp"])
+    assert.ok(rescue.verify(line).some((t) => !t.ok));
+  for (const line of ["total = tp - fn", "total = tp + unknown", "print(tp)"])
+    assert.throws(() => rescue.parse(line));
+});
+test("Restoring an attempt recomputes completion and validates selected inputs", () => {
+  const c = {
+    notes: {},
+    tests: [],
+    experiments: [],
+    step: 0,
+    trace: "broken",
+    done: true,
+  };
+  rescue.initialize(c);
+  rescue.restore(c);
+  assert.equal(c.done, false);
+  c.sample = 3;
+  assert.throws(() => rescue.restore(c));
+});
+test("Class mix changes accuracy without changing missed rescues", () => {
+  for (const clear of [2, 8, 18, 98]) {
+    const m = rescue.buildMix(clear);
+    assert.equal(m.accuracy, clear / (clear + 2));
+    assert.equal(m.recall, 0);
+    assert.equal(m.fn, 2);
+  }
+  assert.throws(() => rescue.buildMix(-1));
+});
