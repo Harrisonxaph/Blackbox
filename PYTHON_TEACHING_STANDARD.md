@@ -21,3 +21,5 @@ M7 introduces import aliases for NumPy, nested brackets, shapes, tuple notation,
 M8 introduces a list of integer indexes, the all-rows colon, class construction, named settings and method calls. Explain why fit needs training labels, why predict receives only inputs and how selection must agree across both calls. Show the difference between selecting a column and modifying its values.
 
 M9 introduces floats as probabilities, integer indicators, subtraction and exponentiation. Compare signed and squared contributions before averaging. Show the difference between multiplying by two and raising to the second power. Explain int, min, zero-based bin selection and the None fallback for missing rates.
+
+M10 teaches a conditional expression by reading the guard first. An integer count of zero selects None, keeping unavailable accuracy distinct from a measured zero. Show how a guard on the wrong count can still allow division by zero. Trace the printed fraction before converting to percent.

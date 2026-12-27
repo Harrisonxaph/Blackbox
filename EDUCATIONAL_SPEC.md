@@ -33,3 +33,5 @@ Start with a list, a flat NumPy array and an array containing a single row. Ask 
 M8 starts with two binary switches. Trace list indexing before selecting NumPy columns, then follow a single learned question and predict the result of breaking one association. Compare changing validation data with changing what a model learns. Ask for a safe controlled experiment before drawing a causal conclusion.
 
 M9 separates one surprising event from evidence about a group. Start with two equally likely outcomes, explain cancellation, then hand-check frequencies and a two-window loss. Repairing the evaluator changes no forecasts. A separate calibration step changes probabilities and must be checked independently.
+
+M10 introduces distributions as counts of calm and rough readings. Keep the warning rule fixed and separate the monitoring bug, changing input mix and changing outcome relationship. Use the same score from different scenarios to motivate further evidence. Ask the learner to choose a trigger, explain a false alarm and design a check.

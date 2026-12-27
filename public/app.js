@@ -1,3 +1,4 @@
+import * as drift from "./drift.js";
 import * as flare from "./flare.js";
 import * as clue from "./clue.js";
 import * as pipeline from "./pipeline.js";
@@ -54,6 +55,12 @@ const pages = {
   Settings: "Settings",
 };
 const casesById = {
+  10: {
+    title: "011 · The Changing World",
+    engine: drift,
+    page: drift.page,
+    prefix: "drift",
+  },
   9: {
     title: "010 · The Confident Liar",
     engine: flare,
@@ -137,7 +144,7 @@ function read(raw) {
           Array.isArray(c[k]) !== Array.isArray(template[k]),
       ) ||
       !Object.hasOwn(pages, c.page) ||
-      ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9].includes(c.id) ||
+      ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].includes(c.id) ||
       !Object.hasOwn(modes, c.mode) ||
       !Number.isInteger(c.mode) ||
       !Number.isInteger(c.lesson) ||
@@ -420,7 +427,7 @@ function register(c) {
                 " / 7</p>",
             )
             .join("")
-    }${c.id === 5 ? "<p>Runs · " + esc(c.experiments.join(", ")) + " · Final " + (c.final === undefined ? "unscored" : c.final + "/40 · seed " + c.seed) + "</p>" : ""}<details><summary>Evidence · ${c.tests.length} test runs</summary><p>Viewed · ${esc(c.viewed.join(", "))}</p>${Object.entries(
+    }${c.id === 10 ? "<p>Scenarios logged · " + c.experiments.length + "/4<br>Trigger · " + (c.triggers.includes(c.limit) ? c.limit + " points" : "unselected") + "</p>" : ""}${c.id === 5 ? "<p>Runs · " + esc(c.experiments.join(", ")) + " · Final " + (c.final === undefined ? "unscored" : c.final + "/40 · seed " + c.seed) + "</p>" : ""}<details><summary>Evidence · ${c.tests.length} test runs</summary><p>Viewed · ${esc(c.viewed.join(", "))}</p>${Object.entries(
       c.notes,
     )
       .map(([k, v]) => "<p>" + esc(k) + " · " + esc(v) + "</p>")
@@ -541,6 +548,8 @@ function page() {
         btn("clue", "Start The Wrong Clue", "primary") +
         "<h2>010 · The Confident Liar</h2><p>Audit a solar flare forecast. Starting archives your current attempt.</p>" +
         btn("flare", "Start The Confident Liar", "primary") +
+        "<h2>011 · The Changing World</h2><p>Audit a coastal warning monitor. Starting archives your current attempt.</p>" +
+        btn("drift", "Start The Changing World", "primary") +
         "</section>"
       );
     case "Settings":
@@ -667,6 +676,7 @@ document.addEventListener("click", (e) => {
   if (a === "pipeline") return fresh(7, 0);
   if (a === "clue") return fresh(8, 0);
   if (a === "flare") return fresh(9, 0);
+  if (a === "drift") return fresh(10, 0);
   if (s.id >= 3) {
     error = feedback = "";
     if (a === "inspect" || a === "proposal") {

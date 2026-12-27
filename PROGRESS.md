@@ -1,6 +1,6 @@
 # Build 07 review
 
-M0 through M9 implemented. M10–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
+M0 through M10 implemented. M11–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
 
 - Beginner and educational review found a need for a distinct transfer defect. The football case now compares a prediction with itself. Foundation examples remain available. No learner study conducted.
 - Engineering, mathematical and scientific review confirmed first divergence at index 2, unchanged inputs, 3 of 5 correct, 2 misses and 60%. Only deterministic synthetic examples are used. Invalid samples stop before scoring.
@@ -64,4 +64,10 @@ Case 010 exposes cancellation in a signed solar forecast score. The learner trac
 
 33 Python and 36 JavaScript tests passed. Counts and individual losses agree exactly. Mean comparisons allow floating-point differences below 1e-12. Chromium and WebKit passed the offline walkthrough. All 19 Chromium axe scans reported no violations. Inspected desktop and phone screenshots and reran M9 in both engines with the final breakdown. Physical iOS, VoiceOver and learner trials remain open.
 
-Next planned milestone is M10 The Changing World.
+## M10 The Changing World
+
+Case 011 separates an incorrect denominator from changing wave frequencies and a changing relationship between waves and crossing safety. The early monitor reports 35%. Confirmed matches give 70% provisionally and 55% once all inspections arrive. Both single-change simulations give 85%, requiring evidence beyond accuracy. Learners compare thresholds, check a transient miss and record a follow-up.
+
+37 Python and 40 JavaScript tests passed. Chromium and WebKit completed the offline walkthrough and targeted M10 progress checks. All 21 Chromium axe scans reported no violations. Inspected phone and desktop screenshots. Device emulation cannot verify physical iOS, VoiceOver or learner understanding. These remain open.
+
+Next planned milestone is M11 The Unstable Brain.

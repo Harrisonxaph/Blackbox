@@ -1000,3 +1000,41 @@ td {
     max-width: none;
   }
 }
+.hero.coast {
+  background:
+    linear-gradient(90deg, #101728 46%, transparent 71%),
+    url(coast.svg) right center / auto 100% no-repeat,
+    #101728;
+}
+.coast h1 {
+  max-width: 51%;
+  font-size: clamp(34px, 4vw, 60px);
+}
+@media (max-width: 680px) {
+  .hero.coast {
+    background:
+      linear-gradient(0deg, #101728 46%, transparent 68%),
+      url(coast.svg) center top / 100% auto no-repeat,
+      #101728;
+    padding-top: 56%;
+  }
+  .coast h1,
+  .hero.coast p {
+    max-width: none;
+  }
+}
+.tide {
+  height: 16px;
+  background: #374655;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 6px 0 16px;
+}
+.tide span {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+}
+.tide.partial span {
+  background: repeating-linear-gradient(45deg, #f9bb59 0 5px, #89532b 5px 10px);
+}
