@@ -49,3 +49,5 @@ M12 uses SHAP 0.54.1 and NumPy during development. shap.LinearExplainer accepts 
 M13 uses pytest 9.2.0 during development. A fixture provides an integer to a test that calls keep and asserts its expected Boolean. python -m pytest discovers and runs the test in an isolated temporary directory for each release. Exit codes 0, 1 and 0 correspond to baseline, candidate and patch. The browser evaluates restricted edits locally using JavaScript. No Python installation is needed for learners.
 
 M14 uses standard-library Python to record paired stage outputs. Browser JavaScript accepts limited arithmetic, comparisons, absolute values and guarded division. It replays fixed inputs and evaluates new examples locally. No remote model, Python server or external grading service is used.
+
+M15 uses CPython record(rows, repaired) to map integer scores and Boolean labels to alert/hit pairs. The browser checks a restricted JavaScript evaluation against these pairs. Blob downloads a local JSON file and File.text reads it back. Neither executes imported code. No new dependencies.

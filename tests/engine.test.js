@@ -1122,3 +1122,140 @@ test("transfer guards reject malformed edits, missing labels and invalid custom 
     /ZeroDivisionError/,
   );
 });
+
+import * as flight from "../public/qualification.js";
+import flightControls from "../public/qualification.json" with { type: "json" };
+const flightCandidate = "alert = score >= 70\nhit = alert and actual";
+function flightAttempt(body = flightCandidate) {
+  const c = {
+    id: 16,
+    mode: 2,
+    help: 0,
+    tests: [],
+    experiments: [],
+    trace: "broken",
+    step: 0,
+    notes: {},
+  };
+  flight.initialize(c);
+  c.traced = true;
+  c.body = body;
+  Object.assign(c.notes, {
+    edit: body,
+    theory: "Receiver",
+    other: "Code",
+    analysis: "Drill counted",
+    diagnosis: "OR",
+    count: "2",
+    observed: "B drill",
+    reason: "boundary",
+    limits: "small",
+    recommend: "hold",
+  });
+  for (const i of [0, 1]) {
+    c.notes.prediction = "Expect threshold";
+    flight.action(c, "instrument" + i);
+    c.notes.predict = "count changes";
+    flight.action(c, "solo" + i);
+  }
+  flight.action(c, "validate");
+  return c;
+}
+test("flight interpreter matches both Python recordings including trace totals", () => {
+  for (const set of Object.values(flightControls)) {
+    assert.deepEqual(flight.run(flightCandidate, set).rows, set.fixed);
+    assert.deepEqual(
+      flight.run("alert = score > 70\nhit = alert or actual", set).rows,
+      set.original,
+    );
+  }
+  const c = flightAttempt();
+  assert.equal(flight.steps(c).at(-1).output, 4);
+  c.trace = "proposal";
+  assert.equal(flight.steps(c).at(-1).output, 2);
+  assert.throws(() => flight.parse("alert = True\nhit = True"));
+  assert.throws(() => flight.parse(flightCandidate)(70, 1));
+});
+test("quiet negative catches equality despite green validation and stays locked", () => {
+  const c = flightAttempt(flightCandidate.replace("and", "=="));
+  assert.ok(c.tests[0].ok);
+  flight.action(c, "seal");
+  assert.ok(c.locked);
+  flight.action(c, "qaFinish");
+  assert.equal(c.done, false);
+  assert.equal(flight.action(c, "validate"), undefined);
+  assert.match(
+    flight.reopen(flight.file(c))["Verification results"],
+    /hold release/,
+  );
+  assert.deepEqual(flight.levels(c), [4, 4, 0, 4]);
+});
+test("lock requires current validation, trace, isolated runs and assessed mode", () => {
+  for (const overrides of [
+    { body: "" },
+    { trials: [] },
+    { tests: [] },
+    { mode: 3 },
+    { traced: false },
+    { experiments: [] },
+  ]) {
+    const c = Object.assign(flightAttempt(), overrides);
+    flight.action(c, "seal");
+    assert.equal(c.locked, false);
+    assert.throws(() => flight.file(c));
+  }
+});
+test("audit round trip checks results and records assistance and repeats", () => {
+  for (const [changes, label] of [
+    [{}, "Independent"],
+    [{ help: 1 }, "Supported"],
+    [{ replay: true }, "Repeat"],
+  ]) {
+    const c = Object.assign(flightAttempt(), changes);
+    flight.action(c, "seal");
+    flight.action(c, "qaFinish");
+    assert.equal(c.done, true);
+    assert.equal(c.assessment, label);
+    assert.deepEqual(flight.levels(c), [4, 4, 4, 4]);
+    assert.deepEqual(flight.reopen(flight.file(c)), flight.report(c));
+    const raw = JSON.parse(flight.file(c));
+    raw.audit["Verification results"] = "false claim";
+    assert.throws(() => flight.reopen(JSON.stringify(raw)));
+  }
+});
+test("only one of fifteen supported flight policies passes both manifests", () => {
+  const valid = [],
+    final = [];
+  for (const threshold of [">", ">=", "==", "<", "<="]) {
+    for (const join of ["and", "or", "=="]) {
+      const body =
+        "alert = score " + threshold + " 70\nhit = alert " + join + " actual";
+      const c = flightAttempt(body);
+      if (!flight.run(body).ok) continue;
+      valid.push(body);
+      flight.action(c, "seal");
+      if (flight.run(body, flightControls.final).ok) final.push(body);
+    }
+  }
+  assert.equal(valid.length, 2);
+  assert.deepEqual(final, [flightCandidate]);
+});
+test("flight backup rejects stale claims and keeps the original evidence intact", () => {
+  const c = flightAttempt();
+  flight.action(c, "seal");
+  flight.action(c, "qaFinish");
+  const copy = structuredClone(c);
+  copy.tests[0].ok = false;
+  flight.restore(copy);
+  assert.equal(copy.tests[0].ok, true);
+  assert.equal(copy.done, true);
+  for (const patch of [
+    { support: true },
+    { experiments: ["0same", "0duplicate"] },
+    { plan: null },
+    { trials: [] },
+    { body: "alert = score > 70\nhit = alert or actual" },
+  ]) {
+    assert.throws(() => flight.restore({ ...structuredClone(c), ...patch }));
+  }
+});

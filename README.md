@@ -16,7 +16,7 @@ Load online once and let the service worker finish caching. Reopen the same URL 
 
 ## Scope
 
-M0 through M14. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, a two-key dictionary update in M3, a denominator assignment in M4, a score-list assignment in M5, three pipeline assignments in M6 and M7, one column-list assignment in M8, a loss assignment in M9, a conditional accuracy assignment in M10, one signed weight update in M11, a sum of attribution terms in M12, a pytest fixture, assertion and decision rule in M13, or two case-specific assignments in M14. No general Python runtime, usage tracking or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
+M0 through M15. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, a two-key dictionary update in M3, a denominator assignment in M4, a score-list assignment in M5, three pipeline assignments in M6 and M7, one column-list assignment in M8, a loss assignment in M9, a conditional accuracy assignment in M10, one signed weight update in M11, a sum of attribution terms in M12, a pytest fixture, assertion and decision rule in M13, two case-specific assignments in M14 or an alert and hit assignment in M15. No general Python runtime, usage tracking or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
 
 ## M2 · False Alarm
 
@@ -89,3 +89,11 @@ Open **Case Library → Start The Regression**. Compare two radio telescope rele
 ## M14 · Independent Investigator
 
 Open **Independent Challenges** or **Case Library**. Whiteout investigates an unsafe glacier landing decision. Overtime audits a game dashboard’s prediction errors. Each starts in independent mode. Write competing hypotheses, predict evidence before opening tools, trace the original Python and run one change at a time. Verify both repairs together and construct a fresh example with your own expected result. The progress record separates first attempts, replays and supported work.
+
+## M15 · Final Qualification
+
+Choose **Independent Challenges → Start Last Signal**. Audit a distress beacon in two short sessions. Inspect two instruments, calculate the expected count and trace the original. Test one change at a time in Repair Workshop. Review your candidate in Model Inspector before locking. A second flight evaluates the frozen candidate once per attempt.
+
+Record limitations and a release decision. **Export audit JSON** saves a single report including the attempt, even after a failed evaluation. **Settings → Read a flight audit** opens it locally without replacing progress. During an open independent qualification this viewer is hidden. Restarting archives the current work and marks another evaluated flight as a repeat. Only share a file after reviewing its notes.
+
+[Phone](docs/signal390.png) · [Desktop](docs/signal1440.png) · [Final evaluation with spoilers](docs/audit1440.png)

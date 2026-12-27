@@ -87,3 +87,9 @@ regression.py creates temporary test modules using only two fixed comparison ope
 ## Cases 015 and 016
 
 investigator.py generates deterministic controls for four combinations of original and repaired stages in each incident. public/investigator.js implements the two bounded expression grammars and expands repeated operations for playback. It keeps reference data separate from edits and compares both intermediate and final values. Each one-factor trial splices just the selected assignment into the original. Evidence logs preserve the chosen tool and prediction. Separate trial and check records preserve submitted code. Restore validates saved outcomes and reconstructs computed results from the fixed inputs. Service worker v14 caches both illustrations, the shared module and Python evidence.
+
+## M15 · Last Signal
+
+qualification.py generates version 1 deterministic synthetic manifests and CPython output pairs. No training, sampling or fitted transforms occur. public/qualification.js interprets two bounded assignments and compares every Boolean pair. Only validation is available for iteration. The seal action freezes evidence and code, including on failure. Only conclusions remain writable. Service worker v15 caches the case, artwork and controls. Final data ships locally for offline availability and is inspectable in source. This is a learning boundary, unsuitable for proctored certification.
+
+The blackbox-flight-v1 JSON carries one attempt plus a readable report. Reopen reconstructs trial and verification outcomes and compares the report before displaying text. It never writes to the attempt store. Local files can be edited and provide no proof of identity or authorship. Keep validation and final manifests stable for v1 readers. Give new flight sets a new format and retain a reader for old reports.

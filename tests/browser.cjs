@@ -1119,6 +1119,78 @@ async function run(engine, executablePath) {
       assert.match(await content(), /Previous work hidden/);
       assert.ok(!(await p.locator("main").textContent()).includes(fix));
     }
+    await go("Challenges");
+    await click("signal");
+    await layouts("signal");
+    await audit();
+    await go("Model");
+    await click("seal");
+    assert.match(await content(), /sealed/);
+    await go("Evidence");
+    await note("theory", "Incorrect instrument");
+    await note("other", "Boolean error");
+    await note("prediction", "Look for 70");
+    await click("instrument0");
+    await note("prediction", "Drill at B");
+    await click("instrument1");
+    await note("observed", "Crew confirms B was a drill");
+    await note("count", "2");
+    await click("qaMath");
+    await go("Debugger");
+    for (let i = 0; i < 12; i++) await click("step");
+    await note("analysis", "B is counted despite False");
+    await note("diagnosis", "Strict threshold and wrong hit gate");
+    await go("Repair");
+    await click("validate");
+    assert.match(await content(), /Mismatch/);
+    await note("edit", "alert = score >= 70\nhit = alert and actual");
+    for (const i of [0, 1]) {
+      await note("predict", i ? "Only D counts" : "A will sound");
+      await click("solo" + i);
+    }
+    await click("validate");
+    await note("reason", "Count only confirmed alerts");
+    await audit();
+    await go("Model");
+    await click("seal");
+    assert.match(await content(), /Final checks passed/);
+    await go("Repair");
+    assert.equal(await p.locator('[data-note="edit"]').count(), 0);
+    await go("Model");
+    await note("limits", "Tiny manifest");
+    await note("recommend", "Keep human backup");
+    await click("qaFinish");
+    await p.reload();
+    await p.waitForSelector('[data-action="flightExport"]');
+    assert.match(await content(), /Completed/);
+    await layouts("audit");
+    await audit();
+    const [download] = await Promise.all([
+      p.waitForEvent("download"),
+      click("flightExport"),
+    ]);
+    await p.click("#settings");
+    await p.setInputFiles("#flightRead", await download.path());
+    await p.waitForFunction(() =>
+      document
+        .querySelector("#auditRead")
+        .textContent.includes("Keep human backup"),
+    );
+    await p.setInputFiles("#flightRead", {
+      name: "bad.json",
+      mimeType: "application/json",
+      buffer: Buffer.from("{}"),
+    });
+    await p.waitForFunction(() =>
+      document
+        .querySelector("#auditRead")
+        .textContent.includes("Invalid flight"),
+    );
+    await click("reset");
+    await p.click("#settings");
+    assert.equal(await p.locator("#flightRead").count(), 0);
+    await go("Model");
+    assert.match(await content(), /sealed/);
     assert.deepEqual(errors, []);
     console.log(engine.name(), "passed");
   } finally {

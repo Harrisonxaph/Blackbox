@@ -33,3 +33,9 @@ M13 records A4 for an effective regression test and verified decision rule, B4 f
 M14 records A4 for passing the current combined repair, B4 for the hand calculation, C4 for verified code with both isolated trials, and D4 for tracing the original and verifying an additional learner-designed example. First independent completions await transfer review. Hints, references and refreshers mark support. Prior work on that incident marks a retry. Free mode earns no levels.
 
 For human review, check whether tool choices distinguish the hypotheses, predictions precede observations, the explanation accounts for masked faults, and the extra test would detect a plausible defect. Require an independent explanation of the engineering decision and limitations before considering transfer. No automatic level 7.
+
+## M15 evidence rubric
+
+Award at most level 4 per demonstrated skill. Python requires a passing candidate on validation. Mathematics requires the hand count. AI engineering requires both outputs on every held-out row. Debugging requires the original trace and two isolated candidate changes. Free exploration has no credit. Record hints, foundations and repeat status. A failed final prevents completion even if validation passed.
+
+For human review, reconcile the code with one concrete signal, independently recompute the ratio, evaluate deployment risks and identify the experiment that distinguishes the hypotheses. Verify authorship before level 6. Require independent transfer to an unfamiliar example for level 7. Text presence alone establishes neither.

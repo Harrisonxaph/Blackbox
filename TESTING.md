@@ -75,3 +75,13 @@ Install pytest (tested with 9.2.0) and run python regression.py to recreate the 
 ## M14 additions
 
 Run python investigator.py to regenerate controls and npm test for Python and Node checks. Compare each stage and result for all four combinations in both incidents. Exercise masking, missing results, invalid input, stale edits, separate interventions, learner checks and imported history. Browser walkthroughs enter through both navigation routes, require predictions, reject faulty work and an incorrect custom expectation, then complete and reload offline. Reset after revealing the reference and expand the matching archive to check that no repair leaks. Apply existing responsive and axe checks to both desks and workshops.
+
+## M15 release checks
+
+Regenerate with `python qualification.py`. Run the full unit suite and offline walkthrough above. Verify CPython parity on both flights, malformed edits, disjoint rows, the original trace, missed boundary, false alert, unchecked interventions, practice lockout, stale changes, a candidate that fails only on the final flight, hint and repeat status, competency evidence and inconsistent report rejection.
+
+The browser test opens Last Signal from Independent Challenges and tries an early lock. It investigates, repairs, locks, checks the edit is read-only, writes the audit and reloads. It downloads the report and opens valid and invalid files in Settings before resetting. Inspect both screenshot sizes for the desk and final results. Confirm offline use, readable text, final outcome labels and no answer disclosure after reset.
+
+### Physical release gate
+
+On iPhone Safari and iPad Safari in both orientations, load once, close, disconnect, relaunch and resume a partial audit. Check zoom, touch targets, external keyboard focus, VoiceOver step announcements and orientation changes during replay. Lock once, download into Files and reopen from Settings. Check offline retention after a browser restart and recovery from an exported progress backup after storage loss. On Windows check keyboard navigation and JSON download and reopen. Record OS, browser, assistive technology and observed defects. Repeat with a beginner explaining the difference between a correct evaluator and a useful alert policy. Keep release sign-off open until reviewed.

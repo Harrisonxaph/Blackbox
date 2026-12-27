@@ -1,3 +1,4 @@
+import * as qualification from "./qualification.js";
 import * as investigator from "./investigator.js";
 import * as regression from "./regression.js";
 import * as attribution from "./attribution.js";
@@ -59,6 +60,12 @@ const pages = {
   Settings: "Settings",
 };
 const casesById = {
+  16: {
+    title: "017 · Last Signal",
+    engine: qualification,
+    page: qualification.page,
+    prefix: "qa",
+  },
   14: {
     title: "015 · Whiteout",
     engine: investigator,
@@ -178,7 +185,9 @@ function read(raw) {
           Array.isArray(c[k]) !== Array.isArray(template[k]),
       ) ||
       !Object.hasOwn(pages, c.page) ||
-      ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].includes(c.id) ||
+      ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].includes(
+        c.id,
+      ) ||
       !Object.hasOwn(modes, c.mode) ||
       !Number.isInteger(c.mode) ||
       !Number.isInteger(c.lesson) ||
@@ -470,7 +479,7 @@ function register(c) {
                 " / 7</p>",
             )
             .join("")
-    }${c.id >= 14 ? investigator.review(c, esc, code) : ""}${c.id === 10 ? "<p>Scenarios logged · " + c.experiments.length + "/4<br>Trigger · " + (c.triggers.includes(c.limit) ? c.limit + " points" : "unselected") + "</p>" : ""}${c.id === 5 ? "<p>Runs · " + esc(c.experiments.join(", ")) + " · Final " + (c.final === undefined ? "unscored" : c.final + "/40 · seed " + c.seed) + "</p>" : ""}<details><summary>Evidence · ${c.tests.length} test runs</summary><p>Viewed · ${esc(c.viewed.join(", "))}</p>${Object.entries(
+    }${c.id >= 14 ? casesById[c.id].engine.review(c, esc, code) : ""}${c.id === 10 ? "<p>Scenarios logged · " + c.experiments.length + "/4<br>Trigger · " + (c.triggers.includes(c.limit) ? c.limit + " points" : "unselected") + "</p>" : ""}${c.id === 5 ? "<p>Runs · " + esc(c.experiments.join(", ")) + " · Final " + (c.final === undefined ? "unscored" : c.final + "/40 · seed " + c.seed) + "</p>" : ""}<details><summary>Evidence · ${c.tests.length} test runs</summary><p>Viewed · ${esc(c.viewed.join(", "))}</p>${Object.entries(
       c.notes,
     )
       .map(([k, v]) => "<p>" + esc(k) + " · " + esc(v) + "</p>")
@@ -566,6 +575,7 @@ function page() {
     case "Challenges":
       return (
         investigator.library(btn) +
+        qualification.library(btn) +
         ("<section><h2>The Goal Judge</h2><p>A referee questions a perfect score. Investigate six unfamiliar football decisions with hints off by default. Write a new loop body and verify it. Starting archives your current attempt.</p>" +
           btn("transfer", "Start independent case", "primary") +
           "</section>")
@@ -601,10 +611,14 @@ function page() {
         "<h2>014 · The Regression</h2><p>Audit a radio telescope release. Starting archives your current attempt.</p>" +
         btn("regression", "Start The Regression", "primary") +
         "</section>" +
-        investigator.library(btn)
+        investigator.library(btn) +
+        qualification.library(btn)
       );
     case "Settings":
       return (
+        (s.id === 16 && s.mode === 2 && !s.locked
+          ? "<section>Audit viewer hidden during independent work. Open from another case.</section>"
+          : '<section><h2>Read a flight audit</h2><label>Open audit without replacing progress<input type="file" id="flightRead" accept=".json"></label><pre id="auditRead" role="status"></pre></section>') +
         "<section><h2>Attempt settings</h2><p>Changing mode or restarting archives the current work. Guided includes prompts. Assisted leaves explanations folded. Independent starts without hints. Free experiment records no achievement.</p>" +
         btn("reset", "Restart case") +
         "<h2>Local progress</h2><p>Export before clearing your browser. Import replaces all local progress with your selected version 1 backup. Only use your own files.</p>" +
@@ -644,7 +658,8 @@ function render() {
   )
     s.viewed.push(lessons[s.lesson][0]);
   if (!s.viewed.includes(s.page)) s.viewed.push(s.page);
-  if (s.mode === 2 && ["Start", "Knowledge"].includes(s.page)) s.support = true;
+  if (!s.locked && s.mode === 2 && ["Start", "Knowledge"].includes(s.page))
+    s.support = true;
   $("nav").innerHTML =
     Object.keys(pages)
       .slice(0, -1)
@@ -730,6 +745,17 @@ document.addEventListener("click", (e) => {
   if (a === "drift") return fresh(10, 0);
   if (a === "brain") return fresh(11, 0);
   if (a === "attribution") return fresh(12, 0);
+  if (a === "signal") return fresh(16, 2);
+  if (a === "flightExport" && s.id === 16 && s.locked) {
+    const file = document.createElement("a");
+    file.download = "last-signal-v1.json";
+    file.href = URL.createObjectURL(
+      new Blob([qualification.file(s)], { type: "application/json" }),
+    );
+    file.click();
+    setTimeout(() => URL.revokeObjectURL(file.href), 10000);
+    return;
+  }
   if (a === "snow" || a === "game") return fresh(a === "snow" ? 14 : 15, 2);
   if (a === "regression") return fresh(13, 0);
   if (s.id >= 3) {
@@ -973,7 +999,9 @@ document.addEventListener("input", (e) => {
         if ($(selector)) $(selector).textContent = "";
       }
       const finish = $('[data-action="' + prefix + 'Finish"]');
-      if (finish) finish.textContent = "Complete investigation";
+      if (finish)
+        finish.textContent =
+          s.id === 16 ? "Save conclusions" : "Complete investigation";
     }
     if (s.id === 2) {
       if (["fp", "fn", "percent"].includes(t.dataset.note)) {
@@ -1016,6 +1044,19 @@ document.addEventListener("change", async (e) => {
   }
   if (t.id === "speed") db.speed = +t.value;
   if (t.id === "mode") return fresh(s.id, +t.value);
+  if (t.id === "flightRead" && t.files.length) {
+    const out = $("#auditRead");
+    try {
+      out.textContent = Object.entries(
+        qualification.reopen(await t.files[0].text()),
+      )
+        .map(([k, v]) => k + "\n" + v)
+        .join("\n\n");
+    } catch {
+      out.textContent = "Invalid flight audit. Progress retained.";
+    }
+    return;
+  }
   if (t.id === "import" && t.files.length) {
     try {
       const data = read(await t.files[0].text());

@@ -1,6 +1,6 @@
 # Release gates
 
-M0 through M14 are implemented. M15 is planned. Every release inherits AGENTS.md, the investigation contract, accessible device checks, provenance and regression tests. Every new mathematical concept needs a worked numerical example, a labelled visual, plain notation, equivalent Python and a professional use and limitation.
+M0 through M15 are implemented. Release sign-off depends on the physical checks in TESTING.md. Every release inherits AGENTS.md, the investigation contract, accessible device checks, provenance and regression tests. Every new mathematical concept needs a worked numerical example, a labelled visual, plain notation, equivalent Python and a professional use and limitation.
 
 ## M0 — Foundation
 

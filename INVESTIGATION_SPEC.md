@@ -66,3 +66,7 @@ The Night Array stops retaining signal 2 under 1.1. Compare versions using datas
 ## Cases 015 and 016 · Independent Investigator
 
 Whiteout combines a scale error and a strict boundary. A change to equality alone is masked by the incorrect conversion on the three incident pads. Overtime combines signed cancellation with a denominator that counts unfinished matches. Isolate each line with the other unchanged. Each investigation requires two distinct tools, an evidence note, a calculation, an original trace, diagnosis, both controlled trials matching the latest repair, successful regression checks and a separate custom test. Record failures as well as successes.
+
+## Flight audit
+
+Case 017 requires competing hypotheses, two predicted instrument observations, a manual count, original trace, Python analysis and diagnosis. Record predictions for both one-line interventions against the original. Validate both outputs together and explain missing coverage. Lock before viewing a second flight. A failed candidate stays frozen and exportable. Require limitations and recommendations for completion. Treat a rerun on known data as practice for transfer review.
