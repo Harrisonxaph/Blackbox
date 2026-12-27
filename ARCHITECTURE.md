@@ -67,3 +67,7 @@ clue.py generates public/clue.json with scikit-learn 1.8.0. Only the 20 training
 ## Case 010
 
 The standard-library generator flare.py records three disjoint chronological panels of 20 synthetic windows and CPython reference results in public/flare.json. The source forecasts are given. No underlying model is fitted. The fixed lookup uses only the first panel. Browser JavaScript groups observations and scores the second panel. The final comparison uses the third panel only after the release action. Offline assets are inspectable, so this is a teaching boundary with no exam security. Replays use identical data. Service worker v9 caches the module, fixture, solar illustration and shared M8/M9 debugger controls.
+
+## Case 011
+
+drift.py builds four deterministic combinations of rough-water frequency and conditional risk, a partial copy of week 3 and a pending week. public/drift.json contains immutable inputs and Python controls. Browser JavaScript recomputes counts, verifies conditional assignments and renders labelled bars on a common scale. The simulation changes the observations while keeping the prediction rule fixed. No training or final evaluation occurs. The v10 offline cache adds drift.js, drift.json and coast.svg.

@@ -55,3 +55,7 @@ Run python clue.py with scikit-learn 1.8.0 and NumPy 2.3.5. Compare the committe
 ## M9 additions
 
 Run python flare.py and compare public/flare.json. Run npm test. Compare individual signed and squared contributions exactly and aggregated floating-point means within 1e-12 across Python and JavaScript. Check bin endpoints, empty groups, malformed pairs, invalid labels, missing-rate fallback and fitting independence. Verify that final results require both validation logs and a prediction. Browser checks cover probability rejection, hand arithmetic, both traces, failed and successful edits, final lock, offline reload and reset. Scan the solar desk and reliability page at the existing widths and with Chromium axe.
+
+## M10 additions
+
+Run python drift.py and compare public/drift.json. Run npm test. Compare all six panels with Python, verify fixed conditional proportions under input changes, preserve readings through label arrival and distinguish missing accuracy from zero. Exercise both guards with both divisors and the inclusive alert boundary. Browser checks cover arithmetic feedback, traces, partial repair failure, all four scenario logs, arrival, threshold trade-offs, saved progress and reveal reset. Apply the existing layouts and axe checks to the coastal desk and weekly comparison.

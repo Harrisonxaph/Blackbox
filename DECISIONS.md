@@ -21,3 +21,5 @@ M7 uses a deterministic two-feature linear model so the weights and transformati
 M8 uses a one-question tree so every guess is inspectable. Seed 73 fixes training and permutation settings. A deliberately perfect proxy hides a useful noisy signal. Reversing the beacon retains the same labels by construction. The exercise tests sensitivity and cannot establish a real intervention effect.
 
 M9 keeps all forecast probabilities above 50% in the main case so event probability is also confidence in the favored class. Equal-sized groups hide opposite signed errors. A lookup fitted on earlier windows improves validation and worsens final Brier. Freeze it before comparison and never use the final panel to choose a new correction.
+
+M10 uses groups of five to keep the arithmetic hand-checkable. Two controlled changes each produce 85% accuracy, so the learner needs the conditional rates to distinguish them. Simulated inspections arrive in a biased order. Only complete weeks enter performance alerts. This simple policy can delay detection, so real operations would also need a check on overdue labels.

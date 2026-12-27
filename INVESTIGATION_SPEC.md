@@ -46,3 +46,7 @@ A fictional kart crew suspects a beacon causes skids. Predict the sensitive feat
 ## Case 010 · The Confident Liar
 
 Trace window 11 after predicting its printed contribution. Diagnose the zero signed mean. Test a squared penalty on the individual losses, inspect empty and occupied bins and log raw and adjusted scores. A written prediction precedes release of the final comparison. The prediction and scoring line then lock for the attempt. Explain why the two comparisons differ. Practice keeps final results closed.
+
+## Case 011 · The Changing World
+
+Buoy 07 reports a fall from 95% to 35%. Reconstruct rough-water shares, predict and trace the incomplete week, then repair both the divisor and its guard. Compare four scenarios with fixed predictions for each input type. Receive the missing labels and compare complete weeks. Apply a threshold to a one-miss perturbation and a larger decline. Explain why an alert alone cannot justify retraining.

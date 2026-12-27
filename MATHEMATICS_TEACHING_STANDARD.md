@@ -29,3 +29,5 @@ The four repaired estimates [7, 6, 9, 14] kg have signed errors [−1, 1, 1, −
 M8 subtracts shuffled accuracy from baseline accuracy in percentage points. Beacon drops of 60, 40, 40, 60 and 40 sum to 240. Dividing by five gives 48 points. Maximum minus minimum gives a 20-point range. These five repeats describe sensitivity to ordering on one validation panel. They do not measure sampling uncertainty.
 
 M9 uses four equal-width intervals, left closed and right open except for the last endpoint 1. Plot each occupied bin at mean forecast and positive fraction. Empty bins have no coordinates. Validation gives (0.6, 0.7) and (0.9, 0.8). Windows 2 and 11 give ((0.6 − 1)² + (0.9 − 0)²) ÷ 2 = 0.485. Binary Brier averages squared differences across individual cases. A small score alone does not establish calibration.
+
+M10 compares rough share (5/20 versus 15/20) and unsafe fraction among rough readings (4/5 versus 2/5). The partial score is 7/10, not 7/20. Full week 3 has 11/20 matches. With no labels a rate is undefined. All bars use 0–100%. One miss in twenty costs five percentage points. The alert compares the drop from 95% with an inclusive threshold.

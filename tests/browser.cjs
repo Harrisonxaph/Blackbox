@@ -731,6 +731,83 @@ async function run(engine, executablePath) {
     assert.doesNotMatch(await content(), /Verified reference/);
     await go("Model");
     assert.doesNotMatch(await content(), /Final Brier/);
+    await go("Cases");
+    await click("drift");
+    await layouts("coast");
+    await audit();
+    await p.click("main .primary");
+    await p.click("main .primary");
+    await note("before", "25");
+    await note("after", "75");
+    await note("partial", "35");
+    await click("driftMath");
+    assert.match(await content(), /inspected readings only/);
+    await note("partial", "70");
+    await click("driftMath");
+    assert.match(await content(), /provisional score agree/);
+    await note(
+      "prediction",
+      "Seven out of twenty is 35%, which penalises late labels.",
+    );
+    await go("Debugger");
+    for (let i = 0; i < 4; i++) await click("step");
+    assert.match(await content(), /First divergence/);
+    await note(
+      "diagnosis",
+      "Missing reports count as misses. With none, do not score.",
+    );
+    await go("Repair");
+    await click("driftTests");
+    assert.match(await content(), /Review the denominator/);
+    await note("edit", "accuracy = correct / known if total else None");
+    await click("driftTests");
+    assert.match(await content(), /ZeroDivisionError/);
+    await note("edit", "accuracy = correct / known if known else None");
+    await click("driftTests");
+    assert.match(await content(), /Monitoring checks passed/);
+    await click("inspect");
+    for (let i = 0; i < 4; i++) await click("step");
+    assert.match(await content(), /Output · 0.7 /);
+    await go("Model");
+    await click("logDrift");
+    for (const a of ["changeMix", "changeLink", "changeMix"]) {
+      await click(a);
+      await click("logDrift");
+    }
+    assert.match(await content(), /Week 3 · Wait for labels/);
+    await layouts("weekly");
+    await audit();
+    await note(
+      "explanation",
+      "The mix and the risk among rough crossings can each lower accuracy.",
+    );
+    await click("arrival");
+    assert.match(await content(), /Week 3 · 20\/20 inspected · 55%/);
+    await click("trigger5");
+    assert.match(await content(), /Rule response · Investigate/);
+    await click("trigger45");
+    assert.match(await content(), /Week 3 · Watch/);
+    await click("trigger15");
+    assert.match(await content(), /Week 3 · Investigate/);
+    await note(
+      "follow",
+      "Fifteen points ignores a single random miss. Check label rules and another complete week.",
+    );
+    await click("driftFinish");
+    assert.match(await content(), /Case saved/);
+    await p.reload();
+    await p.waitForSelector('[data-action="driftFinish"]');
+    assert.match(await content(), /Completed/);
+    await go("Progress");
+    assert.match(await content(), /Scenarios logged · 4\/4/);
+    assert.match(await content(), /Trigger · 15 points/);
+    await go("Repair");
+    for (let i = 0; i < 4; i++) await click("hint");
+    assert.match(await content(), /Verified reference/);
+    await p.click("#settings");
+    await click("reset");
+    await go("Repair");
+    assert.doesNotMatch(await content(), /Verified reference/);
     assert.deepEqual(errors, []);
     console.log(engine.name(), "passed");
   } finally {

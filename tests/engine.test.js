@@ -664,3 +664,100 @@ test("seal until verified repair, both validation runs and prediction", () => {
   c.mode = 3;
   assert.throws(() => flare.restore(c));
 });
+
+import * as drift from "../public/drift.js";
+import coast from "../public/drift.json" with { type: "json" };
+test("coastal scenarios and traces reproduce Python with delayed labels", () => {
+  assert.deepEqual(coast.rows.map(drift.inspect), coast.controls);
+  for (const s of coast.controls) {
+    assert.equal(
+      drift.parse("accuracy = correct / known if known else None")(s),
+      s.accuracy,
+    );
+    assert.equal(
+      drift.parse("accuracy = correct / total if total else None")(s),
+      s.broken,
+    );
+  }
+  assert.equal(drift.steps({ trace: "broken" }).at(-1).output, 0.35);
+  assert.equal(drift.steps({ trace: "fixed" }).at(-1).output, 0.7);
+});
+test("reject malformed readings and invalid guard syntax", () => {
+  for (const r of [
+    [],
+    [[1]],
+    [[0, 0, 1]],
+    [[null, 1]],
+    [[1, 2]],
+    [[true, 1]],
+    [[1, false]],
+  ])
+    assert.throws(() => drift.inspect(r));
+  for (const b of [
+    "accuracy = .7",
+    "accuracy = correct / known",
+    "accuracy = correct / known if known else 0",
+    "accuracy = correct / known if known else None; print(0)",
+  ])
+    assert.throws(() => drift.parse(b));
+  assert.throws(
+    () =>
+      drift.parse("accuracy=correct/known if total else None")(
+        coast.controls[5],
+      ),
+    /ZeroDivisionError/,
+  );
+});
+test("alerts require full labels and include the threshold boundary", () => {
+  const s = coast.controls;
+  assert.equal(drift.alertFor(s[4], 5), "Wait for labels");
+  assert.equal(drift.alertFor(s[5], 5), "Wait for labels");
+  assert.equal(drift.alertFor(s[1], 15), "Watch");
+  assert.equal(drift.alertFor(s[3], 15), "Investigate");
+  assert.equal(drift.alertFor(s[3], 45), "Watch");
+  assert.equal(drift.alertFor({ ...s[0], accuracy: 0.9 }, 5), "Investigate");
+  assert.throws(() => drift.alertFor(s[0], -1));
+});
+test("only the correct divisor and guard pass the drift workshop", () => {
+  const c = {
+    notes: {
+      before: "25",
+      after: "75",
+      partial: "70",
+      prediction: "p",
+      diagnosis: "d",
+      explanation: "e",
+      follow: "f",
+    },
+    experiments: [],
+    tests: [],
+    mode: 2,
+    traced: true,
+    step: 0,
+  };
+  drift.initialize(c);
+  const act = (a) => drift.action(c, a);
+  for (const divisor of ["total", "known"])
+    for (const guard of ["total", "known"]) {
+      c.body = c.notes.edit =
+        "accuracy = correct / " + divisor + " if " + guard + " else None";
+      act("driftTests");
+      assert.equal(c.tests.at(-1).ok, divisor === "known" && guard === "known");
+    }
+  act("logDrift");
+  for (const x of ["changeMix", "changeLink", "changeMix"]) {
+    act(x);
+    act("logDrift");
+  }
+  act("arrival");
+  act("driftFinish");
+  assert.equal(c.done, false);
+  act("trigger15");
+  act("driftFinish");
+  drift.restore(c);
+  assert.equal(c.done, true);
+  act("arrival");
+  assert.equal(c.done, false);
+  c.scenario = 4;
+  assert.throws(() => drift.restore(c));
+});
