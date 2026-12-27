@@ -1,0 +1,19 @@
+<svg viewBox="0 0 560 390" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101728"/><stop offset=".7" stop-color="#433768"/><stop offset="1" stop-color="#f19b76"/></linearGradient>
+<linearGradient id="metal" x2=".5" y2="1"><stop stop-color="#dcffff"/><stop offset="1" stop-color="#516792"/></linearGradient>
+<pattern id="stars" width="93" height="81" patternUnits="userSpaceOnUse"><circle cx="24" cy="33" r="1" fill="#cdf2ff"/><circle cx="62" cy="62" r=".7" fill="#fff"/><circle cx="40" cy="12" r="1.2" fill="#a3a6cd"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0H560V390H0z"/><path fill="url(#stars)" d="M0 0H560V300H0z"/>
+<path fill="#292948" d="M0 227L190 302L290 251L449 317L526 264L560 271V390H0"/>
+<path fill="#101728" d="M0 283L215 345L307 314L470 324L560 301V390H0Z"/>
+<path d="M339 330L382 197L436 330ZM365 251L417 302M405 251L353 302" stroke="#69829d" stroke-width="12" fill="none"/>
+<path d="M318 328H455" stroke="#eeb174" stroke-width="10"/>
+<g transform="translate(377 178) rotate(-30)">
+<path d="M-131-26Q0 183 131-26" fill="url(#metal)"/>
+<path d="M-88-20Q0 166 88-20M0-15V76" stroke="#415778" fill="none" stroke-width="3"/>
+<ellipse cy="-26" rx="131" ry="33" fill="#344464" stroke="#c5e8ff" stroke-width="5"/>
+<path d="M-111-21L0-108L111-21M0-108V4" stroke="#d4e4f8" stroke-width="4" fill="none"/>
+<rect x="-12" y="-123" width="24" height="34" rx="5" fill="#fcb743"/>
+<path d="M-32-127Q0-157 32-127M-49-139Q0-187 49-139" stroke="#68f5ff" fill="none" stroke-width="4"/>
+</g></svg>

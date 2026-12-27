@@ -926,3 +926,90 @@ test("a one-flight repair fails and comparisons are required before completion",
   c.load = 3;
   assert.throws(() => attr.restore(c));
 });
+
+import * as release from "../public/regression.js";
+import sky from "../public/regression.json" with { type: "json" };
+const boundary =
+  "@pytest.fixture\ndef edge():\n    return 70\n\ndef test_edge(edge):\n    assert keep(edge) == True";
+test("release decisions and boundary assertions agree with Python and pytest", () => {
+  for (const b of sky.builds) {
+    const body = "return score " + b.operator + " 70";
+    const r = release.evaluate(body, boundary);
+    assert.equal(r.percent, b.percent);
+    assert.equal(r.green, b.exit === 0);
+    assert.deepEqual(
+      sky.scores.map((x) => Number(release.parse(body)(x))),
+      b.guesses,
+    );
+  }
+  assert.equal(release.steps({ trace: "broken" }).at(-1).output, false);
+  assert.equal(release.steps({ trace: "fixed" }).at(-1).output, true);
+});
+test("regression rejects malformed tests and weak assertions", () => {
+  for (const src of [
+    boundary.replace("    return", "return"),
+    boundary.replace("70", "070"),
+    boundary.replace("==", "="),
+    boundary.replace("edge():", "edge()"),
+    boundary + "\nprint(0)",
+  ])
+    assert.throws(() => release.readSpec(src));
+  for (const src of [
+    "return True",
+    "return score >= 070",
+    "return score >= 70; print(0)",
+  ])
+    assert.throws(() => release.parse(src));
+  for (const src of [
+    boundary.replace("True", "False"),
+    boundary.replace("70", "71"),
+  ])
+    assert.equal(release.evaluate("return score >= 70", src).ok, false);
+});
+test("release tests check the full integer contract", () => {
+  for (const op of [">", ">=", "<", "<=", "=="])
+    for (let i = 0; i <= 100; i++) {
+      const valid = (op === ">" && i === 69) || (op === ">=" && i === 70);
+      assert.equal(
+        release.evaluate("return score " + op + " " + i, boundary).ok,
+        valid,
+      );
+    }
+});
+test("no skipping rollback or promotion after a failed test", () => {
+  const c = {
+    notes: {
+      old: "90",
+      new: "80",
+      drop: "10",
+      prediction: "p",
+      diagnosis: "d",
+      explanation: "e",
+    },
+    mode: 2,
+    experiments: [],
+    tests: [],
+    traced: true,
+    step: 0,
+  };
+  release.initialize(c);
+  const act = (a) => release.action(c, a);
+  act("promote");
+  assert.equal(c.stage, 0);
+  act("rollback");
+  act("promote");
+  assert.equal(c.stage, 1);
+  act("smoke");
+  act("regTests");
+  act("promote");
+  assert.equal(c.stage, 2);
+  c.notes.spec = boundary;
+  c.notes.edit = c.body = "return score >= 70";
+  act("regTests");
+  act("promote");
+  act("regFinish");
+  release.restore(c);
+  assert.equal(c.done, true);
+  c.notes.spec = boundary.replace("70", "71");
+  assert.throws(() => release.restore(c));
+});

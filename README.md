@@ -16,7 +16,7 @@ Load online once and let the service worker finish caching. Reopen the same URL 
 
 ## Scope
 
-M0 through M12. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, a two-key dictionary update in M3, a denominator assignment in M4, a score-list assignment in M5, three pipeline assignments in M6 and M7, one column-list assignment in M8, a loss assignment in M9, a conditional accuracy assignment in M10, one signed weight update in M11, or a sum of attribution terms in M12. No general Python runtime, usage tracking or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
+M0 through M13. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, a two-key dictionary update in M3, a denominator assignment in M4, a score-list assignment in M5, three pipeline assignments in M6 and M7, one column-list assignment in M8, a loss assignment in M9, a conditional accuracy assignment in M10, one signed weight update in M11, a sum of attribution terms in M12, or a pytest fixture, assertion and decision rule in M13. No general Python runtime, usage tracking or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
 
 ## M2 · False Alarm
 
@@ -81,3 +81,7 @@ Open **Case Library → Start The Unstable Brain**. Work through one robot arm u
 ## M12 · Inside the Black Box
 
 Open **Case Library → Start Inside the Black Box**. A polar research drone predicts 22 Wh but the explanation panel totals 26 Wh. Rebuild the signed contributions, inspect both feature orders and compare local and global importance. Change the reference flights and try carrying one fewer sample pack. Recorded SHAP checks work offline without installing Python.
+
+## M13 · The Regression
+
+Open **Case Library → Start The Regression**. Compare two radio telescope releases on the same signals. Write a pytest fixture and assertion that catch a boundary failure, repair the decision and rehearse rollback, verification and promotion. Independent mode leaves both test bodies for the learner. All release actions are local simulations.

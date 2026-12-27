@@ -1,3 +1,4 @@
+import * as regression from "./regression.js";
 import * as attribution from "./attribution.js";
 import * as brain from "./brain.js";
 import * as drift from "./drift.js";
@@ -57,6 +58,12 @@ const pages = {
   Settings: "Settings",
 };
 const casesById = {
+  13: {
+    title: "014 · The Regression",
+    engine: regression,
+    page: regression.page,
+    prefix: "reg",
+  },
   12: {
     title: "013 · Inside the Black Box",
     engine: attribution,
@@ -158,7 +165,7 @@ function read(raw) {
           Array.isArray(c[k]) !== Array.isArray(template[k]),
       ) ||
       !Object.hasOwn(pages, c.page) ||
-      ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].includes(c.id) ||
+      ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].includes(c.id) ||
       !Object.hasOwn(modes, c.mode) ||
       !Number.isInteger(c.mode) ||
       !Number.isInteger(c.lesson) ||
@@ -447,7 +454,7 @@ function register(c) {
       .map(([k, v]) => "<p>" + esc(k) + " · " + esc(v) + "</p>")
       .join(
         "",
-      )}${c.tests.map((t) => code((t.ok ? "Passed" : "Revise") + " · help " + esc(t.help) + " · " + t.body)).join("")}</details></section>`;
+      )}${c.tests.map((t) => code((t.ok ? "Passed" : "Revise") + " · help " + esc(t.help) + " · " + t.body + (c.id === 13 ? "\n" + t.spec : ""))).join("")}</details></section>`;
   const verified = passed(c);
   const math =
     Number(c.notes.percent?.trim()) ===
@@ -568,6 +575,8 @@ function page() {
         btn("brain", "Start The Unstable Brain", "primary") +
         "<h2>013 · Inside the Black Box</h2><p>Audit an Antarctic flight explanation. Starting archives your current attempt.</p>" +
         btn("attribution", "Start Inside the Black Box", "primary") +
+        "<h2>014 · The Regression</h2><p>Audit a radio telescope release. Starting archives your current attempt.</p>" +
+        btn("regression", "Start The Regression", "primary") +
         "</section>"
       );
     case "Settings":
@@ -697,6 +706,7 @@ document.addEventListener("click", (e) => {
   if (a === "drift") return fresh(10, 0);
   if (a === "brain") return fresh(11, 0);
   if (a === "attribution") return fresh(12, 0);
+  if (a === "regression") return fresh(13, 0);
   if (s.id >= 3) {
     error = feedback = "";
     if (a === "inspect" || a === "proposal") {
@@ -920,6 +930,13 @@ document.addEventListener("input", (e) => {
     if (s.id >= 3) {
       const prefix = casesById[s.id].prefix;
       feedback = "";
+      if (s.id === 13 && ["spec", "edit"].includes(t.dataset.note)) {
+        $("#regResults").textContent = "Edit changed. Test again.";
+        if (s.stage === 3) {
+          s.stage = 2;
+          s.experiments.pop();
+        }
+      }
       if (t.dataset.note === "edit") {
         s.body = t.value;
         s.trace = "broken";

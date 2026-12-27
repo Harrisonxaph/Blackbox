@@ -79,3 +79,7 @@ brain.py records four double-precision scalar SGD checks and four CPU training r
 ## Case 013
 
 attribution.py records deterministic SHAP explanations for a fixed linear model in public/attribution.json. Both reference groups are equally weighted within group. The browser independently computes background means, feature deviations, both replacement orders and mean absolute attributions. A bounded expression interpreter checks a proposed sum against the recording. Only the local trial changes when cargo changes. The global audit always uses four original flights. Service worker v12 caches the case module, evidence and illustration.
+
+## Case 014
+
+regression.py creates temporary test modules using only two fixed comparison operators and the source-controlled boundary test. It runs pytest for each release and records exit codes, decisions and version identifiers in public/regression.json. JavaScript interprets a bounded fixture, Boolean assertion and comparison locally. No learner code enters the Python process. The rehearsal restores the previous bundle, rechecks ten recorded decisions and the boundary, and permits promotion only with a passing current test and rule. Editing either after promotion returns to the verified baseline. Service worker v13 caches the module, recording and dish artwork.

@@ -27,3 +27,5 @@ M10 teaches a conditional expression by reading the guard first. An integer coun
 M11 separates multiplication from exponentiation and printed output from the stored weight. Explain signed subtraction, assignment order, tensor construction, named arguments, gradient attributes and method calls. Show why clearing gradients precedes repeated differentiation and how the optimiser changes parameters.
 
 M12 covers list means, signed numbers, parentheses and abs. Contrast the assignment of a signed total with the use of absolute values for aggregate magnitude. Explain the import, masker, explainer call and the meaning of values and base_values before asking learners to interpret the recording.
+
+M13 distinguishes assignment from equality and explains def, indented return, Boolean comparisons, assert and AssertionError. Introduce pytest decorators, fixture lookup by parameter name and test discovery. Show how a call pauses an assignment before the return supplies its value. Trace the fixed contract separately from the learner’s editable test.

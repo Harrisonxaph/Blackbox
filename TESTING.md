@@ -67,3 +67,7 @@ Install CPU PyTorch in the development Python environment (tested with 2.16.0+cp
 ## M12 additions
 
 With SHAP 0.54.1 installed, run python attribution.py to regenerate the recording. Run npm test. Four Python tests skip without SHAP. Compare both reference groups with the direct formula and all feasible flights with the additive identity. Reject invalid loads, malformed edits and a repair that works only for positive cargo. Check both replacement orders, background sensitivity, fixed global rows, counterfactual energy, completion, offline reload and reset. Apply the existing layouts and axe checks to the polar desk and attribution view.
+
+## M13 additions
+
+Install pytest (tested with 9.2.0) and run python regression.py to recreate the recorded controls. Run npm test. Four new Python tests skip without pytest. Verify all three actual pytest outcomes, integer edges, validation, the tolerance tie and all 505 supported operator/threshold pairs. Exercise weak tests, the failing candidate, a neighbouring-score failure, successful patch, blocked promotion, restored decisions, reload, post-promotion edits and independent reset offline. Apply existing layout and axe checks to the dish desk and repair workshop.

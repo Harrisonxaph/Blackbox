@@ -1,4 +1,4 @@
-const key = "blackbox-07-v12";
+const key = "blackbox-07-v13";
 self.oninstall = (e) =>
   e.waitUntil(
     caches
@@ -20,6 +20,9 @@ self.oninstall = (e) =>
           "./drift.js",
           "./brain.js",
           "./attribution.js",
+          "./regression.js",
+          "./regression.json",
+          "./dish.svg",
           "./attribution.json",
           "./polar.svg",
           "./brain.json",
