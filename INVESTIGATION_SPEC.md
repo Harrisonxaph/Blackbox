@@ -58,3 +58,7 @@ A robot arm moves away from its goal. Calculate a loss, signed slope and downhil
 ## Case 013 · Inside the Black Box
 
 Audit flight A under the Mixed reference. Predict the unsigned panel output, trace the first divergence and repair the total. Check four original flights and three feasible cargo counts under both backgrounds. Log two packs under each background and one pack under Mixed. Compare local and global rankings. Explain why changing a prediction does not establish a physical cause and propose a measurement.
+
+## Case 014 · The Regression
+
+The Night Array stops retaining signal 2 under 1.1. Compare versions using dataset sky-01 and frozen model pulse-4. Trace the boundary check, construct a fixture and assertion, and verify a patch. Rehearse restoring 1.0, match the saved outputs and promote 1.1.1 only after all checks pass. Record the decision and remaining risk. Signal 8 is a pre-existing miss.

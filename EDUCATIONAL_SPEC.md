@@ -39,3 +39,5 @@ M10 introduces distributions as counts of calm and rough readings. Keep the warn
 M11 begins with a single position dial and a bowl of squared losses. Predict the opposite-direction case before inspecting automatic differentiation. Trace one update and test an edit against independent starting positions. Then change only the learning rate, inspect every unit over time and justify a further controlled experiment.
 
 M12 builds from a typical prediction and signed adjustments to mean absolute feature contributions. A plausible global ranking can be misleading on one flight. Learners diagnose a sign error and distinguish changing a comparison group from changing a feasible model input.
+
+M13 uses a ticket scanner to teach a failing assertion, a repair and a reusable pytest fixture. Transfer the reasoning to a telescope where the direction of the comparison differs. Distinguish an ineffective passing test, a real regression and a setup error. Require a release justification that accounts for persistent model errors.

@@ -939,6 +939,83 @@ async function run(engine, executablePath) {
     await click("reset");
     await go("Repair");
     assert.doesNotMatch(await content(), /Verified reference/);
+    await go("Cases");
+    await click("regression");
+    await layouts("dish");
+    await audit();
+    await p.click("main .primary");
+    await p.click("main .primary");
+    await note("old", "90");
+    await note("new", "80");
+    await note("drop", "10");
+    await click("regMath");
+    assert.match(await content(), /accuracies and the drop agree/);
+    await note(
+      "prediction",
+      "The boundary test fails despite meeting the tolerance.",
+    );
+    await go("Debugger");
+    for (let i = 0; i < 5; i++) await click("step");
+    assert.match(await content(), /FAIL · AssertionError/);
+    await note("diagnosis", "Strict comparison misses equality at 70.");
+    await go("Model");
+    await click("rollback");
+    await click("smoke");
+    await click("promote");
+    assert.match(await content(), /Blocked/);
+    await go("Repair");
+    await click("regTests");
+    assert.match(await content(), /missed the defect/);
+    const spec = await p.inputValue('[data-note="spec"]');
+    await note("spec", spec.replace("71", "70"));
+    await click("regTests");
+    assert.match(await content(), /Candidate 1.1 · FAIL/);
+    await note("edit", "return score >= 69");
+    await click("regTests");
+    assert.match(await content(), /101 integer scores · FAIL/);
+    await note("edit", "return score >= 70");
+    await click("regTests");
+    assert.match(await content(), /Regression checks passed/);
+    await layouts("regression");
+    await audit();
+    await click("inspect");
+    for (let i = 0; i < 5; i++) await click("step");
+    assert.match(await content(), /PASS · no printed output/);
+    await go("Model");
+    await click("promote");
+    assert.match(await content(), /Active · 1.1.1/);
+    await note(
+      "explanation",
+      "Roll back 1.1 because 70 failed. All ten matched 1.0 after restore. Patch 1.1.1 still misses signal 8.",
+    );
+    await click("regFinish");
+    assert.match(await content(), /Case saved/);
+    await p.reload();
+    await p.waitForSelector('[data-action="regFinish"]');
+    assert.match(await content(), /Completed/);
+    await go("Repair");
+    await note("spec", spec);
+    await go("Model");
+    await click("promote");
+    assert.match(await content(), /Blocked/);
+    await go("Repair");
+    for (let i = 0; i < 4; i++) await click("hint");
+    assert.match(await content(), /Verified reference/);
+    await p.click("#settings");
+    await click("reset");
+    await go("Repair");
+    assert.doesNotMatch(await content(), /Verified reference/);
+    await p.selectOption("#mode", "2");
+    await go("Repair");
+    assert.doesNotMatch(await content(), /Verified reference/);
+    assert.doesNotMatch(
+      await p.inputValue('[data-note="spec"]'),
+      /return 70|assert keep/,
+    );
+    await note("spec", spec.replace("71", "70"));
+    await note("edit", "return score >= 70");
+    await click("regTests");
+    assert.match(await content(), /Regression checks passed/);
     assert.deepEqual(errors, []);
     console.log(engine.name(), "passed");
   } finally {

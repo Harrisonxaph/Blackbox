@@ -1,6 +1,6 @@
 # Build 07 review
 
-M0 through M12 implemented. M13–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
+M0 through M13 implemented. M14–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
 
 - Beginner and educational review found a need for a distinct transfer defect. The football case now compares a prediction with itself. Foundation examples remain available. No learner study conducted.
 - Engineering, mathematical and scientific review confirmed first divergence at index 2, unchanged inputs, 3 of 5 correct, 2 misses and 60%. Only deterministic synthetic examples are used. Invalid samples stop before scoring.
@@ -82,4 +82,10 @@ Case 013 audits a polar drone energy explanation. The panel reports 26 Wh after 
 
 45 Python and 48 JavaScript tests passed with SHAP 0.54.1. Chromium and WebKit completed the full offline walkthrough and targeted checks of both feature orders. All 25 Chromium axe scans reported no violations. Inspected phone and desktop screenshots. Physical iOS, VoiceOver and learner trials remain open. The browser computes the independent linear case locally using a fixed synthetic model.
 
-Next planned milestone is M13 The Regression.
+## M13 The Regression
+
+Case 014 compares a fixed radio telescope model under three settings versions. The candidate meets the ten-point accuracy tolerance but fails the required boundary assertion. Real pytest runs passed on 1.0, failed on 1.1 and passed on 1.1.1. Learners construct a fixture and assertion, repair a comparison, restore the baseline and verify the patch in a local rehearsal.
+
+49 Python and 52 JavaScript tests passed. Chromium and WebKit completed the full offline walkthrough and targeted independent-mode checks. All 27 Chromium axe scans reported no violations. Inspected phone and desktop screenshots. Physical iOS, VoiceOver and learner trials remain open. The ten signals cannot establish future performance.
+
+Next planned milestone is M14 Independent Investigator.
