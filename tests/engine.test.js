@@ -82,3 +82,78 @@ test("Original diverges at tie only", () => {
     assert.equal(trace[2].info.includes("divergence"), sample === 5);
   }
 });
+import * as matrix from "../public/matrix.js";
+import pairs from "../public/matrix.json" with { type: "json" };
+const update = "counts[truth][guess] += 1";
+test("Nested browser snapshots match Python for both axis orders", () => {
+  for (const [edit, expected] of [
+    [update, pairs.reference],
+    ["counts[guess][truth] += 1", pairs.original],
+  ]) {
+    const steps = matrix.replay(edit).filter((t) => t.line === 5);
+    assert.deepEqual(
+      steps.map((t) => t.counts),
+      expected,
+    );
+    for (const [i, t] of steps.entries()) {
+      const v = matrix.measures(t.counts);
+      assert.equal(v[4] + v[5], i + 1);
+      assert.equal(v[6] + v[7], i + 1);
+    }
+  }
+  assert.deepEqual(
+    matrix.measures(pairs.reference.at(-1)),
+    [3, 1, 2, 2, 4, 4, 5, 3],
+  );
+});
+test("Matrix guard, absent classes and repair grammar", () => {
+  for (const [a, p] of [
+    [[], []],
+    [[0], []],
+    [[2], [0]],
+    [[1], [false]],
+  ])
+    assert.throws(() => matrix.replay(update, a, p));
+  assert.ok(matrix.valid(update));
+  assert.ok(matrix.valid("counts [ truth ][ guess ]+=1"));
+  for (const edit of [
+    "counts[guess][truth] += 1",
+    "counts[truth][guess] = 1",
+    "counts[truth][truth] += 1",
+    "counts[2][guess] += 1",
+    "counts[truth] += 1",
+    "print(1)",
+  ])
+    assert.ok(!matrix.valid(edit));
+  assert.deepEqual(
+    matrix.measures(matrix.replay(update, [0], [1]).at(-1).counts),
+    [0, 1, 0, 0, 1, 0, 0, 1],
+  );
+});
+test("Controlled flip and backup validation preserve fixed inputs", () => {
+  const c = {
+    notes: {},
+    tests: [],
+    experiments: [],
+    step: 0,
+    trace: "broken",
+    done: false,
+  };
+  matrix.initialize(c);
+  matrix.action(c, "reverse3");
+  matrix.restore(c);
+  assert.equal(c.experiments[0], "3");
+  assert.equal(pairs.predictions[3], 1);
+  assert.equal(matrix.complete(c), false);
+  c.experiments.push("8");
+  assert.throws(() => matrix.restore(c));
+});
+test("Each cell and margin lists exactly its contributing transmissions", () => {
+  const counts = matrix.measures(pairs.reference.at(-1));
+  assert.deepEqual(
+    counts.map((_, i) => matrix.contributors(i).length),
+    counts,
+  );
+  assert.deepEqual(matrix.contributors(1), [2]);
+  assert.deepEqual(matrix.contributors(2), [1, 4]);
+});

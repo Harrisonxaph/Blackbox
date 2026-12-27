@@ -17,3 +17,11 @@ Extend step records with dictionary keys, function arguments, return values and 
 alarm.py generates public/rover.json from ten fixed synthetic score and observation pairs. It records counts for four configurations and nine independent Boolean controls. The static alarm.js module interprets a restricted integer comparison without eval. Its four-line decision trace is a browser simulation. The count example is a plain Python expansion of the original path. No code entered by a learner reaches Python.
 
 Case index 2 extends version 1 attempts with sample index, threshold, expression and a list of tested thresholds. Old M1 records require no migration. Restore validates the additional fields, checks the current expression and recalculates completion. The service worker caches the additional module, data and illustration under v2. Close older tabs after the new worker finishes installing.
+
+## M3 · Matrix adapter
+
+matrix.py produces public/matrix.json with deterministic synthetic lists, CPython snapshots after each pair for both key orders and expected results for independent controls. No model is trained. matrix.js simulates the five-line counting loop, including the final range exhaustion event. Each snapshot copies both inner mappings to avoid later updates rewriting earlier evidence. JSON serialises integer keys as strings. Restrict key selection to binary integers and validate labels before lookup.
+
+The learner parser accepts exactly two keys selected from truth, guess, 0 and 1 followed by an assignment or addition of one digit. It evaluates key values and updates counts locally. Live cell filters compute membership directly from raw pairs. Prefix checks compare every cell against Python after every incident update. Invalid samples go through a common guard independently of the learner instruction.
+
+Attempt index 3 uses version 1 notes, test history, trace state, assistance and flipped indexes. Restore rejects invalid indexes, inconsistent edits and out-of-range replay positions. Recompute completion before display. Cache v3 includes the module, fixture and original SVG.

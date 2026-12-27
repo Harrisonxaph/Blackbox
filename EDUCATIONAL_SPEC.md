@@ -9,3 +9,7 @@ The six earlier Academy READMEs informed the short examples, direct manipulation
 ## False Alarm
 
 Begin with a height requirement to distinguish strict and inclusive comparisons. Next ask what happens when the robot decision and the observer disagree. Use True and False before introducing the two error names. Trace a score below, on and above the threshold. Only the tie should reveal the implementation fault. Ask why correcting it leaves some errors, then compare action costs. A score alone cannot distinguish a bad sensor, misleading model output or a wrong reference label. Seek another observation before recommending retraining.
+
+## Evidence Matrix
+
+Use coloured hit counters to teach key lookup before introducing a second key. Demonstrate a missing entry and the difference between safely initialising a known category and admitting an invalid label. Use a single missed signal to connect a Python entry to a labelled cell. Ask for hand totals first. The optional recording filter supplies remedial support. A good explanation should distinguish a counting defect from an incorrect classification and identify which error consequences the counts cannot establish.

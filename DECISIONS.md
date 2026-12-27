@@ -7,3 +7,5 @@
 - Use small local snapshots for text. Prefer portable versioned backups to accounts. No paid APIs or remote analytics.
 
 M2 uses integer points rather than probabilities to keep the investigation focused on a precise boundary. A fixed synthetic validation sample and three allowed settings make costs auditable by hand. Keep the decision implementation separate from policy selection so a broken comparison cannot silently alter a threshold trial.
+
+M3 uses unequal error counts deliberately. A symmetric matrix could hide a transpose even when inspecting all four final values. Check the full prefix history as well, since opposite mistakes can cancel later. A single signature for the labelling convention keeps row and column comparisons explicit. Defer imbalanced classification metrics to M4.

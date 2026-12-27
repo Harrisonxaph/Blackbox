@@ -13,3 +13,9 @@ Before release, test real Safari storage eviction, VoiceOver reading order and l
 Regenerate with `python alarm.py` and inspect public/rover.json. The combined suite now has six unittest and six Node checks. It compares all four configurations to CPython, verifies the tie, rejects invalid data and misleading edits, and checks both operand orders across all integer score and threshold pairs in 0–100.
 
 The browser walkthrough continues offline after M1. Check M2 counts, trace, repair, higher-cost rejection, completion, reload, reveal reset and free experiment mode. The same viewport checks cover the rover desk and cost view. Two additional Chromium axe scans cover those pages. Screenshots include scripted example notes.
+
+## M3 additions
+
+Run `python matrix.py` to regenerate the committed controls. The combined suite contains nine Python and ten JavaScript tests. Compare both key orders to CPython at every update. Check totals, contributor indexes, absent classes, invalid inputs, overwrite errors, parser limits and backup state.
+
+The browser walkthrough remains offline from M1 onward. M3 checks cell and margin filters, manual totals, stepping backwards over divergence, failed edits, a successful edit, a controlled trial, completion after reload and reveal reset. The matrix desk and repair result are measured at the seven specified widths and landscape. Chromium also runs axe on the matrix desk and debugger. Screenshots are scripted examples.
