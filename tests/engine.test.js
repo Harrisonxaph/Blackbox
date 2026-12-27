@@ -224,3 +224,97 @@ test("Class mix changes accuracy without changing missed rescues", () => {
   }
   assert.throws(() => rescue.buildMix(-1));
 });
+import * as lab from "../public/memoriser.js";
+import dev from "../public/memoriser.json" with { type: "json" };
+test("Every browser learning curve point reproduces Python", () => {
+  for (const r of dev.runs) assert.deepEqual(lab.run(r.size), r);
+  assert.deepEqual(dev.runs.at(-1).validation, [17, 34, 28]);
+  assert.throws(() => lab.run(0));
+});
+test("Fitting memorises only supplied examples and resolves distance ties in order", () => {
+  const rows = [
+    { x: 10, y: 1 },
+    { x: 20, y: 0 },
+  ];
+  const nearest = lab.fit(rows, 2);
+  rows[0].y = 0;
+  assert.equal(nearest(15), 1);
+  assert.equal(nearest(17), 0);
+  assert.throws(() => lab.fit([], 2));
+  assert.throws(() => lab.fit(rows, 1));
+  assert.throws(() => lab.fit([{ x: 1, y: 3 }], 0));
+});
+test("Simulated selector matches original and repaired Python and never accepts final scores", () => {
+  for (const t of dev.controls) {
+    for (const [key, expected] of [
+      ["training", t.original],
+      ["validation", t.expected],
+    ]) {
+      const steps = lab.simulate("scores = " + key, t);
+      assert.deepEqual(
+        steps.filter((v, j) => v.line === 2 && j > 1).map((s) => s.best),
+        expected,
+      );
+      assert.equal(steps.at(-1).output, String(expected.at(-1)));
+    }
+  }
+  assert.throws(() => lab.verify("scores = test"));
+  assert.ok(lab.verify("scores=validation").every((t) => t.ok));
+  assert.ok(lab.verify("scores=training").some((t) => !t.ok));
+});
+test("An independent synthetic stream is reproducible and cannot reuse a development seed", () => {
+  for (const n of [705, 1705, -1, 2 ** 32])
+    assert.throws(() => lab.generate(n, 40));
+  const rows = lab.generate(42, 40);
+  assert.deepEqual(rows, lab.generate(42, 40));
+  assert.notDeepEqual(rows, lab.generate(43, 40));
+  const ids = new Set([...dev.train, ...dev.validation].map((r) => r.id));
+  assert.ok(rows.every((r) => !ids.has(r.id)));
+  assert.equal(rows[0].x, 252345);
+});
+test("Selection lock, saved score, failed checks and practice boundary", () => {
+  const c = {
+    mode: 0,
+    tests: [],
+    notes: {},
+    experiments: [],
+    step: 0,
+    trace: "broken",
+  };
+  lab.initialize(c);
+  lab.action(c, "finalTest");
+  assert.equal(c.final, undefined);
+  lab.action(c, "lockModel");
+  assert.equal(c.lock, undefined);
+  Object.assign(c.notes, {
+    accuracy: "70",
+    gap: "30",
+    reason: "34 correct",
+    prediction: "2",
+    diagnosis: "memorised",
+  });
+  c.traced = true;
+  c.experiments = ["0-96", "1-96", "2-96", "1-32"];
+  lab.action(c, "selectorTests");
+  lab.action(c, "lockModel");
+  assert.equal(c.lock, undefined);
+  c.body = c.notes.edit = "scores = validation";
+  lab.action(c, "selectorTests");
+  c.mode = 3;
+  lab.action(c, "lockModel");
+  assert.equal(c.lock, undefined);
+  c.mode = 0;
+  lab.action(c, "lockModel");
+  assert.equal(c.lock.model, 1);
+  assert.equal(c.final, undefined);
+  lab.restore(c);
+  lab.action(c, "finalTest");
+  const record = structuredClone(c);
+  assert.ok(c.final >= 0 && c.final <= 40);
+  lab.action(c, "finalTest");
+  assert.deepEqual(c, record);
+  lab.restore(c);
+  assert.throws(() => lab.restore({ ...c, lock: undefined }));
+  assert.throws(() => lab.restore({ ...c, lock: { ...c.lock, model: 2 } }));
+  assert.throws(() => lab.restore({ ...c, final: 41 }));
+});

@@ -17,3 +17,7 @@ Use coloured hit counters to teach key lookup before introducing a second key. D
 ## The Forgotten Minority
 
 Begin with a football function and explain the journey from arguments to parameters to the value stored by the caller. Vary only the count of easy examples while a majority predictor misses the same two positive cases. Introduce alert reliability, detection coverage and their harmonic mean using a separate worked example. Ask learners to distinguish a misleading but correct number from a programming defect. An adequate briefing names the resource constraint, the metric that answers the dispatch question, the number of people found, the unnecessary searches and uncertainty about a new mountain.
+
+## The Memoriser
+
+Use practice, rehearsal and match day to teach the purpose of each split. Trace an absolute distance and a vote before introducing training size. Compare the three candidates at the full size, then change sample size for one candidate. Ask why training accuracy can be perfect and what observation could distinguish unlucky sample variation from memorisation. Do not promise that adding examples increases the validation score. Require a written rationale before a one-time evaluation and a statement about uncertainty after it.

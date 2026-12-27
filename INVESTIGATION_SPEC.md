@@ -22,3 +22,7 @@ Write a nested counter update, test it against repeated observations, absent cla
 ## Case 005 · The Forgotten Minority
 
 Two of twenty fixed synthetic sectors contain one climber each. Quiet always predicts clear. Audit its accuracy and recall, then calculate Scout precision, recall and F1. Predict the faulty call, trace Scout through return and diagnose the wrong denominator. Keep the guard and other lines fixed. Require both the correct divisor and correct return on all nine control calls. The three logged detector trials compare the same actual labels. Choose a primary metric and a detector to find the largest possible share of climbers with at most five alerts. Explain what would change under a tighter constraint. These are fixed outputs, with no training or real rescue deployment.
+
+## Case 006 · The Memoriser
+
+A football lab reuses practice results to choose its predictor. Compute the validation share and generalisation gap by hand. Inspect V1 against its training neighbours. Record four controlled configurations. Predict the winning index and follow both comparisons to the printed output. Repair the assigned list while retaining first-wins tie handling. Verify running choices against unseen software controls. Use the best validation count at 96 training shots. Lock the choice before a single final evaluation. Interpret the result without further tuning.

@@ -1,6 +1,6 @@
 # Build 07 review
 
-M0 through M4 implemented. M5–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
+M0 through M5 implemented. M6–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
 
 - Beginner and educational review found a need for a distinct transfer defect. The football case now compares a prediction with itself. Foundation examples remain available. No learner study conducted.
 - Engineering, mathematical and scientific review confirmed first divergence at index 2, unchanged inputs, 3 of 5 correct, 2 misses and 60%. Only deterministic synthetic examples are used. Invalid samples stop before scoring.
@@ -28,4 +28,12 @@ Case 005 separates an accurate but misleading majority score from a faulty Pytho
 
 Thirteen Python and fifteen JavaScript tests passed. scikit-learn 1.8.0 agreed on all four metrics across 67 inputs, including the three detector runs. Both Chromium and WebKit passed the full walkthrough including offline M4. Nine Chromium axe scans reported no violations. Inspected phone and desktop screenshots and adjusted contrast behind the desk text. The case registry shares replay and progress behavior across cases. No runtime dependencies added.
 
-Remaining limits include browser emulation, no physical iOS or screen reader checks, restricted assignment syntax and human assessment of written explanations. M5 The Memoriser is next.
+Remaining limits include browser emulation, no physical iOS or screen reader checks, restricted assignment syntax and human assessment of written explanations. M5 is recorded below.
+
+## M5 review
+
+Case 006 uses genuine browser fits on synthetic football shots. Reviewed the nearest-distance example, learning curves and tabular alternatives. Training-only selection favours one neighbour at 96/96 practice hits, while seven neighbours leads validation at 34/40. A single split suggests a pattern but does not prove a cause.
+
+Corrected a mismatch between the workshop button and its action handler. Seventeen Python and twenty JavaScript tests passed. scikit-learn independently reproduced all 24 training and validation counts. Chromium and WebKit completed the extended offline walkthrough, including locked reload and backup restoration. WebKit ran separately after restarting the local test server. Eleven Chromium axe scans reported no violations. Inspected phone and desktop screenshots. No runtime dependency was added.
+
+Final results vary by attempt. Local state is learner-controlled and unsuitable for secure examinations. Physical devices, screen readers and human reasoning review remain open. Next planned milestone is M6 The Apparent Genius.

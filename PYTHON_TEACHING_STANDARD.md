@@ -11,3 +11,5 @@ M2 introduces Boolean variables, comparison order and the meaning of and and not
 M3 introduces dictionary braces, key-value colons, commas, string versus integer keys, nested lookup, augmented assignment and missing-key behavior. Compare an indexed list with a keyed mapping. Explain why each row must be independent, why reading an absent key raises KeyError and why resetting a counter loses earlier observations.
 
 M4 distinguishes defining a function from calling it. Identify each parameter, the argument bound to it and where local names stop being available. Explain why the caller waits, why print cannot replace return and how an early return of None avoids division by zero. Predict calls with both an empty group and a real zero fraction. Keep the first edit focused on one assignment inside the function.
+
+For M5 introduce abs with distances on either side of a query. Trace best as an index, not a score. Explain both arguments of range, len, list assignment, indexing, the conditional block and how strict greater-than preserves the earlier winner on a tie. Identify the first inappropriate data access separately from the step at which the winning index changes.

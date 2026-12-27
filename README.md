@@ -16,7 +16,7 @@ Load online once and let the service worker finish caching. Reopen the same URL 
 
 ## Scope
 
-M0 through M4. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, a two-key dictionary update in M3, or a denominator assignment in M4. No general Python runtime, training, telemetry or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
+M0 through M5. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, a two-key dictionary update in M3, a denominator assignment in M4, or a score-list assignment in M5. No general Python runtime, training, telemetry or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
 
 ## M2 · False Alarm
 
@@ -37,3 +37,11 @@ Open **Case Library → Start Evidence Matrix**. Case 004 asks why a deep space 
 Open **Case Library → Start The Forgotten Minority**. Case 005 asks why a rescue detector can score 90% accuracy and miss both climbers. Adjust the balance of occupied and clear sectors, trace a call to a faulty recall function and repair one line. Compare three sets of predictions and recommend a detector for a crew that can investigate five alerts.
 
 [Desktop desk](docs/rescue1440.png) · [Phone desk](docs/rescue390.png) · [Dispatch comparison](docs/dispatch390.png)
+
+## M5 · The Memoriser
+
+Open **Case Library → Start The Memoriser**. Case 006 investigates a football predictor claiming 100% accuracy. Compare three classifiers on the same shots. Track how learning curves change with training size, trace a faulty Python model selector, repair it and explain your choice before locking.
+
+The final test is a single 40-shot evaluation per assessed attempt. Reloading preserves the result. Replaying archives the attempt and starts a fresh test stream. Report all attempts, including disappointing scores. Free experimentation uses training and validation only.
+
+[Desktop desk](docs/stadium1440.png) · [Phone desk](docs/stadium390.png) · [Learning curves](docs/curves390.png)
