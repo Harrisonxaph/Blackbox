@@ -137,6 +137,79 @@ async function run(engine, executablePath) {
     await p.reload();
     await p.waitForSelector("#body");
     assert.equal(await p.inputValue("#body"), "    correct = 3");
+    await go("Cases");
+    await click("alarm");
+    await audit();
+    async function layouts(name) {
+      for (const width of [375, 390, 430, 768, 820, 1024, 1440, 844]) {
+        await p.setViewportSize({ width, height: width === 844 ? 390 : 940 });
+        assert.ok(
+          await p.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          name + width,
+        );
+        if (engine === chromium && [390, 1440].includes(width))
+          await p.screenshot({
+            path: "docs/" + name + width + ".png",
+            fullPage: true,
+          });
+      }
+    }
+    await layouts("rover");
+    await p.click("main .primary");
+    await p.click("main .primary");
+    await note("fp", "1");
+    await note("fn", "2");
+    await note("percent", "30");
+    await click("audit");
+    assert.match(await content(), /Counts and percentage agree/);
+    await note("prediction", "False. Raising means fewer brakes.");
+    await go("Debugger");
+    await click("step");
+    await click("step");
+    assert.match(await content(), /First divergence/);
+    await note("diagnosis", "Strict comparison misses equality");
+    await go("Repair");
+    await click("boundary");
+    assert.match(await content(), /Review failed/);
+    await note("edit", "score >= threshold");
+    await click("boundary");
+    assert.match(await content(), /Boundary checks passed/);
+    await click("inspect");
+    await click("step");
+    await click("step");
+    assert.doesNotMatch(await content(), /First divergence/);
+    await go("Model");
+    for (const t of [40, 80, 60]) await click("limit" + t);
+    await note("choice", "80");
+    await note("explanation", "Same errors but a miss costs three.");
+    await click("finish");
+    assert.doesNotMatch(await content(), /Case saved/);
+    await note("choice", "60");
+    await click("finish");
+    assert.match(await content(), /Case saved/);
+    await audit();
+    await layouts("costs");
+    await p.reload();
+    await p.waitForSelector('[data-action="finish"]');
+    assert.match(await content(), /Completed/);
+    await go("Repair");
+    for (let i = 0; i < 4; i++) await click("hint");
+    assert.match(await content(), /stop = score >= threshold/);
+    await note("edit", "score > threshold");
+    await click("boundary");
+    assert.match(await content(), /Review failed/);
+    await p.click("#settings");
+    await click("reset");
+    await go("Repair");
+    assert.equal(await p.inputValue('[data-note="edit"]'), "score > threshold");
+    assert.doesNotMatch(await content(), /stop = score >= threshold/);
+    await p.selectOption("#mode", "3");
+    await go("Model");
+    assert.match(await content(), /Practice only/);
+    await go("Progress");
+    assert.match(await content(), /Practice only/);
     assert.deepEqual(errors, []);
     console.log(engine.name(), "passed");
   } finally {

@@ -11,3 +11,9 @@ Version 1 localStorage key bb07 contains speed, active case and archived attempt
 ## Extension seams
 
 Extend step records with dictionary keys, function arguments, return values and exceptions when M3–4 introduce them. Add evidence producers with provenance, input contracts and plain-language readers for matrices, curves, residuals, feature distributions, calibration, gradients, attributions and version histories in their respective milestones. Require explicit invalid states. No later model features are active.
+
+## False Alarm
+
+alarm.py generates public/rover.json from ten fixed synthetic score and observation pairs. It records counts for four configurations and nine independent Boolean controls. The static alarm.js module interprets a restricted integer comparison without eval. Its four-line decision trace is a browser simulation. The count example is a plain Python expansion of the original path. No code entered by a learner reaches Python.
+
+Case index 2 extends version 1 attempts with sample index, threshold, expression and a list of tested thresholds. Old M1 records require no migration. Restore validates the additional fields, checks the current expression and recalculates completion. The service worker caches the additional module, data and illustration under v2. Close older tabs after the new worker finishes installing.

@@ -5,3 +5,7 @@ One 10–20 minute pass combines a fictional report, a few minutes of foundation
 A learner should be able to point to a wrong increment, explain the difference between a guess and a checked label, write a decision in Python and defend the denominator. Ask them to change a single label and predict both counters. If stuck, return to a single rejected badge and trace whether print runs. Request a spoken or written explanation of why the model did not change. Check this reasoning manually.
 
 The six earlier Academy READMEs informed the short examples, direct manipulation and recorded trace approach. This lab isolates evaluation defects from model behavior through prefix comparisons, a second scorer and unseen control inputs.
+
+## False Alarm
+
+Begin with a height requirement to distinguish strict and inclusive comparisons. Next ask what happens when the robot decision and the observer disagree. Use True and False before introducing the two error names. Trace a score below, on and above the threshold. Only the tie should reveal the implementation fault. Ask why correcting it leaves some errors, then compare action costs. A score alone cannot distinguish a bad sensor, misleading model output or a wrong reference label. Seek another observation before recommending retraining.

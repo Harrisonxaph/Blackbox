@@ -1,3 +1,4 @@
+import * as alarm from "./alarm.js";
 import { score, simulate, verify } from "./engine.js";
 import { lessons, guide } from "./lessons.js";
 const { cases, original, reference } = await (
@@ -84,7 +85,7 @@ function read(raw) {
           Array.isArray(c[k]) !== Array.isArray(template[k]),
       ) ||
       !Object.hasOwn(pages, c.page) ||
-      ![0, 1].includes(c.id) ||
+      ![0, 1, 2].includes(c.id) ||
       !Object.hasOwn(modes, c.mode) ||
       !Number.isInteger(c.mode) ||
       !Number.isInteger(c.lesson) ||
@@ -103,13 +104,24 @@ function read(raw) {
     )
       throw Error("Invalid attempt structure.");
     if (
-      c.marks.length > cases[c.id].p.length ||
+      c.marks.length > (cases[c.id]?.p.length ?? 0) ||
       !c.viewed.every((v) => typeof v === "string") ||
       c.body.length > 160
     )
       throw Error("Invalid content");
     if (c.trace === "fixed" && c.help < 4) c.trace = "broken";
-    c.done = c.done && passed(c);
+    if (c.id === 2) {
+      if (
+        ![4, 5, 6].includes(c.sample) ||
+        ![40, 60, 80].includes(c.limit) ||
+        c.experiments.some((x) => !["40", "60", "80"].includes(x)) ||
+        c.step > 3 ||
+        c.notes.edit !== c.body
+      )
+        throw Error("Invalid rover state");
+      if (c.trace === "proposal") alarm.compare(c.body);
+      c.done = c.done && alarm.complete(c);
+    } else c.done = c.done && passed(c);
   }
   return data;
 }
@@ -134,7 +146,12 @@ function persist() {
 function fresh(id, mode) {
   db.history.push(s);
   s = db.current = blank(id, mode);
-  if (id) s.body = cases[1].original.split("\n").slice(2, 4).join("\n");
+  if (id === 2) {
+    s.body = s.notes.edit = alarm.original;
+    s.limit = 60;
+    s.sample = 5;
+  }
+  if (id === 1) s.body = cases[1].original.split("\n").slice(2, 4).join("\n");
   trial = "";
   go("Desk");
 }
@@ -145,7 +162,7 @@ const link = (k, t = pages[k], cl = "") =>
 const next = (k, t) => link(k, t + " " + icon("Arrow"), "primary");
 const code = (x) => "<pre>" + esc(x) + "</pre>";
 const note = (k, t) =>
-  `<label>${t}<textarea data-note="${k}" rows="2" maxlength="4000">${esc(s.notes[k] || "")}</textarea></label>`;
+  `<label>${t}<textarea data-note="${k}" rows="2" maxlength="${k === "edit" ? 160 : 4000}" autocapitalize="off" autocorrect="off">${esc(s.notes[k] || "")}</textarea></label>`;
 function go(k) {
   if (k !== s.page)
     main.querySelectorAll("details[open]").forEach((d) => (d.open = false));
@@ -200,6 +217,7 @@ function model() {
   return `<section><h2>Frozen model output</h2>${code(lists())}<p>The model made these guesses before scoring began. The evaluator is a separate program. Compare the same two lists before and after each change.</p><p>These few fictional labels cannot tell us how well the model will work tomorrow. A bad guess and a bad reference label can look alike. Ask a second reviewer to check the original images before blaming the model.</p>${next("Evidence", "Compare pairs")}</section>`;
 }
 function trace() {
+  if (s.id === 2) return alarm.steps(s);
   const c = cas();
   return s.trace === "proposal" ? simulate(s.body, c.p, c.a) : c[s.trace];
 }
@@ -328,6 +346,33 @@ function repair() {
  <section><h2>Case notes</h2>${note("explanation", "Why did the score change while the model stayed the same? What remains uncertain?")}${s.mode === 3 ? "Free experiments are excluded from assessment." : '<span id="completion">' + (s.done ? "✓ Case saved. " + link("Challenges", "Try another case") : btn("close", "Complete investigation", "primary")) + "</span>"}<p role="status">${feedback}</p></section>`;
 }
 function register(c) {
+  if (c.id === 2)
+    return `<section><h2>003 · False Alarm · ${modes[c.mode]}</h2><p>${c.done ? "Completed" : "Open"} · ${c.help === 4 ? "Reference viewed" : c.help + " hints"} ${c.support ? "· foundation support" : ""}</p>${
+      c.mode === 3
+        ? "Practice only"
+        : alarm
+            .levels(c)
+            .map(
+              (v, i) =>
+                "<p>" +
+                [
+                  "Python programming",
+                  "Mathematics and statistics",
+                  "AI engineering",
+                  "Debugging and investigation",
+                ][i] +
+                " · " +
+                v +
+                " / 7</p>",
+            )
+            .join("")
+    }<details><summary>Evidence · ${c.tests.length} test runs</summary><p>Viewed · ${esc(c.viewed.join(", "))}</p>${Object.entries(
+      c.notes,
+    )
+      .map(([k, v]) => "<p>" + esc(k) + " · " + esc(v) + "</p>")
+      .join(
+        "",
+      )}${c.tests.map((t) => code((t.ok ? "Passed" : "Revise") + " · help " + esc(t.help) + " · " + t.body)).join("")}</details></section>`;
   const verified = passed(c);
   const math =
     Number(c.notes.percent?.trim()) ===
@@ -381,6 +426,20 @@ function register(c) {
    )}${c.tests.map((t) => "<p>" + (t.ok ? "Passed" : "Revise") + " · help " + esc(t.help) + "</p>" + code(t.body)).join("")}</details></section>`;
 }
 function page() {
+  if (s.id === 2) {
+    const view = alarm.alarmPage(s, {
+      btn,
+      link,
+      next,
+      code,
+      note,
+      esc,
+      timer,
+      speed: db.speed,
+      feedback,
+    });
+    if (view) return view;
+  }
   switch (s.page) {
     case "Desk":
       return desk();
@@ -412,7 +471,9 @@ function page() {
         btn("case", "Start fresh") +
         "<h2>002 · The Goal Judge</h2>" +
         link("Challenges") +
-        "<p>Further investigations planned for M2 onward.</p></section>"
+        "<h2>003 · False Alarm</h2><p>Investigate a rover’s emergency brakes. Starting archives your current attempt.</p>" +
+        btn("alarm", "Start False Alarm", "primary") +
+        "</section>"
       );
     case "Settings":
       return (
@@ -426,7 +487,7 @@ function page() {
       );
     case "Progress":
       return (
-        "<section><p>0 unfamiliar · 1 recognition · 2 understanding · 3 prediction · 4 application · 5 diagnosis · 6 independent implementation · 7 transfer</p><p>These are evidence estimates per attempt. Written explanations and transfer need human review. M1 can demonstrate application up to level 4. No quiz credit.</p></section>" +
+        "<section><p>0 unfamiliar · 1 recognition · 2 understanding · 3 prediction · 4 application · 5 diagnosis · 6 independent implementation · 7 transfer</p><p>These are evidence estimates per attempt. Written explanations and transfer need human review. These cases can demonstrate application up to level 4. No quiz credit.</p></section>" +
         register(s) +
         db.history
           .slice()
@@ -448,7 +509,11 @@ function render() {
   const expanded = [...main.querySelectorAll("details[open]")].map(
     (d) => d.querySelector("summary").textContent,
   );
-  if (s.page === "Start" && !s.viewed.includes(lessons[s.lesson][0]))
+  if (
+    s.id !== 2 &&
+    s.page === "Start" &&
+    !s.viewed.includes(lessons[s.lesson][0])
+  )
     s.viewed.push(lessons[s.lesson][0]);
   if (!s.viewed.includes(s.page)) s.viewed.push(s.page);
   if (s.mode === 2 && ["Start", "Knowledge"].includes(s.page)) s.support = true;
@@ -494,7 +559,8 @@ function advance() {
   if (s.step < steps.length - 1) s.step++;
   if (s.points.includes(steps[s.step].line) || s.step === steps.length - 1)
     pause();
-  if (s.step > 1) s.traced = true;
+  if (s.step > 1 && (s.id !== 2 || (s.trace === "broken" && s.sample === 5)))
+    s.traced = true;
   render();
 }
 document.addEventListener("click", (e) => {
@@ -513,7 +579,39 @@ document.addEventListener("click", (e) => {
   if (b.dataset.go) return go(b.dataset.go);
   const a = b.dataset.action;
   const n = Number(a.match(/\d+$/)?.[0]);
-  const { p, a: y } = cas();
+  const { p, a: y } = cas() ?? {};
+  if (a === "alarm") return fresh(2, 0);
+  if (s.id === 2) {
+    feedback = error = "";
+    if (a === "audit") s.notes.checked = "yes";
+    if (a.startsWith("sample")) {
+      s.sample = n;
+      s.step = 0;
+    }
+    if (a.startsWith("limit")) {
+      s.limit = n;
+      if (!s.experiments.includes(String(n))) s.experiments.push(String(n));
+    }
+    if (a === "boundary")
+      s.tests.push({ body: s.body, help: s.help, ok: alarm.valid(s.body) });
+    if (a === "finish") {
+      s.done = alarm.complete(s);
+      feedback = s.done
+        ? "✓ Case saved. Written reasoning awaits review."
+        : "Check the original counts and prediction in Evidence, step through the original 60-point comparison and record your diagnosis in Debugger, pass the repair tests, then log all three settings and justify the lowest cost.";
+      render();
+      return;
+    }
+    if (a === "inspect" || a === "proposal") {
+      try {
+        alarm.compare(s.body);
+      } catch (e) {
+        error = e.message;
+        render();
+        return;
+      }
+    }
+  }
   feedback = error = "";
   if (a === "prev" || a === "next") window.scrollTo(0, 0);
   if (a.startsWith("lesson")) {
@@ -685,6 +783,24 @@ document.addEventListener("input", (e) => {
       $("[data-action=run]").textContent = "Run";
     }
     s.notes[t.dataset.note] = t.value;
+    if (s.id === 2) {
+      if (["fp", "fn", "percent"].includes(t.dataset.note)) {
+        s.notes.checked = "no";
+        const status = $("main [role=status]");
+        if (status) status.textContent = "Counts changed. Check again.";
+      }
+      if (t.dataset.note === "edit") {
+        s.body = t.value;
+        s.trace = "broken";
+        s.step = 0;
+        $("#boundary").textContent = "Edit changed. Test again.";
+      }
+      if ($('[data-action="finish"]')) {
+        $('[data-action="finish"]').textContent = "Complete investigation";
+        feedback = "";
+        $("main [data-action=finish] + p").textContent = "";
+      }
+    }
     if (!["guesses", "labels"].includes(t.dataset.note)) s.done = false;
   }
   if (t.id === "body") {

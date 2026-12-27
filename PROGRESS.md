@@ -1,6 +1,6 @@
 # Build 07 review
 
-M0 foundation and M1 investigation implemented. No M2–M15 implementation. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
+M0 through M2 implemented. M3–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
 
 - Beginner and educational review found a need for a distinct transfer defect. The football case now compares a prediction with itself. Foundation examples remain available. No learner study conducted.
 - Engineering, mathematical and scientific review confirmed first divergence at index 2, unchanged inputs, 3 of 5 correct, 2 misses and 60%. Only deterministic synthetic examples are used. Invalid samples stop before scoring.
@@ -8,4 +8,10 @@ M0 foundation and M1 investigation implemented. No M2–M15 implementation. Six 
 - Visual, mobile and accessibility review included rendered Chromium desktop and phone screenshots. Added a mobile progress label. Both Playwright engines passed the checks in TESTING.md. Three Chromium axe scans reported zero violations. This was browser emulation without physical devices or screen reader verification.
 - Maintainability review used a shared interpreter and real CPython parity tests. Three Python and three JavaScript tests passed. Browser checks ran with system Chromium and Playwright WebKit with temporary Linux dependencies.
 
-Remaining risks include limited edit syntax, human grading of written reasoning, local storage loss, finite controls, and assistive technology or mobile browser differences. The installed service worker requires an updated cache key for future changes. Next planned work is M2 False Alarm after review.
+Remaining risks include limited edit syntax, human grading of written reasoning, local storage loss, finite controls, and assistive technology or mobile browser differences. The installed service worker requires an updated cache key for future changes. The M2 follow-up is recorded below.
+
+## M2 review
+
+False Alarm is Case 003. Beginner review added the original code before prediction and a field guide distinguishing points from probabilities. The implementation and mathematics review checked the exact tie, two error types, 30% to 20% change and the equal-error cost comparison. The investigation separates an implementation error from a decision policy and keeps synthetic scores unchanged.
+
+Six Python and six JavaScript tests passed. Chromium and WebKit completed the extended walkthrough, including M2 offline, failed repair rejection, save and reset. Five Chromium axe scans reported no violations. Inspected rendered desktop and phone screenshots. The additional module shares existing navigation, attempts and replay controls. No extra dependencies. Physical devices, screen readers and human reasoning review remain outstanding. Next planned milestone is M3 Evidence Matrix.
