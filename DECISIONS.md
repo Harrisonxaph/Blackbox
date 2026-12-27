@@ -19,3 +19,5 @@ M6 intentionally combines several leaks in one labelled incident. A score change
 M7 uses a deterministic two-feature linear model so the weights and transformations can be checked by hand. The first validation row has unequal scaled values to expose swapped coordinates. Missing inputs and constant training features fail explicitly instead of substituting zero. Numeric controls test each of eight switch combinations with weights fixed. A separate outlier experiment keeps the input pipeline unchanged.
 
 M8 uses a one-question tree so every guess is inspectable. Seed 73 fixes training and permutation settings. A deliberately perfect proxy hides a useful noisy signal. Reversing the beacon retains the same labels by construction. The exercise tests sensitivity and cannot establish a real intervention effect.
+
+M9 keeps all forecast probabilities above 50% in the main case so event probability is also confidence in the favored class. Equal-sized groups hide opposite signed errors. A lookup fitted on earlier windows improves validation and worsens final Brier. Freeze it before comparison and never use the final panel to choose a new correction.

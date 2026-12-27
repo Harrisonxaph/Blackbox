@@ -19,3 +19,5 @@ M6 introduces import aliases, DataFrame construction, Series selection, Boolean 
 M7 introduces import aliases for NumPy, nested brackets, shapes, tuple notation, two-dimensional indexes, attributes, methods, axis arguments and elementwise arithmetic. Contrast the TypeError raised by dividing text with the AttributeError raised by calling a missing list method. Explain how each column receives its own minimum and range, and how ** 2 squares every error. Keep fitted weights visible during replay.
 
 M8 introduces a list of integer indexes, the all-rows colon, class construction, named settings and method calls. Explain why fit needs training labels, why predict receives only inputs and how selection must agree across both calls. Show the difference between selecting a column and modifying its values.
+
+M9 introduces floats as probabilities, integer indicators, subtraction and exponentiation. Compare signed and squared contributions before averaging. Show the difference between multiplying by two and raising to the second power. Explain int, min, zero-based bin selection and the None fallback for missing rates.

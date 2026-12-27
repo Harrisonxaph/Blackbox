@@ -1,3 +1,4 @@
+import { playback } from "./playback.js";
 import data from "./clue.json" with { type: "json" };
 const { models, valid, swap, actual, shuffles, seed } = data;
 const names = models[0].features;
@@ -182,20 +183,15 @@ export function steps(c) {
     output: i === 5 ? result.predictions : null,
   }));
 }
-function debuggerPage(c, { btn, note, next, speed, timer, esc }) {
-  const history = steps(c),
-    s = history[c.step],
-    end = c.step === history.length - 1 ? "disabled" : "";
+function debuggerPage(c, ui) {
+  const history = steps(c);
+  const warning =
+    c.step >= 4 && history[5].output[0] !== actual[0]
+      ? '<p class="bad">First miss · lap 1. The model predicts a skid on a safe lap.</p>'
+      : "";
   return `<section><h2>Trace the reversed beacon</h2><p>Browser replay with recorded scikit-learn splits. Select a line to pause after it. The highlight marks the last instruction executed.</p>
- <div class="actions">${btn("broken", "Original", c.trace === "broken" ? "selected" : "")}${btn("proposal", "My edit", c.trace === "proposal" ? "selected" : "")}${c.help === 4 ? btn("fixed", "Reference") : ""}</div>
- <div class="trace">${history.map((t) => btn("line" + t.line, (c.points.includes(t.line) ? "● " : "  ") + t.line + "  " + esc(t.src), s === t ? "current" : "", "aria-pressed=" + c.points.includes(t.line))).join("")}</div>
- <div class="actions">${btn("restart", "Restart")}${btn("back", "Back", "", c.step ? "" : "disabled")}${btn("step", "Step →", "primary", end)}${btn("run", timer ? "Pause" : "Run", "", end)}<select id="speed" aria-label="Execution speed">${[1600, 900, 400].map((x, i) => '<option value="' + x + '" ' + (x === speed ? "selected" : "") + ">" + ["Slow", "Normal", "Fast"][i] + "</option>").join("")}</select></div>
- <p role="status">${s.info}</p>${c.step >= 4 && history[5].output[0] !== actual[0] ? '<p class="bad">First miss · lap 1. The model predicts a skid on a safe lap.</p>' : ""}
- <details><summary>Execution history</summary>${history
-   .slice(0, c.step + 1)
-   .map((t, i) => btn("jump" + i, t.line + " · " + t.info))
-   .join("")}</details>
- ${note("diagnosis", "Which question did the tree learn? Why does reversal matter?")}${next("Model", "Test each clue")}</section>`;
+ ${playback(c, ui, history, warning)}
+ ${ui.note("diagnosis", "Which question did the tree learn? Why does reversal matter?")}${ui.next("Model", "Test each clue")}</section>`;
 }
 function lesson({ code, next }) {
   return `<section><div class="tag">01 / FEATURE SELECTION</div><h2>Which clues can the model see?</h2>

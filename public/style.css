@@ -977,3 +977,26 @@ td {
   white-space: nowrap;
   color: var(--cyan);
 }
+.hero.sun {
+  background:
+    linear-gradient(90deg, #101728 46%, transparent 71%),
+    url(sun.svg) right center / auto 100% no-repeat,
+    #101728;
+}
+.sun h1 {
+  max-width: 51%;
+  font-size: clamp(34px, 4vw, 60px);
+}
+@media (max-width: 680px) {
+  .hero.sun {
+    background:
+      linear-gradient(0deg, #101728 46%, transparent 68%),
+      url(sun.svg) center top / 100% auto no-repeat,
+      #101728;
+    padding-top: 56%;
+  }
+  .sun h1,
+  .hero.sun p {
+    max-width: none;
+  }
+}

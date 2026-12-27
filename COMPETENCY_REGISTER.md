@@ -19,3 +19,5 @@ M6 records A4 for a verified three-line pipeline, B4 for the eligible mean, C4 f
 M7 records A4 for a verified three-line adapter, B4 for five hand calculations, C4 for the controlled trial sequence with a verified edit and D4 for inspecting the original through output and passing the checks. Completion also requires a prediction, diagnosis and an outlier explanation. Review the written reasoning separately. Free experiments award no levels.
 
 M8 records at most application. A4 needs a verified selection, B4 both summary values, C4 both logged series plus repair, D4 the original output trace plus repair. Completion also requires written hypothesis, diagnosis and explanation for human review. Review help and mode separately. Free experiments earn no credit.
+
+M9 caps evidence at application. A4 requires a verified loss assignment, B4 two frequencies and a hand-scored pair, C4 release of the final comparison after both validation logs, D4 the original output trace and verified repair. Notes require human review. Replaying a known panel cannot establish transfer.

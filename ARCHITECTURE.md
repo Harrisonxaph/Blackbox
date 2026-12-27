@@ -63,3 +63,7 @@ Case index 7 stores three switch bits for conversion, order and scaling, a selec
 ## Case 009
 
 clue.py generates public/clue.json with scikit-learn 1.8.0. Only the 20 training laps enter fit. The serial scorer captures the baseline and five validation permutations per column in call order. Tests guard this version-sensitive ordering. public/clue.js accepts a nonempty ordered subset of indexes 0 and 1 assigned to cols. The selection identifies a recorded fit. Browser replay applies its binary split at 0.5 and recomputes matches on ten laps. This evaluator is specific to these fitted stumps and positive class directions. Service worker v8 includes the case module, recording and artwork.
+
+## Case 010
+
+The standard-library generator flare.py records three disjoint chronological panels of 20 synthetic windows and CPython reference results in public/flare.json. The source forecasts are given. No underlying model is fitted. The fixed lookup uses only the first panel. Browser JavaScript groups observations and scores the second panel. The final comparison uses the third panel only after the release action. Offline assets are inspectable, so this is a teaching boundary with no exam security. Replays use identical data. Service worker v9 caches the module, fixture, solar illustration and shared M8/M9 debugger controls.

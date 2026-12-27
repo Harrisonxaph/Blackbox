@@ -551,3 +551,116 @@ test("clue completion tied to tested edit, both experiments and valid math", () 
   c.repeat = 5;
   assert.throws(() => clue.restore(c));
 });
+
+import * as flare from "../public/flare.js";
+import sun from "../public/flare.json" with { type: "json" };
+test("all solar penalties, bin rates and Brier means match Python", () => {
+  for (const key of ["validation", "test"]) {
+    const rows = sun.panels[key];
+    for (const [i, panel] of [rows, flare.calibrate(rows)].entries()) {
+      const expected = sun.controls[key][i],
+        result = flare.summary(panel);
+      assert.deepEqual(result.losses, expected.squared);
+      assert.deepEqual(
+        flare.summary(panel, flare.parse("loss = error")).losses,
+        expected.signed,
+      );
+      result.bins.forEach((b, j) => {
+        const [count, mean, rate] = expected.bins[j];
+        assert.equal(b.n, count);
+        assert.equal(b.rate, rate);
+        if (count) assert.ok(Math.abs(b.mean - mean) < 1e-12);
+        else assert.equal(b.mean, null);
+      });
+      assert.ok(Math.abs(result.average - expected.brier) < 1e-12);
+    }
+  }
+});
+test("bin edges, empty fallback and calibration independent of evaluated outcomes", () => {
+  const rows = [
+    [0, 0],
+    [0.25, 0],
+    [0.5, 1],
+    [0.75, 0],
+    [1, 1],
+  ];
+  assert.deepEqual(
+    flare.summary(rows).bins.map((b) => b.n),
+    [1, 1, 1, 2],
+  );
+  const calibrated = flare.calibrate(rows);
+  assert.deepEqual(
+    calibrated.map((r) => r[0]),
+    [0, 0.25, 0.7, 0.8, 0.8],
+  );
+  assert.deepEqual(
+    flare.calibrate(rows.map(([p, y]) => [p, 1 - y])).map((r) => r[0]),
+    calibrated.map((r) => r[0]),
+  );
+});
+test("probability and expression guards", () => {
+  for (const rows of [
+    [],
+    [[1]],
+    [[1, 2]],
+    [[true, 0]],
+    [[1.01, 1]],
+    [[-0.01, 0]],
+    [[NaN, 0]],
+    [[Infinity, 0]],
+  ])
+    assert.throws(() => flare.summary(rows));
+  for (const body of [
+    "loss=0",
+    "loss=error^2",
+    "loss=error**2;print(1)",
+    "loss=error**3",
+  ])
+    assert.throws(() => flare.parse(body));
+  assert.equal(flare.steps({ trace: "broken" }).at(-1).output, 0.9);
+  assert.equal(
+    flare.steps({ trace: "proposal", body: "loss=error * error" }).at(-1)
+      .output,
+    0.81,
+  );
+});
+test("seal until verified repair, both validation runs and prediction", () => {
+  const c = {
+    notes: {
+      prediction: "a",
+      diagnosis: "b",
+      low: "70",
+      high: "80",
+      pair: ".485",
+    },
+    mode: 2,
+    experiments: [],
+    traced: true,
+    tests: [],
+    step: 0,
+  };
+  flare.initialize(c);
+  const act = (a) => flare.action(c, a);
+  act("flareTests");
+  assert.equal(c.tests[0].ok, false);
+  act("logFlare");
+  act("adjustFlare");
+  act("logFlare");
+  act("releaseFlare");
+  assert.equal(c.released, false);
+  c.body = c.notes.edit = "loss=error**2";
+  act("flareTests");
+  act("releaseFlare");
+  assert.equal(c.released, false);
+  c.notes.forecast = "c";
+  act("releaseFlare");
+  assert.equal(c.released, true);
+  act("flareFinish");
+  assert.equal(c.done, undefined);
+  c.notes.explanation = "d";
+  act("flareFinish");
+  flare.restore(c);
+  assert.equal(c.done, true);
+  c.mode = 3;
+  assert.throws(() => flare.restore(c));
+});
