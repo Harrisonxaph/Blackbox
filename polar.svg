@@ -1,0 +1,26 @@
+<svg viewBox="0 0 560 390" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b162a"/><stop offset="1" stop-color="#4999ac"/></linearGradient>
+<linearGradient id="ice" x2=".6" y2="1"><stop stop-color="#e6ffff"/><stop offset="1" stop-color="#4086a2"/></linearGradient>
+<linearGradient id="metal" x2=".2" y2="1"><stop stop-color="#f8ffff"/><stop offset=".6" stop-color="#adcad9"/><stop offset="1" stop-color="#3d658a"/></linearGradient>
+<g id="motor"><ellipse rx="65" ry="9" fill="#94f2f8" opacity=".27"/><ellipse rx="58" ry="8" fill="none" stroke="#aeffff" stroke-dasharray="31 7"/><path d="M-12 0H12V23H-12Z" fill="#142137"/><path d="M-12 15H12" stroke="#ffb745" stroke-width="5"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H560V390H0z"/>
+<circle cx="441" cy="82" r="44" fill="#bef3fa"/>
+<path fill="#336684" d="M0 200L210 229L350 161L415 228L525 189L560 212V390H0Z"/>
+<path fill="url(#ice)" d="M0 230L189 271L284 220L390 279L511 210L560 237V390H0Z"/>
+<path fill="#2b5676" d="M511 210L486 275L557 245L560 237ZM284 220L329 295L390 279Z"/>
+<path fill="#285170" d="M0 305L282 275L410 312L560 279V390H0Z"/>
+<path fill="#72b4ce" d="M0 339L342 307L535 352L560 343V390H0Z"/>
+<path stroke="#bceff9" stroke-width="3" fill="none" d="M228 342L359 333L388 349L467 355"/>
+<g transform="translate(374 155) rotate(-8)">
+<path d="M-108-27L0 5L108-27M-69-58L0 5L69-58" fill="none" stroke="#102035" stroke-width="15"/>
+<use href="#motor" x="-108" y="-44"/><use href="#motor" x="108" y="-44"/>
+<use href="#motor" transform="translate(-69 -69) scale(.7)"/><use href="#motor" transform="translate(69 -69) scale(.7)"/>
+<path d="M-43 9L-61 61H-80M43 9L61 61H80" stroke="#0f2030" stroke-width="8" fill="none"/>
+<rect x="-33" y="12" width="66" height="57" rx="6" fill="#ffae32" stroke="#122437" stroke-width="4"/>
+<path d="M0 18V69M-32 44H32" stroke="#af531a" stroke-width="5"/>
+<path fill="url(#metal)" d="M-74-14L-34-31H34L74-14L52 20H-52Z"/>
+<rect x="-34" y="-17" width="68" height="29" rx="14" fill="#0d1930"/>
+<circle r="8" cy="-3" fill="#4aebff"/><circle cy="-3" r="3" fill="#fff"/>
+</g></svg>

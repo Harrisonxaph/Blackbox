@@ -1,0 +1,16 @@
+<svg viewBox="0 0 560 390" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="glow"><stop stop-color="#ffce54"/><stop offset=".54" stop-color="#ff682b"/><stop offset=".6" stop-color="#aa3923"/><stop offset="1" stop-color="#101728"/></radialGradient>
+<radialGradient id="star"><stop stop-color="#ae271c"/><stop offset=".82" stop-color="#ff7819"/><stop offset="1" stop-color="#fff3a4"/></radialGradient>
+<filter id="plasma"><feTurbulence baseFrequency=".025" numOctaves="4" seed="3"/><feDisplacementMap in="SourceGraphic" scale="19"/></filter>
+</defs>
+<path fill="#101728" d="M0 0H560V390H0z"/>
+<circle cx="439" cy="248" r="245" fill="url(#glow)"/>
+<g fill="none" stroke="#ff9d39" stroke-width="4" filter="url(#plasma)">
+<path d="M345 161C100 -42 502 2 403 127M332 162C187 35 424 18 388 122M316 298Q231 388 363 350M479 140Q585 1 524 179"/>
+<circle cx="439" cy="248" r="143" fill="url(#star)" stroke="#ffdd74"/>
+<path d="M307 235Q445 180 527 331T372 258Q430 120 546 196M311 262Q361 324 490 130M330 308Q468 336 536 248"/>
+</g>
+<g fill="none" stroke="#80eeff" opacity=".8"><circle cx="439" cy="248" r="182" stroke-dasharray="2 7"/><path d="M218 248h110m111-200v87M286 111v-26h27m-27 90v26h27M402 85h27v26m0 64v26h-27"/></g>
+<path stroke="#fff" d="M141 100h3m86 68h3m-44 146h3M479 38h3M90 178h2M302 30h2"/>
+</svg>
