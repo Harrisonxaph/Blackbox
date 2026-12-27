@@ -1126,3 +1126,49 @@ td {
     max-width: none;
   }
 }
+.hero.snow {
+  background:
+    linear-gradient(90deg, #101728 46%, transparent 71%),
+    url(snow.svg) right center / auto 100% no-repeat,
+    #101728;
+}
+.snow h1 {
+  max-width: 51%;
+  font-size: clamp(34px, 4vw, 60px);
+}
+@media (max-width: 680px) {
+  .hero.snow {
+    background:
+      linear-gradient(0deg, #101728 46%, transparent 68%),
+      url(snow.svg) center top / 100% auto no-repeat,
+      #101728;
+    padding-top: 56%;
+  }
+  .snow h1,
+  .hero.snow p {
+    max-width: none;
+  }
+}
+.hero.game {
+  background:
+    linear-gradient(90deg, #101728 46%, transparent 71%),
+    url(game.svg) right center / auto 100% no-repeat,
+    #101728;
+}
+.game h1 {
+  max-width: 51%;
+  font-size: clamp(34px, 4vw, 60px);
+}
+@media (max-width: 680px) {
+  .hero.game {
+    background:
+      linear-gradient(0deg, #101728 46%, transparent 68%),
+      url(game.svg) center top / 100% auto no-repeat,
+      #101728;
+    padding-top: 56%;
+  }
+  .game h1,
+  .hero.game p {
+    max-width: none;
+  }
+}

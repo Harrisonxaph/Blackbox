@@ -29,3 +29,5 @@ M11 separates multiplication from exponentiation and printed output from the sto
 M12 covers list means, signed numbers, parentheses and abs. Contrast the assignment of a signed total with the use of absolute values for aggregate magnitude. Explain the import, masker, explainer call and the meaning of values and base_values before asking learners to interpret the recording.
 
 M13 distinguishes assignment from equality and explains def, indented return, Boolean comparisons, assert and AssertionError. Introduce pytest decorators, fixture lookup by parameter name and test discovery. Show how a call pauses an assignment before the return supplies its value. Trace the fixed contract separately from the learner’s editable test.
+
+M14 asks learners to construct two assignments and interpret their execution independently. Offer separate examples for division, units, inclusive comparisons, signed numbers, abs, accumulation, conditional expressions and missing results. Keep trace commentary factual. Record predicted observations before exposing experiment results.

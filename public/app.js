@@ -1,3 +1,4 @@
+import * as investigator from "./investigator.js";
 import * as regression from "./regression.js";
 import * as attribution from "./attribution.js";
 import * as brain from "./brain.js";
@@ -58,6 +59,18 @@ const pages = {
   Settings: "Settings",
 };
 const casesById = {
+  14: {
+    title: "015 · Whiteout",
+    engine: investigator,
+    page: investigator.page,
+    prefix: "inv",
+  },
+  15: {
+    title: "016 · Overtime",
+    engine: investigator,
+    page: investigator.page,
+    prefix: "inv",
+  },
   13: {
     title: "014 · The Regression",
     engine: regression,
@@ -165,7 +178,7 @@ function read(raw) {
           Array.isArray(c[k]) !== Array.isArray(template[k]),
       ) ||
       !Object.hasOwn(pages, c.page) ||
-      ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].includes(c.id) ||
+      ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].includes(c.id) ||
       !Object.hasOwn(modes, c.mode) ||
       !Number.isInteger(c.mode) ||
       !Number.isInteger(c.lesson) ||
@@ -228,6 +241,12 @@ function fresh(id, mode) {
   db.history.push(s);
   s = db.current = blank(id, mode);
   if (id >= 3) casesById[id].engine.initialize(s);
+  if (id >= 14)
+    s.replay = db.history.some(
+      (c) =>
+        c.id === id &&
+        (c.help || c.tests.length || c.experiments.length || c.traced),
+    );
   if (id === 2) {
     s.body = s.notes.edit = alarm.original;
     s.limit = 60;
@@ -428,6 +447,9 @@ function repair() {
  <section><h2>Case notes</h2>${note("explanation", "Why did the score change while the model stayed the same? What remains uncertain?")}${s.mode === 3 ? "Free experiments are excluded from assessment." : '<span id="completion">' + (s.done ? "✓ Case saved. " + link("Challenges", "Try another case") : btn("close", "Complete investigation", "primary")) + "</span>"}<p role="status">${feedback}</p></section>`;
 }
 function register(c) {
+  const hidden = c !== s && s.id >= 14 && s.mode === 2 && c.id === s.id;
+  if (hidden)
+    return "<section>Previous work hidden during this independent attempt. Review it from another case.</section>";
   if (casesById[c.id])
     return `<section><h2>${casesById[c.id].title} · ${modes[c.mode]}</h2><p>${c.done ? "Completed" : "Open"} · ${c.help === 4 ? "Reference viewed" : c.help + " hints"} ${c.support ? "· learning support used" : ""}</p>${
       c.mode === 3
@@ -448,7 +470,7 @@ function register(c) {
                 " / 7</p>",
             )
             .join("")
-    }${c.id === 10 ? "<p>Scenarios logged · " + c.experiments.length + "/4<br>Trigger · " + (c.triggers.includes(c.limit) ? c.limit + " points" : "unselected") + "</p>" : ""}${c.id === 5 ? "<p>Runs · " + esc(c.experiments.join(", ")) + " · Final " + (c.final === undefined ? "unscored" : c.final + "/40 · seed " + c.seed) + "</p>" : ""}<details><summary>Evidence · ${c.tests.length} test runs</summary><p>Viewed · ${esc(c.viewed.join(", "))}</p>${Object.entries(
+    }${c.id >= 14 ? investigator.review(c, esc, code) : ""}${c.id === 10 ? "<p>Scenarios logged · " + c.experiments.length + "/4<br>Trigger · " + (c.triggers.includes(c.limit) ? c.limit + " points" : "unselected") + "</p>" : ""}${c.id === 5 ? "<p>Runs · " + esc(c.experiments.join(", ")) + " · Final " + (c.final === undefined ? "unscored" : c.final + "/40 · seed " + c.seed) + "</p>" : ""}<details><summary>Evidence · ${c.tests.length} test runs</summary><p>Viewed · ${esc(c.viewed.join(", "))}</p>${Object.entries(
       c.notes,
     )
       .map(([k, v]) => "<p>" + esc(k) + " · " + esc(v) + "</p>")
@@ -543,9 +565,10 @@ function page() {
       );
     case "Challenges":
       return (
-        "<section><h2>The Goal Judge</h2><p>A referee questions a perfect score. Investigate six unfamiliar football decisions with hints off by default. Write a new loop body and verify it. Starting archives your current attempt.</p>" +
-        btn("transfer", "Start independent case", "primary") +
-        "</section>"
+        investigator.library(btn) +
+        ("<section><h2>The Goal Judge</h2><p>A referee questions a perfect score. Investigate six unfamiliar football decisions with hints off by default. Write a new loop body and verify it. Starting archives your current attempt.</p>" +
+          btn("transfer", "Start independent case", "primary") +
+          "</section>")
       );
     case "Cases":
       return (
@@ -577,7 +600,8 @@ function page() {
         btn("attribution", "Start Inside the Black Box", "primary") +
         "<h2>014 · The Regression</h2><p>Audit a radio telescope release. Starting archives your current attempt.</p>" +
         btn("regression", "Start The Regression", "primary") +
-        "</section>"
+        "</section>" +
+        investigator.library(btn)
       );
     case "Settings":
       return (
@@ -598,8 +622,8 @@ function page() {
           .reverse()
           .map(
             (c) =>
-              "<details><summary>Archived · Case 00" +
-              (c.id + 1) +
+              "<details><summary>Archived · Case " +
+              String(c.id + 1).padStart(3, "0") +
               "</summary>" +
               register(c) +
               "</details>",
@@ -706,12 +730,13 @@ document.addEventListener("click", (e) => {
   if (a === "drift") return fresh(10, 0);
   if (a === "brain") return fresh(11, 0);
   if (a === "attribution") return fresh(12, 0);
+  if (a === "snow" || a === "game") return fresh(a === "snow" ? 14 : 15, 2);
   if (a === "regression") return fresh(13, 0);
   if (s.id >= 3) {
     error = feedback = "";
     if (a === "inspect" || a === "proposal") {
       try {
-        casesById[s.id].engine.parse(s.body);
+        casesById[s.id].engine.parse(s.body, s.id);
       } catch (e) {
         error = e.message;
         render();

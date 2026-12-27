@@ -41,3 +41,5 @@ M11 begins with a single position dial and a bowl of squared losses. Predict the
 M12 builds from a typical prediction and signed adjustments to mean absolute feature contributions. A plausible global ranking can be misleading on one flight. Learners diagnose a sign error and distinguish changing a comparison group from changing a feasible model input.
 
 M13 uses a ticket scanner to teach a failing assertion, a repair and a reusable pytest fixture. Transfer the reasoning to a telescope where the direction of the comparison differs. Distinguish an ineffective passing test, a real regression and a setup error. Require a release justification that accounts for persistent model errors.
+
+M14 moves responsibility for choosing tools and designing checks to the learner. Each tool requires a predicted observation. A saved alternative hypothesis provides a comparison when interpreting evidence. Optional examples use warehouse masses and bus times. Each independent incident asks for two individual interventions, a combined repair, a new expected result and a written explanation of residual uncertainty.

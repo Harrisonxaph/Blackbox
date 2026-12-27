@@ -1013,3 +1013,112 @@ test("no skipping rollback or promotion after a failed test", () => {
   c.notes.spec = boundary.replace("70", "71");
   assert.throws(() => release.restore(c));
 });
+
+import * as inv from "../public/investigator.js";
+import controls from "../public/investigator.json" with { type: "json" };
+function transferCase(id) {
+  const c = {
+    id,
+    mode: 2,
+    notes: {},
+    tests: [],
+    experiments: [],
+    help: 0,
+    step: 0,
+    trace: "broken",
+    done: false,
+  };
+  inv.initialize(c);
+  return c;
+}
+const fixes = {
+  14: "height = mm / 10\nwarn = height >= 30",
+  15: "penalty = abs(error)\nmetric = total / known if known else None",
+};
+for (const [id, key] of [
+  [14, "snow"],
+  [15, "game"],
+]) {
+  test(key + " replay matches every Python control", () => {
+    const c = transferCase(id);
+    for (const bits of ["00", "10", "01", "11"]) {
+      const src = c.body
+        .split("\n")
+        .map((line, i) => (bits[i] === "1" ? fixes[id].split("\n")[i] : line))
+        .join("\n");
+      assert.deepEqual(
+        controls[key].map(inv.parse(src, id)),
+        controls.controls[bits][key],
+      );
+      assert.equal(inv.verify(id, src).every(Boolean), bits === "11");
+    }
+    assert.equal(inv.steps(c).length, id === 14 ? 12 : 14);
+  });
+  test(
+    key +
+      " requires two predictions, both isolated repairs and independent verification",
+    () => {
+      const c = transferCase(id),
+        act = (a) => inv.action(c, a);
+      act("probe0");
+      assert.equal(c.experiments.length, 0);
+      Object.assign(c.notes, {
+        theory: "t",
+        alternative: "a",
+        forecast: "first",
+        observed: "o",
+        diagnosis: "d",
+        explanation: "e",
+        answer: id === 14 ? "45" : "4",
+      });
+      act("probe0");
+      act("probe1");
+      assert.equal(c.experiments.length, 1);
+      c.notes.forecast = "second";
+      act("probe1");
+      c.traced = true;
+      c.body = c.notes.edit = fixes[id];
+      act("invTests");
+      act("one0");
+      assert.equal(c.trials.length, 0);
+      c.notes.trial = "prediction";
+      act("one0");
+      act("invFinish");
+      assert.equal(c.done, false);
+      c.notes.trial = "second";
+      act("one1");
+      act("invFinish");
+      assert.equal(c.done, false);
+      c.notes.custom = id === 14 ? "305" : "-6";
+      c.notes.expected = id === 14 ? "True" : "4";
+      act("ownTest");
+      act("invFinish");
+      inv.restore(c);
+      assert.equal(c.done, true);
+      const review = () => inv.review(c, String, String);
+      assert.match(review(), /Transfer awaiting/);
+      c.help = 1;
+      assert.match(review(), /Supported attempt/);
+      c.help = 0;
+      c.replay = true;
+      assert.match(review(), /Repeat attempt/);
+      c.mode = 3;
+      act("invFinish");
+      assert.equal(c.done, false);
+      c.checks[0].ok = false;
+      assert.throws(() => inv.restore(c));
+    },
+  );
+}
+test("transfer guards reject malformed edits, missing labels and invalid custom values", () => {
+  for (const id of [14, 15]) {
+    assert.throws(() => inv.parse(fixes[id] + "\nprint(0)", id));
+    assert.throws(() => inv.parse("x=1", id));
+  }
+  assert.throws(() => inv.parse(fixes[14], 14)(-1));
+  assert.throws(() => inv.parse(fixes[15], 15)([true]));
+  assert.throws(
+    () => inv.verify(15, fixes[15].replace("if known", "if count")),
+    /ZeroDivisionError/,
+  );
+});

@@ -83,3 +83,7 @@ attribution.py records deterministic SHAP explanations for a fixed linear model 
 ## Case 014
 
 regression.py creates temporary test modules using only two fixed comparison operators and the source-controlled boundary test. It runs pytest for each release and records exit codes, decisions and version identifiers in public/regression.json. JavaScript interprets a bounded fixture, Boolean assertion and comparison locally. No learner code enters the Python process. The rehearsal restores the previous bundle, rechecks ten recorded decisions and the boundary, and permits promotion only with a passing current test and rule. Editing either after promotion returns to the verified baseline. Service worker v13 caches the module, recording and dish artwork.
+
+## Cases 015 and 016
+
+investigator.py generates deterministic controls for four combinations of original and repaired stages in each incident. public/investigator.js implements the two bounded expression grammars and expands repeated operations for playback. It keeps reference data separate from edits and compares both intermediate and final values. Each one-factor trial splices just the selected assignment into the original. Evidence logs preserve the chosen tool and prediction. Separate trial and check records preserve submitted code. Restore validates saved outcomes and reconstructs computed results from the fixed inputs. Service worker v14 caches both illustrations, the shared module and Python evidence.

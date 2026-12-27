@@ -1,6 +1,6 @@
 # Build 07 review
 
-M0 through M13 implemented. M14–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
+M0 through M14 implemented. M15 remains planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
 
 - Beginner and educational review found a need for a distinct transfer defect. The football case now compares a prediction with itself. Foundation examples remain available. No learner study conducted.
 - Engineering, mathematical and scientific review confirmed first divergence at index 2, unchanged inputs, 3 of 5 correct, 2 misses and 60%. Only deterministic synthetic examples are used. Invalid samples stop before scoring.
@@ -88,4 +88,10 @@ Case 014 compares a fixed radio telescope model under three settings versions. T
 
 49 Python and 52 JavaScript tests passed. Chromium and WebKit completed the full offline walkthrough and targeted independent-mode checks. All 27 Chromium axe scans reported no violations. Inspected phone and desktop screenshots. Physical iOS, VoiceOver and learner trials remain open. The ten signals cannot establish future performance.
 
-Next planned milestone is M14 Independent Investigator.
+## M14 · Independent Investigator
+
+Whiteout and Overtime combine two faults each. Learners predict observations, compare competing explanations, test each line independently and design a fresh check. Recorded Python controls verify intermediate and final results. First attempts, repeats and supported work stay separate. Transfer requires human review.
+
+53 Python and 57 JavaScript tests passed. Chromium and WebKit passed the full offline walkthrough, including failed repairs, learner checks, reload and archive masking. Chromium axe checks passed. Inspected both desks and workshops at phone and desktop sizes. Emulation leaves physical iOS, VoiceOver and learner trials open. Synthetic checks cover a limited Python subset.
+
+Next planned milestone is M15 Final Qualification.
