@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330">
+<defs>
+<linearGradient id="foil" x2=".8" y2=".6"><stop stop-color="#fff5c3"/><stop offset=".18" stop-color="#efa843"/><stop offset=".4" stop-color="#643513"/><stop offset=".55" stop-color="#efac49"/><stop offset=".8" stop-color="#753a10"/><stop offset="1" stop-color="#211814"/></linearGradient>
+<linearGradient id="steel" x2=".4" y2="1"><stop stop-color="#fff4dd"/><stop offset=".32" stop-color="#99b1bc"/><stop offset=".36" stop-color="#435564"/><stop offset=".86" stop-color="#101825"/><stop offset="1" stop-color="#607484"/></linearGradient>
+<pattern id="cells" width="13" height="9" patternUnits="userSpaceOnUse"><rect width="13" height="9" fill="#162f51" stroke="#7195ba" stroke-width=".7"/><path d="M1 2H12" stroke="#355681"/></pattern>
+<g id="wing"><rect x="60" y="-6" width="80" height="10" fill="url(#steel)"/><g transform="translate(95 -47) skewX(-23)" stroke="url(#steel)" stroke-width="3" fill="url(#cells)"><rect width="65" height="90"/><rect x="68" width="65" height="90"/><rect x="136" width="65" height="90"/><path d="M0 45H201" stroke="#95b3cc" stroke-width="1"/></g></g>
+</defs>
+<g transform="translate(272 160) rotate(-23) scale(.8)">
+<use href="#wing"/><use href="#wing" transform="rotate(180)"/>
+<path d="M-65 -43L-11 -78L73 -53L71 53L8 85L-65 57Z" fill="url(#foil)" stroke="#ffda91"/>
+<path d="M-65 -43L8 -23V85L-65 57Z" fill="url(#steel)"/>
+<path d="M8 -23L73 -53V53L8 85Z" fill="#141d28"/>
+<path d="M13 -18L68 -43V45L13 73Z" fill="url(#foil)"/>
+<path d="M-58 -27L0 -12V68L-58 52Z" fill="url(#foil)"/>
+<g fill="url(#steel)" stroke="#151b22" stroke-width="3"><rect x="-47" y="-4" width="47" height="47"/><ellipse cx="-46" cy="21" rx="17" ry="25"/><ellipse cx="-48" cy="21" rx="12" ry="19" fill="#081725"/><path d="M-19 -43V-96H4V-43Z"/></g>
+<g transform="translate(-14 -89) rotate(-29)"><path d="M-59 0Q0 77 59 0" fill="url(#steel)"/><ellipse rx="59" ry="19" fill="url(#steel)" stroke="#efffff" stroke-width="2"/><path d="M-53 4L0 -51L49 6M0 -51V12" fill="none" stroke="#cfdce3" stroke-width="3"/><rect x="-6" y="-58" width="12" height="18" fill="url(#foil)"/></g>
+<path d="M52 -47V-133M-14 74V153M36 67V99" stroke="#baced6" stroke-width="3"/><circle cx="52" cy="-133" r="4" fill="#ffc16b"/>
+</g></svg>

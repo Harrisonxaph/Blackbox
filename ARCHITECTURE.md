@@ -1,0 +1,13 @@
+# Architecture
+
+The static public directory contains a native module application. index.html supplies landmarks. app.js owns routing, attempt transitions, event delegation, local snapshots and views. lessons.js contains worked examples. engine.js contains a pure scoring oracle, comparison parser, bounded interpreter and regression suite. style.css has device rules and motion preferences.
+
+record.py executes only trusted repository scripts, with stdout capture and sys.settrace. A line event occurs before the next instruction, so the recorder saves the previous line’s resulting state, including the last line on return. A loop header also executes at exhaustion. A branch is recorded by whether CPython enters line four. Changing script structure requires reviewing this mapping and regenerating public/data.json. Each case stores its original source, ordered binary lists, original steps and reference steps. Tests compare all fields against the independent browser interpreter.
+
+Each step contains line, current index, integer counter, optional Boolean decision, optional float share and printed output. The previous snapshot gives prior values. Replay supports random access, breakpoints after execution and cancellable timers. The first divergence compares counters at completed iteration boundaries. A skipped branch is a completed visit. Variables and source are rendered as text. No eval or dynamic module loading from user input.
+
+Version 1 localStorage key bb07 contains speed, active case and archived attempts. Store edits immediately and retain test submissions before replay. Validate backup structure and recheck the active repair against controls. Files are user-controlled records, unsuitable as credentials. The last writing tab wins. Move to IndexedDB if history becomes large. The service worker precaches a versioned same-origin shell. Change its key on each release. An update activates after old tabs close.
+
+## Extension seams
+
+Extend step records with dictionary keys, function arguments, return values and exceptions when M3–4 introduce them. Add evidence producers with provenance, input contracts and plain-language readers for matrices, curves, residuals, feature distributions, calibration, gradients, attributions and version histories in their respective milestones. Require explicit invalid states. No later model features are active.

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101318" />
+    <link rel="icon" href="./probe.svg" />
+    <title>Black Box · AI Engineering Academy</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <button id="menu" aria-label="Toggle navigation" aria-expanded="false">
+        ☰</button
+      ><button class="brand" data-go="Desk">
+        <svg
+          width="35"
+          height="38"
+          viewBox="0 0 36 40"
+          fill="none"
+          stroke="#ffb448"
+          stroke-width="3"
+        >
+          <path
+            d="M18 2L34 11V29L18 38L2 29V11Z M2 11L18 20L34 11M18 20V38M10 7L26 16V25L18 30L10 25V16L26 7"
+          /></svg
+        >Black Box</button
+      ><span class="academy">AI Engineering Academy</span
+      ><span id="save" role="status"></span
+      ><button
+        data-go="Progress"
+        id="progress"
+        aria-label="Learning progress"
+      ></button
+      ><button data-go="Settings" id="settings" aria-label="Settings"></button>
+    </header>
+    <div id="layout">
+      <nav></nav>
+      <main tabindex="-1"></main>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
