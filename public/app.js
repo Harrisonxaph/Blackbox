@@ -1,3 +1,4 @@
+import * as clue from "./clue.js";
 import * as pipeline from "./pipeline.js";
 import * as genius from "./genius.js";
 import * as memoriser from "./memoriser.js";
@@ -52,6 +53,12 @@ const pages = {
   Settings: "Settings",
 };
 const casesById = {
+  8: {
+    title: "009 · The Wrong Clue",
+    engine: clue,
+    page: clue.page,
+    prefix: "clue",
+  },
   7: {
     title: "008 · The Broken Pipeline",
     engine: pipeline,
@@ -123,7 +130,7 @@ function read(raw) {
           Array.isArray(c[k]) !== Array.isArray(template[k]),
       ) ||
       !Object.hasOwn(pages, c.page) ||
-      ![0, 1, 2, 3, 4, 5, 6, 7].includes(c.id) ||
+      ![0, 1, 2, 3, 4, 5, 6, 7, 8].includes(c.id) ||
       !Object.hasOwn(modes, c.mode) ||
       !Number.isInteger(c.mode) ||
       !Number.isInteger(c.lesson) ||
@@ -523,6 +530,8 @@ function page() {
         btn("genius", "Start The Apparent Genius", "primary") +
         "<h2>008 · The Broken Pipeline</h2><p>Trace a lunar lander’s fuel estimate. Starting archives your current attempt.</p>" +
         btn("pipeline", "Start The Broken Pipeline", "primary") +
+        "<h2>009 · The Wrong Clue</h2><p>Investigate a kart skid detector. Starting archives your current attempt.</p>" +
+        btn("clue", "Start The Wrong Clue", "primary") +
         "</section>"
       );
     case "Settings":
@@ -647,6 +656,7 @@ document.addEventListener("click", (e) => {
   if (a === "memoriser") return fresh(5, 0);
   if (a === "genius") return fresh(6, 0);
   if (a === "pipeline") return fresh(7, 0);
+  if (a === "clue") return fresh(8, 0);
   if (s.id >= 3) {
     error = feedback = "";
     if (a === "inspect" || a === "proposal") {

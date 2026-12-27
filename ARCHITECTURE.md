@@ -59,3 +59,7 @@ pipeline.py constructs five deterministic training rows with speed in metres per
 The public/pipeline.json fixture contains the fitted weights, training statistics and eight recorded NumPy controls. public/pipeline.js recalculates the training statistics, interprets a bounded three-line adapter and independently computes predictions, MAE and MSE. Deliberately broken configurations bypass the normal schema guard in the teaching sandbox. Verification additionally requires the declared schema, equivalent training transforms and held-out reference predictions. Trials run on copies. The outlier stress test changes one copied observation only.
 
 Case index 7 stores three switch bits for conversion, order and scaling, a selected guard probe and the existing edit, test and trace records. Restore validates these fields and recomputes completion. Version 7 of the service worker cache includes the new module, fixture and original lander SVG.
+
+## Case 009
+
+clue.py generates public/clue.json with scikit-learn 1.8.0. Only the 20 training laps enter fit. The serial scorer captures the baseline and five validation permutations per column in call order. Tests guard this version-sensitive ordering. public/clue.js accepts a nonempty ordered subset of indexes 0 and 1 assigned to cols. The selection identifies a recorded fit. Browser replay applies its binary split at 0.5 and recomputes matches on ten laps. This evaluator is specific to these fitted stumps and positive class directions. Service worker v8 includes the case module, recording and artwork.

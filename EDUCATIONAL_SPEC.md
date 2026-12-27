@@ -29,3 +29,5 @@ Start with the difference between a useful clue and a copy of the answer. Establ
 ## The Broken Pipeline
 
 Start with a list, a flat NumPy array and an array containing a single row. Ask learners to explain what shape proves and what requires feature names and units. Use the ruler example before calculating scaled inputs. Separate errors Python raises from valid arithmetic on the wrong numbers. Ask for a prediction and a diagnosis before changing the adapter. Keep the weights fixed so that learners can attribute changes to preprocessing. Review whether the explanation distinguishes an implementation repair from a model that still makes ordinary prediction errors.
+
+M8 starts with two binary switches. Trace list indexing before selecting NumPy columns, then follow a single learned question and predict the result of breaking one association. Compare changing validation data with changing what a model learns. Ask for a safe controlled experiment before drawing a causal conclusion.

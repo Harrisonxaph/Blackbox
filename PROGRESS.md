@@ -1,6 +1,6 @@
 # Build 07 review
 
-M0 through M7 implemented. M8–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
+M0 through M8 implemented. M9–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
 
 - Beginner and educational review found a need for a distinct transfer defect. The football case now compares a prediction with itself. Foundation examples remain available. No learner study conducted.
 - Engineering, mathematical and scientific review confirmed first divergence at index 2, unchanged inputs, 3 of 5 correct, 2 misses and 60%. Only deterministic synthetic examples are used. Invalid samples stop before scoring.
@@ -52,4 +52,10 @@ Case 008 traces lunar telemetry from array shape and missing readings through un
 
 25 Python and 28 JavaScript tests passed. All eight browser configurations matched NumPy. Chromium and WebKit passed the offline walkthrough and responsive checks. Fifteen Chromium axe scans reported no violations. Reviewed desktop and phone screenshots. Physical iOS, VoiceOver and learner trials remain open. The browser evaluates a limited Python subset locally. Validation results cannot establish final performance.
 
-Next planned milestone is M8 The Wrong Clue.
+## M8 The Wrong Clue
+
+Case 009 traces a seeded scikit-learn tree, compares repeated shuffles and tests a refit on the same split. The beacon averages 48 points of importance. Removing it costs two usual matches but recovers eight after reversal. This synthetic stress test cannot establish causality or future performance.
+
+29 Python and 32 JavaScript tests passed. Chromium and WebKit completed the offline walkthrough. All 17 Chromium axe scans reported no violations. Desktop and phone screenshot review caught wrapping on the chart. Adjusted point labels and repeated the M8 checks in both engines. Physical iOS, VoiceOver and learner trials remain open.
+
+Next planned milestone is M9 The Confident Liar.

@@ -38,3 +38,7 @@ Select the training table, measurement and fit scope. Inspect each separation ch
 A sensor update reverses the order of the two fields and sends height in centimetres. The old adapter also skips training-time scaling. Inspect the training schema and guards, prepare the first row by hand and trace the malfunction through print. Repair three assignments and check the same physical input represented in equivalent units. The first estimate becomes 7 kg against 8 kg observed. The difference is a prediction error even after the implementation checks pass.
 
 Log the original configuration, conversion alone, conversion with ordering, and all three interventions. Inspect validation errors. In a separate stress test hold predictions fixed and change the last observed fuel use from 15 to 21 kg. Explain the effect on both error measures and propose a follow-up check.
+
+## Case 009 · The Wrong Clue
+
+A fictional kart crew suspects a beacon causes skids. Predict the sensitive feature, trace the original on reversed lights and diagnose its decision. Log five shuffles for each feature. Compute the beacon mean and range. Remove one column, refit on the same practice data and require at least eight correct on each panel. Explain the trade-off and propose a simulator control. The reversed panel is a paired stress test, never a final evaluation.

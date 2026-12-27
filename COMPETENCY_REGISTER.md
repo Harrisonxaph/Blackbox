@@ -17,3 +17,5 @@ For M5 a verified selector assignment records A4. Correct validation percentage 
 M6 records A4 for a verified three-line pipeline, B4 for the eligible mean, C4 for correct evidence and both isolated mean trials, and D4 for a completed original trace with a verified repair. Completion also requires a prediction, diagnosis and explanation. Review the reasoning and proposed follow-up manually. High validation accuracy earns no credit. Practice is excluded.
 
 M7 records A4 for a verified three-line adapter, B4 for five hand calculations, C4 for the controlled trial sequence with a verified edit and D4 for inspecting the original through output and passing the checks. Completion also requires a prediction, diagnosis and an outlier explanation. Review the written reasoning separately. Free experiments award no levels.
+
+M8 records at most application. A4 needs a verified selection, B4 both summary values, C4 both logged series plus repair, D4 the original output trace plus repair. Completion also requires written hypothesis, diagnosis and explanation for human review. Review help and mode separately. Free experiments earn no credit.
