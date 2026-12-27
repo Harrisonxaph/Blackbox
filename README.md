@@ -16,7 +16,7 @@ Load online once and let the service worker finish caching. Reopen the same URL 
 
 ## Scope
 
-M0 through M2. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, or one score comparison in M2. No general Python runtime, training, telemetry or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
+M0 through M3. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, or a two-key dictionary update in M3. No general Python runtime, training, telemetry or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
 
 ## M2 · False Alarm
 
@@ -25,3 +25,9 @@ Open **Case Library → Start False Alarm**. The first two case numbers already 
 Trace Kestrel's decision at exactly 60 points, count two types of mistake and write a Boolean expression that passes unfamiliar boundary checks. Use Model Inspector to compare three thresholds with fixed validation scores. Explain why equal error rates can have different consequences.
 
 [Desktop](docs/rover1440.png) · [Phone](docs/rover390.png) · [Cost comparison](docs/costs390.png)
+
+## M3 · Evidence Matrix
+
+Open **Case Library → Start Evidence Matrix**. Case 004 asks why a deep space receiver reports the wrong number of misses while accounting for every transmission. Learn dictionary keys, rebuild the counts and follow one update at a time. Use **Trace a total back to its recordings** in Evidence Laboratory to investigate a disputed count. Repair the update, test it on unfamiliar data and flip one guess in Model Inspector.
+
+[Desktop desk](docs/matrix1440.png) · [Phone desk](docs/matrix390.png) · [Repair checks](docs/checks390.png)

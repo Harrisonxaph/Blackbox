@@ -680,3 +680,66 @@ td {
     padding: 9px 2px;
   }
 }
+.hero.relay {
+  background:
+    linear-gradient(90deg, #0d1523 40%, transparent 66%),
+    url(relay.svg) right bottom / 52% auto no-repeat,
+    #0d1523;
+}
+.relay h1 {
+  font-size: clamp(32px, 3.8vw, 60px);
+}
+.matrix {
+  max-width: 620px;
+  margin: 12px auto;
+  font-size: clamp(12px, 1.3vw, 16px);
+}
+.matrix :is(th, td) {
+  text-align: center;
+}
+.matrix tbody td:not(:last-child) {
+  background: #172a38;
+  color: var(--cyan);
+  border: 2px solid var(--panel);
+}
+.matrix tbody tr:last-child td:not(:last-child) {
+  background: none;
+  color: inherit;
+}
+.matrix td strong {
+  display: block;
+  font: 600 24px/1.4 var(--mono);
+  letter-spacing: 0;
+}
+.matrix tbody td.touched:not(:last-child) {
+  color: var(--gold);
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.tally {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+}
+.tally label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 6px 0;
+}
+.tally input {
+  margin: 5px 0;
+  cursor: text;
+}
+@media (max-width: 560px) {
+  .hero.relay {
+    background:
+      linear-gradient(0deg, #0d1523 50%, transparent 70%),
+      url(relay.svg) center top / 90% auto no-repeat,
+      #0d1523;
+    padding-top: 51%;
+  }
+  .tally {
+    font-size: 14px;
+  }
+}

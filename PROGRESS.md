@@ -1,6 +1,6 @@
 # Build 07 review
 
-M0 through M2 implemented. M3–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
+M0 through M3 implemented. M4–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
 
 - Beginner and educational review found a need for a distinct transfer defect. The football case now compares a prediction with itself. Foundation examples remain available. No learner study conducted.
 - Engineering, mathematical and scientific review confirmed first divergence at index 2, unchanged inputs, 3 of 5 correct, 2 misses and 60%. Only deterministic synthetic examples are used. Invalid samples stop before scoring.
@@ -14,4 +14,10 @@ Remaining risks include limited edit syntax, human grading of written reasoning,
 
 False Alarm is Case 003. Beginner review added the original code before prediction and a field guide distinguishing points from probabilities. The implementation and mathematics review checked the exact tie, two error types, 30% to 20% change and the equal-error cost comparison. The investigation separates an implementation error from a decision policy and keeps synthetic scores unchanged.
 
-Six Python and six JavaScript tests passed. Chromium and WebKit completed the extended walkthrough, including M2 offline, failed repair rejection, save and reset. Five Chromium axe scans reported no violations. Inspected rendered desktop and phone screenshots. The additional module shares existing navigation, attempts and replay controls. No extra dependencies. Physical devices, screen readers and human reasoning review remain outstanding. Next planned milestone is M3 Evidence Matrix.
+Six Python and six JavaScript tests passed. Chromium and WebKit completed the extended walkthrough, including M2 offline, failed repair rejection, save and reset. Five Chromium axe scans reported no violations. Inspected rendered desktop and phone screenshots. The additional module shares existing navigation, attempts and replay controls. No extra dependencies. Physical devices, screen readers and human reasoning review remain outstanding. M3 is recorded below.
+
+## M3 review
+
+Evidence Matrix is Case 004. The case teaches dictionary keys and missing-key behavior before a nested count. The first wrong update occurs at index 1. Independent checks reconcile all eight observations and the margins. The optional recording filter ties each cell and margin back to specific examples. The controlled change holds the actual label fixed. No training or inference took place.
+
+Nine Python and ten JavaScript tests passed. Chromium and WebKit completed the extended walkthrough, including M3 offline, failed repair rejection, progress reload and reveal reset. Seven Chromium axe scans reported no violations. Reviewed rendered phone and desktop screenshots including repair comparisons. The case reuses attempt storage and playback controls without adding dependencies. Physical devices, screen readers and human review of explanations remain outstanding. M4 The Forgotten Minority is next.

@@ -7,3 +7,5 @@ For M1 demonstrate integer labels, list order, zero-based selection, assignment 
 Accept help at any stage. Show the complete repair only after explicit reveal. A fresh attempt starts without hints. Label restricted grammar diagnostics separately from Python exceptions.
 
 M2 introduces Boolean variables, comparison order and the meaning of and and not. Demonstrate a strict boundary and an inclusive one with concrete integers. Explain why assignment stores the result after evaluating the comparison and why only the matching error counter increments. The rover editor accepts only a comparison, without the assignment prefix.
+
+M3 introduces dictionary braces, key-value colons, commas, string versus integer keys, nested lookup, augmented assignment and missing-key behavior. Compare an indexed list with a keyed mapping. Explain why each row must be independent, why reading an absent key raises KeyError and why resetting a counter loses earlier observations.

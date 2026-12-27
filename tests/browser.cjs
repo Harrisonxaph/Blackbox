@@ -210,6 +210,86 @@ async function run(engine, executablePath) {
     assert.match(await content(), /Practice only/);
     await go("Progress");
     assert.match(await content(), /Practice only/);
+    await go("Cases");
+    await click("matrix");
+    await layouts("matrix");
+    await audit();
+    await p.click("main .primary");
+    await p.click("main .primary");
+    await click("reconcile");
+    assert.match(await content(), /Revisit true negatives/);
+    await p.locator("summary").filter({ hasText: "Trace a total" }).click();
+    await click("filter2");
+    assert.match(
+      await content(),
+      /False negatives · 2 recordings · indexes 1, 4/,
+    );
+    await click("filter7");
+    assert.match(
+      await content(),
+      /Predicted signals · 3 recordings · indexes 2, 3, 6/,
+    );
+    for (const [k, v] of Object.entries({
+      tn: 3,
+      fp: 1,
+      fn: 2,
+      tp: 2,
+      row0: 4,
+      row1: 4,
+      col0: 5,
+      col1: 3,
+    }))
+      await note(k, String(v));
+    await click("reconcile");
+    assert.match(await content(), /All eight counts agree/);
+    await note("prediction", "It will add a false positive instead of a miss.");
+    await go("Debugger");
+    for (let i = 0; i < 8; i++) await click("step");
+    assert.match(await content(), /First divergence at index 1/);
+    await click("back");
+    assert.doesNotMatch(await content(), /First divergence/);
+    await click("step");
+    await audit();
+    await note("diagnosis", "The row and column keys are reversed.");
+    await go("Repair");
+    await click("matrixTests");
+    assert.match(await content(), /Review failed checks/);
+    await note("edit", "counts[truth][guess] = 1");
+    await click("matrixTests");
+    assert.match(await content(), /Review failed checks/);
+    await note("edit", "counts[truth][guess] += 1");
+    await click("matrixTests");
+    assert.match(await content(), /Matrix checks passed/);
+    await layouts("checks");
+    await click("inspect");
+    for (let i = 0; i < 8; i++) await click("step");
+    assert.doesNotMatch(await content(), /First divergence/);
+    await go("Model");
+    await click("matrixFinish");
+    assert.doesNotMatch(await content(), /Case saved/);
+    await click("reverse1");
+    await note(
+      "explanation",
+      "Only the report changed. The trial moves one miss to a hit. Ask what a delay costs.",
+    );
+    await click("matrixFinish");
+    assert.match(await content(), /Case saved/);
+    await p.reload();
+    await p.waitForSelector('[data-action="matrixFinish"]');
+    assert.match(await content(), /Completed/);
+    await go("Progress");
+    assert.match(await content(), /004 · Evidence Matrix/);
+    await go("Repair");
+    for (let i = 0; i < 4; i++) await click("hint");
+    assert.match(await content(), /Verified reference/);
+    await p.click("#settings");
+    await click("reset");
+    await go("Repair");
+    assert.doesNotMatch(await content(), /Verified reference/);
+    assert.equal(
+      await p.inputValue('[data-note="edit"]'),
+      "counts[guess][truth] += 1",
+    );
     assert.deepEqual(errors, []);
     console.log(engine.name(), "passed");
   } finally {

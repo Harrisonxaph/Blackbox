@@ -12,3 +12,9 @@ All examples are synthetic. A human label could be wrong. Independent review can
 ## Case 003 · False Alarm
 
 Kestrel drives past a hazard at 60 despite a rule requiring a stop. Count errors under the strict original comparison, predict its output, step to the tie, diagnose the operator and test an edited expression at new limits. Use the required inclusive rule for controlled threshold trials independent of the edit. Log 40, 60 and 80 before recording the least costly choice. Review the explanation separately. Boundary tests verify software, while validation observations compare settings. Neither estimates performance on a final test set.
+
+## Case 004 · Evidence Matrix
+
+Relay Orion reports two false alarms and one miss. A reviewer disputes the count. Signal is class 1. Reconstruct the four cells and the four row and column totals from eight frozen examples. Predict the update at index 1. A key-order error is invisible at index 0 because the two labels agree. Trace through the first unequal pair before diagnosing the mismatch.
+
+Write a nested counter update, test it against repeated observations, absent classes and invalid data, then reverse one prediction in isolation. Explain why the implementation repair preserves guesses while the experiment changes a guess. Discuss the costs that would need to be supplied by mission planners.

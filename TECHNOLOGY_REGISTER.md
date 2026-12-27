@@ -23,3 +23,5 @@
 |MLflow|Optional log_metric records a scalar and step for version comparison without changing the value.|Requires tracking infrastructure and privacy review.|
 
 M2 uses standard Python comparisons and Boolean logic in alarm.py to record software controls and validation totals. The browser independently computes the decisions, score bars, error counts and costs. The four-line debugger is simulated. No training or probability estimation takes place.
+
+M3 uses Python dictionaries and copy.deepcopy for reference updates. The browser independently constructs the matrix and displays semantic HTML tables. It simulates a limited counting loop. The labels and denominators are fixed synthetic evidence. No scikit-learn metric or model inference runs.
