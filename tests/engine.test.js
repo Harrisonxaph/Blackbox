@@ -389,3 +389,94 @@ test("Clean score alone cannot complete an uninvestigated or practice attempt", 
   assert.match(leakage.action(c, "leakFinish"), /Practice only/);
   assert.throws(() => leakage.restore({ ...c, config: "broken" }));
 });
+import * as pipe from "../public/pipeline.js";
+import lander from "../public/pipeline.json" with { type: "json" };
+const adapter =
+  "height = height_cm / 100\nrow = np.array([[speed, height]])\nscaled = (row - low) / span";
+test("Every combination of units, order and scale matches NumPy", () => {
+  for (const control of lander.controls) {
+    let edit = adapter;
+    if (!control.convert) edit = edit.replace(" / 100", "");
+    if (!control.reorder) edit = edit.replace("speed, height", "height, speed");
+    if (!control.scale) edit = edit.replace("(row - low) / span", "row");
+    const result = lander.packets.map((p) =>
+      pipe.processPacket(p, pipe.parse(edit)),
+    );
+    assert.deepEqual(
+      result.map((r) => r.scaled),
+      control.scaled,
+    );
+    const output = result.map((r) => r.output);
+    assert.deepEqual(output, control.output);
+    const { mae, mse } = pipe.errors(output, lander.actual);
+    assert.equal(mae, control.mae);
+    assert.ok(Math.abs(mse - control.mse) < 1e-5);
+    assert.equal(
+      pipe.verify(edit).every(([ok]) => ok),
+      control.convert && control.reorder && control.scale,
+    );
+  }
+});
+test("Schema and range guards reject bad telemetry before prediction", () => {
+  for (const x of [
+    [],
+    [5, 300],
+    [[null, 300]],
+    [[5, 300, 1]],
+    [[Infinity, 1]],
+    [["5", 300]],
+  ])
+    assert.throws(() => pipe.normalize(x));
+  assert.throws(() =>
+    pipe.fit([
+      [0, 1],
+      [0, 2],
+    ]),
+  );
+  assert.throws(() => pipe.normalize([[300, 5]], ["height", "speed"]));
+  assert.throws(() =>
+    pipe.normalize([[5, 30000]], ["speed", "height"], ["m/s", "cm"]),
+  );
+  assert.throws(() =>
+    pipe.parse(adapter.replace("[[speed, height]]", "[speed, height]")),
+  );
+  assert.throws(() => pipe.parse(adapter + "\nprint(0)"));
+  assert.equal(
+    pipe
+      .verify(adapter.replace("speed, height", "speed, speed"))
+      .every(([ok]) => ok),
+    false,
+  );
+});
+test("Unit equivalence on fresh rows uses frozen training ranges", () => {
+  const stats = pipe.fit(lander.training);
+  assert.deepEqual(stats.low, lander.model.low);
+  assert.deepEqual(stats.span, lander.model.span);
+  for (const [speed, height] of [
+    [4, 215],
+    [19, 120],
+    [0, 500],
+    [2, 650],
+  ]) {
+    assert.deepEqual(
+      pipe.processPacket([height * 100, speed], pipe.parse(adapter)).scaled,
+      pipe.normalize([[speed, height]])[0],
+    );
+  }
+  assert.equal(pipe.steps({ trace: "broken" }).at(-1).output, "120042");
+  assert.equal(pipe.steps({ trace: "fixed" }).at(-1).output, "7.0");
+});
+test("Outlier error and input compatibility", () => {
+  const { mae, mse } = pipe.errors(
+    lander.controls.at(-1).output,
+    [8, 5, 8, 21],
+  );
+  assert.deepEqual({ mae, mse }, lander.outlier);
+  for (const [p, y] of [
+    [[], []],
+    [[0], [1, 2]],
+    [[NaN], [1]],
+    [[1], [null]],
+  ])
+    assert.throws(() => pipe.errors(p, y));
+});

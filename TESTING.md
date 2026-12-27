@@ -41,3 +41,9 @@ With scikit-learn available, run `python -c "from memoriser import cross_check; 
 For the full development suite install Pandas in a local Python environment (tested with 2.2.3). Run `python genius.py` to recreate the recorded fixture and `npm test` for 21 Python and 24 JavaScript tests. The four Pandas tests explicitly skip when Pandas is unavailable. The static app needs no Python package.
 
 Check exact duplication, different shifts for the same robot, time boundaries, empty and invalid inputs, all 18 configurations and the validation perturbation. Only the isolated configuration should pass, including when a contaminated configuration has the same score. Playwright exercises the duplicate mask, time and group filters, manual arithmetic, original and repaired traces, a partial repair, both mean scopes, completion, reload and reset offline. Desk and comparison layouts cover the existing widths. Chromium also scans the desk and evidence table with axe.
+
+## M7 additions
+
+Install NumPy in the development environment (tested with 2.3.5) and run `python pipeline.py` to recreate the recorded controls. With NumPy and Pandas installed, `npm test` runs 25 Python and 28 JavaScript tests. The four NumPy reference tests explicitly skip without NumPy. Check all eight transformation combinations against the fixture, matching units and fresh inputs, shape and schema violations, missing readings, zero variance and the outlier control.
+
+The browser walkthrough exercises all six input probes, calculation feedback, the original and corrected trace outputs, partial repair rejection, four controlled configurations, metric feedback, reload and reset. The incident value is checked against the NumPy fixture. Viewport tests cover the lunar desk and outlier view. Both receive Chromium axe scans.

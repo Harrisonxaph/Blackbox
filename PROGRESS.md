@@ -1,6 +1,6 @@
 # Build 07 review
 
-M0 through M6 implemented. M7–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
+M0 through M7 implemented. M8–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
 
 - Beginner and educational review found a need for a distinct transfer defect. The football case now compares a prediction with itself. Foundation examples remain available. No learner study conducted.
 - Engineering, mathematical and scientific review confirmed first divergence at index 2, unchanged inputs, 3 of 5 correct, 2 misses and 60%. Only deterministic synthetic examples are used. Invalid samples stop before scoring.
@@ -44,4 +44,12 @@ Case 007 uses a deterministic warehouse audit. Reviewed the distinction between 
 
 Twenty-one Python and twenty-four JavaScript tests passed with Pandas 2.2.3. All 18 live browser configurations matched the recorded Pandas evidence. Chromium and WebKit passed the extended offline walkthrough. Thirteen Chromium axe scans reported no violations. Inspected desktop and phone screenshots. The implementation uses existing case routing, playback and storage with no browser dependency.
 
-Physical devices, screen readers and human review of explanations remain outstanding. The interpreter supports only the case assignments. No final evaluation or real robot deployment is implied. Next planned milestone is M7 The Broken Pipeline.
+Physical devices, screen readers and human review of explanations remain outstanding. The interpreter supports only the case assignments. No final evaluation or real robot deployment is implied.
+
+## M7 The Broken Pipeline
+
+Case 008 traces lunar telemetry from array shape and missing readings through unit conversion, feature order and training-only scaling. Learners repair three assignments and isolate changes with fixed model weights. Four synthetic validation packets give repaired MAE 1 kg and MSE 1 kg². The separate outlier exercise keeps predictions fixed. Review caught a stale incident figure, now drawn from NumPy evidence, and Boolean readings that could pass numeric coercion.
+
+25 Python and 28 JavaScript tests passed. All eight browser configurations matched NumPy. Chromium and WebKit passed the offline walkthrough and responsive checks. Fifteen Chromium axe scans reported no violations. Reviewed desktop and phone screenshots. Physical iOS, VoiceOver and learner trials remain open. The browser evaluates a limited Python subset locally. Validation results cannot establish final performance.
+
+Next planned milestone is M8 The Wrong Clue.

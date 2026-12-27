@@ -16,7 +16,7 @@ Load online once and let the service worker finish caching. Reopen the same URL 
 
 ## Scope
 
-M0 through M6. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, a two-key dictionary update in M3, a denominator assignment in M4, a score-list assignment in M5, or three pipeline assignments in M6. No general Python runtime, training, telemetry or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
+M0 through M7. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, a two-key dictionary update in M3, a denominator assignment in M4, a score-list assignment in M5, or three pipeline assignments in M6 and M7. No general Python runtime, usage tracking or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
 
 ## M2 · False Alarm
 
@@ -53,3 +53,11 @@ Open **Case Library → Start The Apparent Genius**. Case 007 audits a perfect w
 Pandas runs during evidence generation and testing. The browser uses its own restricted interpreter and local arithmetic. No Python installation is needed for learners. Contaminated examples are explicitly labelled and isolated from other cases.
 
 [Desktop desk](docs/warehouse1440.png) · [Phone desk](docs/warehouse390.png) · [Controlled experiment](docs/isolation390.png)
+
+## M7 · The Broken Pipeline
+
+Open **Case Library → Start The Broken Pipeline**. Case 008 follows a lunar lander’s fuel estimate from a sensor packet through a fitted linear regression. Inspect NumPy shapes, try malformed inputs and repair the units, column order and scaling. Compare four validation descents and explore how one unusually large miss changes two error metrics.
+
+NumPy runs during development to fit the model and produce independent controls. All learner calculations run locally without a Python download.
+
+[Desktop desk](docs/lunar1440.png) · [Phone desk](docs/lunar390.png) · [Error comparison](docs/outlier390.png)

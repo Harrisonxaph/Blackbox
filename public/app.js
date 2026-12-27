@@ -1,3 +1,4 @@
+import * as pipeline from "./pipeline.js";
 import * as genius from "./genius.js";
 import * as memoriser from "./memoriser.js";
 import * as minority from "./minority.js";
@@ -51,6 +52,12 @@ const pages = {
   Settings: "Settings",
 };
 const casesById = {
+  7: {
+    title: "008 · The Broken Pipeline",
+    engine: pipeline,
+    page: pipeline.page,
+    prefix: "pipe",
+  },
   6: {
     title: "007 · The Apparent Genius",
     engine: genius,
@@ -116,7 +123,7 @@ function read(raw) {
           Array.isArray(c[k]) !== Array.isArray(template[k]),
       ) ||
       !Object.hasOwn(pages, c.page) ||
-      ![0, 1, 2, 3, 4, 5, 6].includes(c.id) ||
+      ![0, 1, 2, 3, 4, 5, 6, 7].includes(c.id) ||
       !Object.hasOwn(modes, c.mode) ||
       !Number.isInteger(c.mode) ||
       !Number.isInteger(c.lesson) ||
@@ -195,7 +202,7 @@ const link = (k, t = pages[k], cl = "") =>
 const next = (k, t) => link(k, t + " " + icon("Arrow"), "primary");
 const code = (x) => "<pre>" + esc(x) + "</pre>";
 const note = (k, t) =>
-  `<label>${t}<textarea data-note="${k}" rows="${k === "edit" && s.id === 6 ? 5 : 2}" maxlength="${k === "edit" ? 160 : 4000}" autocapitalize="off" autocorrect="off">${esc(s.notes[k] || "")}</textarea></label>`;
+  `<label>${t}<textarea data-note="${k}" rows="${k === "edit" && s.id >= 6 ? 5 : 2}" maxlength="${k === "edit" ? 160 : 4000}" autocapitalize="off" autocorrect="off">${esc(s.notes[k] || "")}</textarea></label>`;
 function go(k) {
   if (k !== s.page)
     main.querySelectorAll("details[open]").forEach((d) => (d.open = false));
@@ -514,6 +521,8 @@ function page() {
         btn("memoriser", "Start The Memoriser", "primary") +
         "<h2>007 · The Apparent Genius</h2><p>Audit a warehouse robot’s perfect fault predictions. Starting archives your current attempt.</p>" +
         btn("genius", "Start The Apparent Genius", "primary") +
+        "<h2>008 · The Broken Pipeline</h2><p>Trace a lunar lander’s fuel estimate. Starting archives your current attempt.</p>" +
+        btn("pipeline", "Start The Broken Pipeline", "primary") +
         "</section>"
       );
     case "Settings":
@@ -637,6 +646,7 @@ document.addEventListener("click", (e) => {
   if (a === "rescue") return fresh(4, 0);
   if (a === "memoriser") return fresh(5, 0);
   if (a === "genius") return fresh(6, 0);
+  if (a === "pipeline") return fresh(7, 0);
   if (s.id >= 3) {
     error = feedback = "";
     if (a === "inspect" || a === "proposal") {
