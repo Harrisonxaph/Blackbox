@@ -23,3 +23,5 @@ M8 introduces a list of integer indexes, the all-rows colon, class construction,
 M9 introduces floats as probabilities, integer indicators, subtraction and exponentiation. Compare signed and squared contributions before averaging. Show the difference between multiplying by two and raising to the second power. Explain int, min, zero-based bin selection and the None fallback for missing rates.
 
 M10 teaches a conditional expression by reading the guard first. An integer count of zero selects None, keeping unavailable accuracy distinct from a measured zero. Show how a guard on the wrong count can still allow division by zero. Trace the printed fraction before converting to percent.
+
+M11 separates multiplication from exponentiation and printed output from the stored weight. Explain signed subtraction, assignment order, tensor construction, named arguments, gradient attributes and method calls. Show why clearing gradients precedes repeated differentiation and how the optimiser changes parameters.

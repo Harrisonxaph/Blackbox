@@ -59,3 +59,7 @@ Run python flare.py and compare public/flare.json. Run npm test. Compare individ
 ## M10 additions
 
 Run python drift.py and compare public/drift.json. Run npm test. Compare all six panels with Python, verify fixed conditional proportions under input changes, preserve readings through label arrival and distinguish missing accuracy from zero. Exercise both guards with both divisors and the inclusive alert boundary. Browser checks cover arithmetic feedback, traces, partial repair failure, all four scenario logs, arrival, threshold trade-offs, saved progress and reveal reset. Apply the existing layouts and axe checks to the coastal desk and weekly comparison.
+
+## M11 additions
+
+Install CPU PyTorch in the development Python environment (tested with 2.16.0+cpu). Run python brain.py to recreate the recorded controls. Run npm test. Four Python tests skip when torch is absent. Check symmetric finite differences, SGD parity, identical initial frames, separate validation inputs, persistent and late silence, invalid rates and a rejected nonfinite update. Compare recorded float32 values within tolerance. The offline walkthrough checks hand feedback, both traces, failed and verified edits, rate replay, activation history, safety stop, completion, reload and reset. Apply the existing layouts and axe checks to the arm desk and training inspector.

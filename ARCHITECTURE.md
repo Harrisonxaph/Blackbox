@@ -71,3 +71,7 @@ The standard-library generator flare.py records three disjoint chronological pan
 ## Case 011
 
 drift.py builds four deterministic combinations of rough-water frequency and conditional risk, a partial copy of week 3 and a pending week. public/drift.json contains immutable inputs and Python controls. Browser JavaScript recomputes counts, verifies conditional assignments and renders labelled bars on a common scale. The simulation changes the observations while keeping the prediction rule fixed. No training or final evaluation occurs. The v10 offline cache adds drift.js, drift.json and coast.svg.
+
+## Case 012
+
+brain.py records four double-precision scalar SGD checks and four CPU training runs in public/brain.json. Each run resets seed 41. A single input feeds three ReLU units and one linear output. The fixture stores pre-update losses, largest absolute gradient across parameters, hidden activation counts and incoming weight gradients. The generator rejects nonfinite values before continuing. JavaScript interprets one signed product assignment, checks the result against the recording and replays frames locally. Service worker v11 caches the module, fixture and arm illustration.

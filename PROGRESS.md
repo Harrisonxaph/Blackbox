@@ -1,6 +1,6 @@
 # Build 07 review
 
-M0 through M10 implemented. M11–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
+M0 through M11 implemented. M12–M15 remain planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
 
 - Beginner and educational review found a need for a distinct transfer defect. The football case now compares a prediction with itself. Foundation examples remain available. No learner study conducted.
 - Engineering, mathematical and scientific review confirmed first divergence at index 2, unchanged inputs, 3 of 5 correct, 2 misses and 60%. Only deterministic synthetic examples are used. Invalid samples stop before scoring.
@@ -70,4 +70,10 @@ Case 011 separates an incorrect denominator from changing wave frequencies and a
 
 37 Python and 40 JavaScript tests passed. Chromium and WebKit completed the offline walkthrough and targeted M10 progress checks. All 21 Chromium axe scans reported no violations. Inspected phone and desktop screenshots. Device emulation cannot verify physical iOS, VoiceOver or learner understanding. These remain open.
 
-Next planned milestone is M11 The Unstable Brain.
+## M11 The Unstable Brain
+
+Case 012 contrasts a sign error with instability during correct SGD. The hand-calculated downhill step reduces loss from 4 to 1. Four CPU PyTorch runs use identical starting parameters. The 0.1 run ends with validation loss near 0.0831 after twelve updates. The 1.5 run destabilises and the extreme proposal is rejected before the first update. One deliberately inactive unit supports gradient inspection.
+
+41 Python and 44 JavaScript tests passed with CPU PyTorch 2.16.0. Chromium and WebKit completed the full offline walkthrough and targeted checks of the training chart and activation history. All 23 Chromium axe scans reported no violations. Inspected phone and desktop screenshots. Physical iOS, VoiceOver and learner trials remain open. The browser replays recorded training and evaluates the scalar edit locally.
+
+Next planned milestone is M12 Inside the Black Box.

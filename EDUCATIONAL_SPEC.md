@@ -35,3 +35,5 @@ M8 starts with two binary switches. Trace list indexing before selecting NumPy c
 M9 separates one surprising event from evidence about a group. Start with two equally likely outcomes, explain cancellation, then hand-check frequencies and a two-window loss. Repairing the evaluator changes no forecasts. A separate calibration step changes probabilities and must be checked independently.
 
 M10 introduces distributions as counts of calm and rough readings. Keep the warning rule fixed and separate the monitoring bug, changing input mix and changing outcome relationship. Use the same score from different scenarios to motivate further evidence. Ask the learner to choose a trigger, explain a false alarm and design a check.
+
+M11 begins with a single position dial and a bowl of squared losses. Predict the opposite-direction case before inspecting automatic differentiation. Trace one update and test an edit against independent starting positions. Then change only the learning rate, inspect every unit over time and justify a further controlled experiment.

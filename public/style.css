@@ -1038,3 +1038,26 @@ td {
 .tide.partial span {
   background: repeating-linear-gradient(45deg, #f9bb59 0 5px, #89532b 5px 10px);
 }
+.hero.arm {
+  background:
+    linear-gradient(90deg, #101728 46%, transparent 71%),
+    url(arm.svg) right center / auto 100% no-repeat,
+    #101728;
+}
+.arm h1 {
+  max-width: 51%;
+  font-size: clamp(34px, 4vw, 60px);
+}
+@media (max-width: 680px) {
+  .hero.arm {
+    background:
+      linear-gradient(0deg, #101728 46%, transparent 68%),
+      url(arm.svg) center top / 100% auto no-repeat,
+      #101728;
+    padding-top: 56%;
+  }
+  .arm h1,
+  .hero.arm p {
+    max-width: none;
+  }
+}

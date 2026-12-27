@@ -23,3 +23,5 @@ M8 records at most application. A4 needs a verified selection, B4 both summary v
 M9 caps evidence at application. A4 requires a verified loss assignment, B4 two frequencies and a hand-scored pair, C4 release of the final comparison after both validation logs, D4 the original output trace and verified repair. Notes require human review. Replaying a known panel cannot establish transfer.
 
 M10 records A4 for a verified guarded division, B4 for two input shares and the provisional score, C4 for all four simulations with reports received and a passing repair, and D4 for tracing the original and repairing it. Completion also needs a selected trigger and written reasoning for review. Free mode remains unassessed.
+
+M11 records A4 for an update passing all scalar controls, B4 for loss, signed gradient and new weight, C4 for all rate logs plus identifying the persistently silent unit, and D4 for the original trace and a verified repair. Written rate justification and proposed bias experiment need human review. Recording inspection provides no evidence of independent PyTorch implementation.
