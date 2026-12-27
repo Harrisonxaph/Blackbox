@@ -16,7 +16,7 @@ Load online once and let the service worker finish caching. Reopen the same URL 
 
 ## Scope
 
-M0 through M7. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, a two-key dictionary update in M3, a denominator assignment in M4, a score-list assignment in M5, or three pipeline assignments in M6 and M7. No general Python runtime, usage tracking or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
+M0 through M8. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, a two-key dictionary update in M3, a denominator assignment in M4, a score-list assignment in M5, three pipeline assignments in M6 and M7, or one column-list assignment in M8. No general Python runtime, usage tracking or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
 
 ## M2 · False Alarm
 
@@ -61,3 +61,7 @@ Open **Case Library → Start The Broken Pipeline**. Case 008 follows a lunar la
 NumPy runs during development to fit the model and produce independent controls. All learner calculations run locally without a Python download.
 
 [Desktop desk](docs/lunar1440.png) · [Phone desk](docs/lunar390.png) · [Error comparison](docs/outlier390.png)
+
+## M8 · The Wrong Clue
+
+Open **Case Library → Start The Wrong Clue**. Investigate why a kart skid detector fails when track lights reverse. Follow the fitted question, shuffle each feature, then edit a Python list to remove one input and compare refits. All experiments work from bundled synthetic data offline.

@@ -25,3 +25,5 @@ M6 centres each heat reading by subtracting an arithmetic mean. Eight eligible t
 M7 converts 30,000 cm to 300 m. Speed 5 on a 0–20 range becomes 0.25. Height 300 on a 100–500 range becomes (300 − 100) ÷ 400 = 0.5. Applying the fitted rule gives 2 + 4 × 0.25 + 8 × 0.5 = 7 kg. A zero range is undefined for min–max scaling. Never fit a new range on validation or silently clip out-of-range readings.
 
 The four repaired estimates [7, 6, 9, 14] kg have signed errors [−1, 1, 1, −1] kg. MAE averages magnitudes and MSE averages squares. The baseline values are 1 kg and 1 kg². Changing only the final observation produces a −7 kg error. MAE becomes 10 ÷ 4 = 2.5 kg and MSE becomes 52 ÷ 4 = 13 kg². Compare each with its own baseline because they have different dimensions.
+
+M8 subtracts shuffled accuracy from baseline accuracy in percentage points. Beacon drops of 60, 40, 40, 60 and 40 sum to 240. Dividing by five gives 48 points. Maximum minus minimum gives a 20-point range. These five repeats describe sensitivity to ordering on one validation panel. They do not measure sampling uncertainty.

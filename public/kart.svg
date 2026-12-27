@@ -1,0 +1,27 @@
+<svg viewBox="0 0 560 390" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081424"/><stop offset="1" stop-color="#236174"/></linearGradient>
+<linearGradient id="car" x2=".3" y2="1"><stop stop-color="#ffeb94"/><stop offset=".45" stop-color="#ffac29"/><stop offset="1" stop-color="#bf460d"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#ffb430" stop-opacity=".7"/><stop offset="1" stop-color="#ffa520" stop-opacity="0"/></radialGradient>
+<g id="tyre"><rect width="68" height="78" rx="18" fill="#060b17" stroke="#455468" stroke-width="3"/><ellipse cx="9" cy="39" rx="13" ry="36" fill="#253041"/><ellipse cx="8" cy="39" rx="8" ry="23" fill="#0b121e"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H560V390H0z"/>
+<path fill="#102535" d="M0 100l126 20 61-28 92 42 139-22 142-39v150H0"/>
+<path fill="#203044" d="M0 180L560 143V390H0"/>
+<path d="M0 180L560 143M40 383L285 168M560 355L388 158" stroke="#60d8ec" stroke-width="4" fill="none"/>
+<path d="M0 180L560 143" stroke="#c1edf6" stroke-dasharray="16 24" stroke-width="10"/>
+<path d="M457 163V69" stroke="#07111d" stroke-width="12"/><circle cx="457" cy="65" r="85" fill="url(#light)"/><rect x="436" y="46" width="42" height="43" rx="9" fill="#18202c"/><circle cx="457" cy="66" r="15" fill="#ffb623"/><circle cx="457" cy="66" r="9" fill="#fff3ac"/>
+<g transform="translate(144 95) rotate(-8 178 130)">
+<ellipse cx="175" cy="199" rx="163" ry="30" fill="#091322"/>
+<use href="#tyre" x="85" y="57"/><use href="#tyre" x="250" y="57"/>
+<path fill="#0a1422" d="M38 169L112 93H276L304 176Z"/>
+<path fill="url(#car)" d="M89 66V47H293V68H247L215 118H141L132 66Z"/>
+<path fill="#172839" d="M118 140L145 57H214L240 140Z"/>
+<circle cx="177" cy="56" r="43" fill="#e1faff"/><path fill="#0b172a" d="M135 41H214L203 72H145Z"/><path stroke="#4cdce9" stroke-width="6" d="M139 46H210"/>
+<use href="#tyre" x="21" y="129"/><use href="#tyre" x="255" y="129"/>
+<path fill="url(#car)" d="M72 173L126 109H219L267 174L220 201H113Z"/>
+<path fill="#131e2c" d="M121 126H219L203 153H137Z"/>
+<path stroke="#60f4fa" stroke-width="7" d="M105 149L137 161M235 149L204 161"/>
+<path fill="url(#car)" d="M25 181H315V206L206 218H109L25 203Z"/>
+<path fill="#101825" d="M68 188H272L232 202H98Z"/>
+</g></svg>

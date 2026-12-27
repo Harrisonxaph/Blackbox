@@ -480,3 +480,74 @@ test("Outlier error and input compatibility", () => {
   ])
     assert.throws(() => pipe.errors(p, y));
 });
+
+import * as clue from "../public/clue.js";
+import circuit from "../public/clue.json" with { type: "json" };
+test("tree replay agrees with all sklearn refits", () => {
+  for (const model of circuit.models) {
+    assert.deepEqual(
+      [circuit.valid, circuit.swap].map(
+        (x) => clue.score(x, model).predictions,
+      ),
+      model.predictions,
+    );
+  }
+  for (const rows of [[], [[1]], circuit.valid.map(() => [null, 1])])
+    assert.throws(() => clue.score(rows));
+});
+test("ten permutations agree with recorded scorer", () => {
+  assert.deepEqual(
+    [0, 1].map((j) => clue.trial(j).drops),
+    circuit.drops,
+  );
+  assert.equal(clue.trial(0).mean, 48);
+  assert.equal(clue.trial(1).max, 0);
+});
+test("selection requires valid Python indexes and a single assignment", () => {
+  for (const body of [
+    "cols = []",
+    "cols = [1,1]",
+    "cols=[2]",
+    "cols=[1];print(1)",
+    "cols=[1,0]",
+    "cols = [0.1]",
+  ])
+    assert.throws(() => clue.parse(body));
+  assert.deepEqual(clue.parse("cols=[ 1 ]").features, ["low_grip"]);
+});
+test("clue completion tied to tested edit, both experiments and valid math", () => {
+  const c = {
+    notes: {
+      prediction: "a",
+      diagnosis: "b",
+      explanation: "c",
+      mean: "48",
+      width: "20",
+    },
+    traced: true,
+    mode: 2,
+    experiments: [],
+    tests: [],
+    step: 0,
+  };
+  clue.initialize(c);
+  const act = (a) => clue.action(c, a);
+  act("clueTests");
+  assert.equal(c.tests[0].ok, false);
+  c.body = c.notes.edit = "cols=[1]";
+  act("clueTests");
+  act("logClue");
+  act("clueFinish");
+  assert.equal(c.done, false);
+  act("column1");
+  act("logClue");
+  act("clueFinish");
+  assert.equal(c.done, true);
+  clue.restore(c);
+  assert.equal(c.done, true);
+  c.body = c.notes.edit = "cols=[0]";
+  clue.restore(c);
+  assert.equal(c.done, false);
+  c.repeat = 5;
+  assert.throws(() => clue.restore(c));
+});

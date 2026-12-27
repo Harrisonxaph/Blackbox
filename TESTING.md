@@ -47,3 +47,7 @@ Check exact duplication, different shifts for the same robot, time boundaries, e
 Install NumPy in the development environment (tested with 2.3.5) and run `python pipeline.py` to recreate the recorded controls. With NumPy and Pandas installed, `npm test` runs 25 Python and 28 JavaScript tests. The four NumPy reference tests explicitly skip without NumPy. Check all eight transformation combinations against the fixture, matching units and fresh inputs, shape and schema violations, missing readings, zero variance and the outlier control.
 
 The browser walkthrough exercises all six input probes, calculation feedback, the original and corrected trace outputs, partial repair rejection, four controlled configurations, metric feedback, reload and reset. The incident value is checked against the NumPy fixture. Viewport tests cover the lunar desk and outlier view. Both receive Chromium axe scans.
+
+## M8 additions
+
+Run python clue.py with scikit-learn 1.8.0 and NumPy 2.3.5. Compare the committed fixture and run npm test. Four new Python tests skip without scikit-learn. Check preservation of the untouched column and the shuffled multiset, repeated score drops, input guards, all three fits and both validation panels. Node tests check replay, selection syntax, attempt integrity and arithmetic. The offline browser sequence exercises both feature logs, incorrect and corrected answers, repair rejection, edited trace, completion, reload and reveal reset. Check kart and shuffle layouts at all existing widths and scan both with axe.
