@@ -808,6 +808,70 @@ async function run(engine, executablePath) {
     await click("reset");
     await go("Repair");
     assert.doesNotMatch(await content(), /Verified reference/);
+    await go("Cases");
+    await click("brain");
+    await layouts("arm");
+    await audit();
+    await p.click("main .primary");
+    await p.click("main .primary");
+    await note("loss", "4");
+    await note("gradient", "4");
+    await note("updated", "2");
+    await click("brainMath");
+    assert.match(await content(), /Double the signed error/);
+    await note("gradient", "-4");
+    await click("brainMath");
+    assert.match(await content(), /calculations agree/);
+    await note("prediction", "The output is zero so loss rises.");
+    await go("Debugger");
+    for (let i = 0; i < 7; i++) await click("step");
+    assert.match(await content(), /First divergence/);
+    await note("diagnosis", "Adding the gradient moves uphill.");
+    await go("Repair");
+    await click("brainTests");
+    assert.match(await content(), /Review the update/);
+    await note("edit", "updated = weight - rate * gradient");
+    await click("brainTests");
+    assert.match(await content(), /Update checks passed/);
+    await click("inspect");
+    for (let i = 0; i < 7; i++) await click("step");
+    assert.match(await content(), /Output · 2.0 · new loss 1/);
+    await go("Model");
+    await click("later");
+    await click("earlier");
+    for (const i of [0, 1, 2, 3]) {
+      await click("rate" + i);
+      if (i !== 3) await click("lastFrame");
+      await click("logBrain");
+      if (i === 1) {
+        await p.getByText("Inspect activation history").click();
+        assert.match(await content(), /Positive outputs out of five/);
+        await p.getByText("Inspect activation history").click();
+        await layouts("training");
+        await audit();
+      }
+    }
+    assert.match(await content(), /Nonfinite proposed update/);
+    await note("unit", "1");
+    await click("brainFinish");
+    assert.match(await content(), /Find the unit/);
+    await note("unit", "3");
+    await note(
+      "explanation",
+      "Try 0.1 again. Change only the third bias to see whether its activation becomes positive.",
+    );
+    await click("brainFinish");
+    assert.match(await content(), /Case saved/);
+    await p.reload();
+    await p.waitForSelector('[data-action="brainFinish"]');
+    assert.match(await content(), /Completed/);
+    await go("Repair");
+    for (let i = 0; i < 4; i++) await click("hint");
+    assert.match(await content(), /Verified reference/);
+    await p.click("#settings");
+    await click("reset");
+    await go("Repair");
+    assert.doesNotMatch(await content(), /Verified reference/);
     assert.deepEqual(errors, []);
     console.log(engine.name(), "passed");
   } finally {

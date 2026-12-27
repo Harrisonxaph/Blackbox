@@ -1,3 +1,4 @@
+import * as brain from "./brain.js";
 import * as drift from "./drift.js";
 import * as flare from "./flare.js";
 import * as clue from "./clue.js";
@@ -55,6 +56,12 @@ const pages = {
   Settings: "Settings",
 };
 const casesById = {
+  11: {
+    title: "012 · The Unstable Brain",
+    engine: brain,
+    page: brain.page,
+    prefix: "brain",
+  },
   10: {
     title: "011 · The Changing World",
     engine: drift,
@@ -144,7 +151,7 @@ function read(raw) {
           Array.isArray(c[k]) !== Array.isArray(template[k]),
       ) ||
       !Object.hasOwn(pages, c.page) ||
-      ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].includes(c.id) ||
+      ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].includes(c.id) ||
       !Object.hasOwn(modes, c.mode) ||
       !Number.isInteger(c.mode) ||
       !Number.isInteger(c.lesson) ||
@@ -550,6 +557,8 @@ function page() {
         btn("flare", "Start The Confident Liar", "primary") +
         "<h2>011 · The Changing World</h2><p>Audit a coastal warning monitor. Starting archives your current attempt.</p>" +
         btn("drift", "Start The Changing World", "primary") +
+        "<h2>012 · The Unstable Brain</h2><p>Audit a robot arm training run. Starting archives your current attempt.</p>" +
+        btn("brain", "Start The Unstable Brain", "primary") +
         "</section>"
       );
     case "Settings":
@@ -677,6 +686,7 @@ document.addEventListener("click", (e) => {
   if (a === "clue") return fresh(8, 0);
   if (a === "flare") return fresh(9, 0);
   if (a === "drift") return fresh(10, 0);
+  if (a === "brain") return fresh(11, 0);
   if (s.id >= 3) {
     error = feedback = "";
     if (a === "inspect" || a === "proposal") {

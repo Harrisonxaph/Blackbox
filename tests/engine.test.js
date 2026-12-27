@@ -761,3 +761,77 @@ test("only the correct divisor and guard pass the drift workshop", () => {
   c.scenario = 4;
   assert.throws(() => drift.restore(c));
 });
+
+import * as brain from "../public/brain.js";
+import arm from "../public/brain.json" with { type: "json" };
+test("all scalar edits agree with SGD and wrong sign control", () => {
+  for (const s of arm.checks) {
+    assert.equal(brain.parse("updated=weight + gradient * rate")(s), s.broken);
+    assert.ok(
+      Math.abs(brain.parse("updated=weight-rate*gradient")(s) - s.updated) <
+        1e-10,
+    );
+  }
+  assert.equal(brain.steps({ trace: "broken" }).at(-1).output, 0);
+  assert.equal(brain.steps({ trace: "fixed" }).at(-1).output, 2);
+});
+test("reject unsupported edits and stop overflow", () => {
+  for (const body of [
+    "updated = 2",
+    "updated=weight-rate*gradient;print(1)",
+    "weight = updated",
+  ])
+    assert.throws(() => brain.parse(body));
+  assert.throws(
+    () =>
+      brain.parse("updated = weight - rate * gradient")({
+        weight: 1,
+        rate: 1e308,
+        gradient: -10,
+      }),
+    /Nonfinite/,
+  );
+});
+test("activation inspection distinguishes persistent and late silence", () => {
+  for (const run of arm.runs.slice(0, 3))
+    assert.deepEqual(brain.silent(run), [false, false, true]);
+  assert.deepEqual(arm.runs[2].frames.at(-1).active, [0, 0, 0]);
+});
+test("require tested update, logged runs, activity diagnosis and safe replay bounds", () => {
+  const c = {
+    notes: {
+      loss: "4",
+      gradient: "-4",
+      updated: "2",
+      prediction: "p",
+      diagnosis: "d",
+      explanation: "e",
+      unit: "3",
+    },
+    mode: 2,
+    experiments: [],
+    tests: [],
+    traced: true,
+    step: 0,
+  };
+  brain.initialize(c);
+  const act = (a) => brain.action(c, a);
+  act("brainTests");
+  assert.equal(c.tests[0].ok, false);
+  c.body = c.notes.edit = "updated=weight-gradient*rate";
+  act("brainTests");
+  act("brainFinish");
+  assert.equal(c.done, false);
+  for (let i = 0; i < 4; i++) {
+    act("rate" + i);
+    act("lastFrame");
+    act("later");
+    act("logBrain");
+  }
+  assert.equal(c.frame, 0);
+  act("brainFinish");
+  brain.restore(c);
+  assert.equal(c.done, true);
+  c.frame = 1;
+  assert.throws(() => brain.restore(c));
+});

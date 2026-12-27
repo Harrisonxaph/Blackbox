@@ -16,7 +16,7 @@ Load online once and let the service worker finish caching. Reopen the same URL 
 
 ## Scope
 
-M0 through M10. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, a two-key dictionary update in M3, a denominator assignment in M4, a score-list assignment in M5, three pipeline assignments in M6 and M7, one column-list assignment in M8, a loss assignment in M9, or a conditional accuracy assignment in M10. No general Python runtime, usage tracking or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
+M0 through M11. All data are synthetic. CPython 3.12 generated the bundled replays. A limited JavaScript interpreter evaluates edits locally. It accepts a single counter update optionally guarded by one comparison in M1, one score comparison in M2, a two-key dictionary update in M3, a denominator assignment in M4, a score-list assignment in M5, three pipeline assignments in M6 and M7, one column-list assignment in M8, a loss assignment in M9, a conditional accuracy assignment in M10, or one signed weight update in M11. No general Python runtime, usage tracking or network submission of learner inputs. See [architecture](ARCHITECTURE.md) for boundaries and [progress](PROGRESS.md) for outstanding work.
 
 ## M2 · False Alarm
 
@@ -73,3 +73,7 @@ Open **Case Library → Start The Confident Liar**. Compare solar flare warnings
 ## M10 · The Changing World
 
 Open **Case Library → Start The Changing World**. Investigate a coastal warning system. Repair a monitor that counts missing inspections as failures, isolate two kinds of drift and watch the score change when delayed inspections arrive. Set an alert threshold and justify a follow-up check.
+
+## M11 · The Unstable Brain
+
+Open **Case Library → Start The Unstable Brain**. Work through one robot arm update, repair its direction and verify against PyTorch. Compare recordings from a small neural network with four learning rates. Inspect losses, gradients, inactive units and a rejected update. The offline app needs no PyTorch installation.

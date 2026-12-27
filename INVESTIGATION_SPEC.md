@@ -50,3 +50,7 @@ Trace window 11 after predicting its printed contribution. Diagnose the zero sig
 ## Case 011 · The Changing World
 
 Buoy 07 reports a fall from 95% to 35%. Reconstruct rough-water shares, predict and trace the incomplete week, then repair both the divisor and its guard. Compare four scenarios with fixed predictions for each input type. Receive the missing labels and compare complete weeks. Apply a threshold to a one-miss perturbation and a larger decline. Explain why an alert alone cannot justify retraining.
+
+## Case 012 · The Unstable Brain
+
+A robot arm moves away from its goal. Calculate a loss, signed slope and downhill step. Trace the original and repair line 7. Check four examples including a stationary point. Log all four training recordings. Separate a unit inactive throughout from units disabled by a large update. Explain validation performance, the safety stop and a proposed bias intervention.

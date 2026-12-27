@@ -23,3 +23,5 @@ M8 uses a one-question tree so every guess is inspectable. Seed 73 fixes trainin
 M9 keeps all forecast probabilities above 50% in the main case so event probability is also confidence in the favored class. Equal-sized groups hide opposite signed errors. A lookup fitted on earlier windows improves validation and worsens final Brier. Freeze it before comparison and never use the final panel to choose a new correction.
 
 M10 uses groups of five to keep the arithmetic hand-checkable. Two controlled changes each produce 85% accuracy, so the learner needs the conditional rates to distinguish them. Simulated inspections arrive in a biased order. Only complete weeks enter performance alerts. This simple policy can delay detection, so real operations would also need a check on overdue labels.
+
+M11 separates an uphill programming error from instability with correct SGD. The third hidden bias is deliberately negative so one ReLU stays inactive on these inputs. The extreme rate is a numerical guard demonstration. A short full-batch run is reproducible and small enough for offline inspection. It cannot establish an optimal learning rate.
