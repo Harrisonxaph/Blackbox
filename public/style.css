@@ -828,3 +828,44 @@ td {
     linear-gradient(90deg, #55c9df var(--empty), transparent var(--empty)),
     repeating-linear-gradient(45deg, #ffb448 0 3px, #583629 3px 6px);
 }
+.hero.stadium {
+  background:
+    linear-gradient(90deg, #0e1926 43%, transparent 71%),
+    url(stadium.svg) right center / auto 100% no-repeat,
+    #0e1926;
+}
+.stadium h1 {
+  font-size: clamp(35px, 4vw, 60px);
+}
+.curve {
+  max-width: 580px;
+  margin: 20px auto;
+  text-align: center;
+}
+.curve svg {
+  display: block;
+  width: 100%;
+  margin: auto;
+  background: #101620;
+  border-radius: 10px;
+}
+.curve text {
+  fill: #e2ebf5;
+  font: 12px var(--mono);
+}
+.curve figcaption {
+  font-weight: bold;
+  margin: 12px;
+}
+@media (max-width: 680px) {
+  .hero.stadium {
+    background:
+      linear-gradient(0deg, #0e1926 47%, transparent 68%),
+      url(stadium.svg) center top / 100% auto no-repeat,
+      #0e1926;
+    padding-top: 56%;
+  }
+  .hero.stadium p {
+    max-width: none;
+  }
+}

@@ -1,3 +1,4 @@
+import * as memoriser from "./memoriser.js";
 import * as minority from "./minority.js";
 import * as matrix from "./matrix.js";
 import * as alarm from "./alarm.js";
@@ -49,6 +50,12 @@ const pages = {
   Settings: "Settings",
 };
 const casesById = {
+  5: {
+    title: "006 · The Memoriser",
+    engine: memoriser,
+    page: memoriser.page,
+    prefix: "memorise",
+  },
   2: { title: "003 · False Alarm", engine: alarm, page: alarm.alarmPage },
   3: {
     title: "004 · Evidence Matrix",
@@ -102,7 +109,7 @@ function read(raw) {
           Array.isArray(c[k]) !== Array.isArray(template[k]),
       ) ||
       !Object.hasOwn(pages, c.page) ||
-      ![0, 1, 2, 3, 4].includes(c.id) ||
+      ![0, 1, 2, 3, 4, 5].includes(c.id) ||
       !Object.hasOwn(modes, c.mode) ||
       !Number.isInteger(c.mode) ||
       !Number.isInteger(c.lesson) ||
@@ -385,7 +392,7 @@ function register(c) {
                 " / 7</p>",
             )
             .join("")
-    }<details><summary>Evidence · ${c.tests.length} test runs</summary><p>Viewed · ${esc(c.viewed.join(", "))}</p>${Object.entries(
+    }${c.id === 5 ? "<p>Runs · " + esc(c.experiments.join(", ")) + " · Final " + (c.final === undefined ? "unscored" : c.final + "/40 · seed " + c.seed) + "</p>" : ""}<details><summary>Evidence · ${c.tests.length} test runs</summary><p>Viewed · ${esc(c.viewed.join(", "))}</p>${Object.entries(
       c.notes,
     )
       .map(([k, v]) => "<p>" + esc(k) + " · " + esc(v) + "</p>")
@@ -496,6 +503,8 @@ function page() {
         btn("matrix", "Start Evidence Matrix", "primary") +
         "<h2>005 · The Forgotten Minority</h2><p>Audit a mountain rescue detector and repair a Python function. Starting archives your current attempt.</p>" +
         btn("rescue", "Start The Forgotten Minority", "primary") +
+        "<h2>006 · The Memoriser</h2><p>Audit a football predictor with a perfect practice score. Starting archives your current attempt.</p>" +
+        btn("memoriser", "Start The Memoriser", "primary") +
         "</section>"
       );
     case "Settings":
@@ -590,7 +599,9 @@ function advance() {
           ? s.sample === 5
           : s.id === 3
             ? s.step >= 8
-            : s.sample === 1 && s.step >= 4)))
+            : s.id === 4
+              ? s.sample === 1 && s.step >= 4
+              : steps[s.step].output !== null)))
   )
     s.traced = true;
   render();
@@ -615,6 +626,7 @@ document.addEventListener("click", (e) => {
   if (a === "alarm") return fresh(2, 0);
   if (a === "matrix") return fresh(3, 0);
   if (a === "rescue") return fresh(4, 0);
+  if (a === "memoriser") return fresh(5, 0);
   if (s.id >= 3) {
     error = feedback = "";
     if (a === "inspect" || a === "proposal") {

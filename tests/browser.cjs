@@ -366,6 +366,91 @@ async function run(engine, executablePath) {
     await go("Repair");
     assert.doesNotMatch(await content(), /Verified reference/);
     assert.equal(await p.inputValue('[data-note="edit"]'), "total = tp + fp");
+    await go("Cases");
+    await click("memoriser");
+    await layouts("stadium");
+    await audit();
+    await p.click("main .primary");
+    await p.click("main .primary");
+    await click("logRun");
+    await click("size16");
+    await click("logRun");
+    await click("size96");
+    await click("candidate0");
+    await click("logRun");
+    await click("candidate1");
+    await click("logRun");
+    await layouts("curves");
+    await audit();
+    await note("accuracy", "70");
+    await note("gap", "30");
+    await click("gapCheck");
+    assert.match(await content(), /Both calculations agree/);
+    await note("prediction", "2 because it copies training examples.");
+    await go("Debugger");
+    for (let i = 0; i < 10; i++) await click("step");
+    assert.match(await content(), /Printed · 2/);
+    await note(
+      "diagnosis",
+      "Self matches inflate the score. Majority ignores the shot index.",
+    );
+    await go("Model");
+    await click("lockModel");
+    assert.equal(await p.locator('[data-action="finalTest"]').count(), 0);
+    await go("Repair");
+    await click("selectorTests");
+    assert.match(await content(), /Review failed checks/);
+    await note("edit", "scores = test");
+    await click("selectorTests");
+    assert.match(await content(), /test set is unavailable/);
+    await note("edit", "scores = validation");
+    await click("selectorTests");
+    assert.match(await content(), /Selection checks passed/);
+    await click("inspect");
+    for (let i = 0; i < 9; i++) await click("step");
+    assert.match(await content(), /Printed · 1/);
+    await go("Model");
+    await note(
+      "reason",
+      "Seven neighbours gets 34 of 40. Sampling variation can affect the gap.",
+    );
+    await click("lockModel");
+    assert.match(await content(), /Choice locked/);
+    await p.reload();
+    await p.waitForSelector('[data-action="finalTest"]');
+    await click("finalTest");
+    const result = (await content()).match(/Final test · [^\n]+/)[0];
+    await note(
+      "explanation",
+      "Only 40 shots. Tuning here would turn them into validation.",
+    );
+    await click("memoriseFinish");
+    assert.match(await content(), /Case saved/);
+    await p.reload();
+    await p.waitForSelector('[data-action="memoriseFinish"]');
+    assert.ok((await content()).includes(result));
+    assert.equal(await p.locator('[data-action="finalTest"]').count(), 0);
+    await p.click("#settings");
+    const backup = p.waitForEvent("download");
+    await click("export");
+    const lockedFile = await (await backup).path();
+    await click("reset");
+    await p.click("#settings");
+    p.once("dialog", (d) => d.accept());
+    await p.setInputFiles("#import", lockedFile);
+    await p.waitForFunction(() => JSON.parse(localStorage.bb07).current.done);
+    await go("Model");
+    assert.ok((await content()).includes(result));
+    assert.equal(await p.locator('[data-action="finalTest"]').count(), 0);
+    await go("Repair");
+    assert.equal(await p.locator('[data-note="edit"]').count(), 0);
+    await p.click("#settings");
+    await click("reset");
+    await go("Repair");
+    assert.equal(await p.inputValue('[data-note="edit"]'), "scores = training");
+    await p.selectOption("#mode", "3");
+    await go("Model");
+    assert.match(await content(), /Practice only/);
     assert.deepEqual(errors, []);
     console.log(engine.name(), "passed");
   } finally {

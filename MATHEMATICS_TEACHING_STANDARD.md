@@ -17,3 +17,5 @@ For M4 the positive class is an occupied sector. Precision divides hits by alert
 |Sweep|85%|40%|100%|57.1%|5|
 
 The highest accuracy and F1 belong to Scout. Sweep finds both people within the stated budget. No single score establishes safety or the cost of a miss.
+
+M5 uses absolute distance on a single feature and majority votes. Plot accuracy vertically from 0 to 100% and the number of training examples horizontally. The validation denominator stays 40, while the training denominator grows. Compare percentage points across sets. At full size the one-neighbour gap is 100% minus 70%, or 30 points. Seven neighbours scores 77/96 in training and 34/40 on validation. A small negative gap can occur by chance. A single correct prediction changes a 40-shot score by 2.5 points. That increment is not a confidence interval.
