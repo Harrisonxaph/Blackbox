@@ -62,3 +62,7 @@ Audit flight A under the Mixed reference. Predict the unsigned panel output, tra
 ## Case 014 · The Regression
 
 The Night Array stops retaining signal 2 under 1.1. Compare versions using dataset sky-01 and frozen model pulse-4. Trace the boundary check, construct a fixture and assertion, and verify a patch. Rehearse restoring 1.0, match the saved outputs and promote 1.1.1 only after all checks pass. Record the decision and remaining risk. Signal 8 is a pre-existing miss.
+
+## Cases 015 and 016 · Independent Investigator
+
+Whiteout combines a scale error and a strict boundary. A change to equality alone is masked by the incorrect conversion on the three incident pads. Overtime combines signed cancellation with a denominator that counts unfinished matches. Isolate each line with the other unchanged. Each investigation requires two distinct tools, an evidence note, a calculation, an original trace, diagnosis, both controlled trials matching the latest repair, successful regression checks and a separate custom test. Record failures as well as successes.

@@ -37,3 +37,5 @@ M11 uses a prediction equal to its one weight. At weight 1 and target 3 the sign
 M12 uses watt-hours throughout. The model adds 10 Wh, 2 Wh per kilometre and 4 Wh per pack. Under Mixed the means are 3 km and 1 pack. Flight A reconstructs as 20 − 2 + 4 = 22. Under Full loads it becomes 26 − 4 + 0 = 22. Averaging absolute contributions across the four audit flights under Mixed gives 4 Wh for distance and 1 Wh for cargo. Magnitudes discard the direction needed to reconstruct a prediction.
 
 M13 counts 9/10 and 8/10 correct on the same inputs. Subtract the candidate percentage from baseline to obtain a 10 percentage point drop. The inclusive cap admits equality. This aggregate condition is necessary but insufficient when the release also requires a boundary assertion.
+
+M14 checks 450 mm ÷ 10 = 45 cm against a 30 cm inclusive boundary. The arena uses signed errors 3, −3 and 6 with one result pending. The original reports 6/4 = 1.5. Magnitudes alone give 12/4 = 3. Correcting only the denominator gives 6/3 = 2. Together they give 12/3 = 4 minutes. No results means None, while an exact prediction contributes zero.

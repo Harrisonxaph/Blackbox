@@ -1016,6 +1016,109 @@ async function run(engine, executablePath) {
     await note("edit", "return score >= 70");
     await click("regTests");
     assert.match(await content(), /Regression checks passed/);
+    for (const id of ["snow", "game"]) {
+      const snow = id === "snow";
+      await go(snow ? "Challenges" : "Cases");
+      await click(id);
+      assert.equal(await p.inputValue("#mode"), "2");
+      await layouts(id);
+      await audit();
+      await p.click("main .primary");
+      await click("probe0");
+      assert.match(await content(), /two different hypotheses/);
+      await note(
+        "theory",
+        snow
+          ? "The sensor is inaccurate."
+          : "Missing scores affect the average.",
+      );
+      await note(
+        "alternative",
+        snow ? "The conversion is wrong." : "Opposite errors cancel.",
+      );
+      await note(
+        "forecast",
+        snow ? "Ruler and sensor disagree." : "One match is pending.",
+      );
+      await click("probe0");
+      await note(
+        "forecast",
+        snow
+          ? "A threshold warning is missing."
+          : "Only three labels are available.",
+      );
+      await click("probe1");
+      await note("answer", snow ? "45" : "4");
+      await click("invMath");
+      assert.match(await content(), /Calculation agrees/);
+      await note(
+        "observed",
+        snow
+          ? "Ruler agrees but warnings are missing."
+          : "Only three finished.",
+      );
+      await go("Debugger");
+      for (let i = 0; i < (snow ? 11 : 13); i++) await click("step");
+      await note(
+        "diagnosis",
+        snow
+          ? "Scale and equality are wrong."
+          : "Signed errors and total count are wrong.",
+      );
+      await go("Repair");
+      await click("invTests");
+      assert.match(await content(), /Review failing/);
+      const fix = snow
+        ? "height = mm / 10\nwarn = height >= 30"
+        : "penalty = abs(error)\nmetric = total / known if known else None";
+      await note("edit", fix);
+      await note("trial", snow ? "Pad C should warn." : "Sum increases.");
+      await click("one0");
+      await note(
+        "trial",
+        snow ? "No changes at the wrong scale." : "Fewer matches in divisor.",
+      );
+      await click("one1");
+      await click("invTests");
+      assert.match(await content(), /Regression checks passed/);
+      await layouts(id + "lab");
+      await audit();
+      await go("Model");
+      await note("custom", snow ? "305" : "-6");
+      await note("expected", snow ? "False" : "3");
+      await click("ownTest");
+      assert.match(await content(), /do not all agree/);
+      await note("expected", snow ? "True" : "4");
+      await click("ownTest");
+      await note(
+        "explanation",
+        "The two changes isolate separate faults. New data still needs review.",
+      );
+      await click("invFinish");
+      assert.match(await content(), /Investigation saved/);
+      await p.reload();
+      await p.waitForSelector('[data-action="invFinish"]');
+      assert.match(await content(), /Completed/);
+      await go("Progress");
+      assert.match(await content(), /Transfer awaiting human review/);
+      await go("Repair");
+      for (let i = 0; i < 4; i++) await click("hint");
+      assert.match(await content(), /Verified reference/);
+      await p.click("#settings");
+      await click("reset");
+      await go("Repair");
+      assert.doesNotMatch(await content(), /Verified reference/);
+      assert.notEqual(await p.inputValue('[data-note="edit"]'), fix);
+      await go("Progress");
+      await p
+        .getByText(snow ? "Archived · Case 015" : "Archived · Case 016", {
+          exact: true,
+        })
+        .first()
+        .click();
+      assert.match(await content(), /Previous work hidden/);
+      assert.ok(!(await p.locator("main").textContent()).includes(fix));
+    }
     assert.deepEqual(errors, []);
     console.log(engine.name(), "passed");
   } finally {

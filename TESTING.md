@@ -71,3 +71,7 @@ With SHAP 0.54.1 installed, run python attribution.py to regenerate the recordin
 ## M13 additions
 
 Install pytest (tested with 9.2.0) and run python regression.py to recreate the recorded controls. Run npm test. Four new Python tests skip without pytest. Verify all three actual pytest outcomes, integer edges, validation, the tolerance tie and all 505 supported operator/threshold pairs. Exercise weak tests, the failing candidate, a neighbouring-score failure, successful patch, blocked promotion, restored decisions, reload, post-promotion edits and independent reset offline. Apply existing layout and axe checks to the dish desk and repair workshop.
+
+## M14 additions
+
+Run python investigator.py to regenerate controls and npm test for Python and Node checks. Compare each stage and result for all four combinations in both incidents. Exercise masking, missing results, invalid input, stale edits, separate interventions, learner checks and imported history. Browser walkthroughs enter through both navigation routes, require predictions, reject faulty work and an incorrect custom expectation, then complete and reload offline. Reset after revealing the reference and expand the matching archive to check that no repair leaks. Apply existing responsive and axe checks to both desks and workshops.
