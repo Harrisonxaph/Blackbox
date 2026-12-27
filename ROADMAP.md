@@ -1,6 +1,6 @@
 # Release gates
 
-M0 through M5 are implemented. M6 through M15 are planned. Every release inherits AGENTS.md, the investigation contract, accessible device checks, provenance and regression tests. Every new mathematical concept needs a worked numerical example, a labelled visual, plain notation, equivalent Python and a professional use and limitation.
+M0 through M6 are implemented. M7 through M15 are planned. Every release inherits AGENTS.md, the investigation contract, accessible device checks, provenance and regression tests. Every new mathematical concept needs a worked numerical example, a labelled visual, plain notation, equivalent Python and a professional use and limitation.
 
 ## M0 — Foundation
 

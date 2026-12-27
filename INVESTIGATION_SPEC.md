@@ -26,3 +26,9 @@ Two of twenty fixed synthetic sectors contain one climber each. Quiet always pre
 ## Case 006 · The Memoriser
 
 A football lab reuses practice results to choose its predictor. Compute the validation share and generalisation gap by hand. Inspect V1 against its training neighbours. Record four controlled configurations. Predict the winning index and follow both comparisons to the printed output. Repair the assigned list while retaining first-wins tie handling. Verify running choices against unseen software controls. Use the best validation count at 96 training shots. Lock the choice before a single final evaluation. Interpret the result without further tuning.
+
+## Case 007 · The Apparent Genius
+
+Predict at 08:00 for unseen robots on days 9–12. A ticket is calculated from the confirmed fault. The later sensor reading arrives at noon. R09 has an exact copied record, R11 has a previous visit and R13 belongs to a later day. Reconstruct the eligible pool, calculate its heat mean and trace the contaminated printout.
+
+Select the training table, measurement and fit scope. Inspect each separation check, then hold the eligible pool and heat feature fixed. Log the combined and training-only means. Explain why the two validation scores coincide, why the original perfect score was unreliable and how to verify the repair beyond this sample.

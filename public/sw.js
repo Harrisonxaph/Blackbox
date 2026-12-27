@@ -1,4 +1,4 @@
-const key = "blackbox-07-v5";
+const key = "blackbox-07-v6";
 self.oninstall = (e) =>
   e.waitUntil(
     caches
@@ -13,6 +13,9 @@ self.oninstall = (e) =>
           "./matrix.js",
           "./minority.js",
           "./memoriser.js",
+          "./genius.js",
+          "./genius.json",
+          "./warehouse.svg",
           "./memoriser.json",
           "./stadium.svg",
           "./minority.json",

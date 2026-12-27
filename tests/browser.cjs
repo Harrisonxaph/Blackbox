@@ -451,6 +451,84 @@ async function run(engine, executablePath) {
     await p.selectOption("#mode", "3");
     await go("Model");
     assert.match(await content(), /Practice only/);
+    await go("Cases");
+    await click("genius");
+    await layouts("warehouse");
+    await audit();
+    await p.click("main .primary");
+    await p.click("main .primary");
+    await p
+      .locator("summary")
+      .filter({ hasText: "Pandas duplicate mask" })
+      .click();
+    await click("setsplitearly");
+    await click("setspliteligible");
+    await audit();
+    for (const [k, v] of Object.entries({
+      copy: "R09",
+      repeat: "R11",
+      future: "R13",
+      mean: "6",
+    }))
+      await note(k, v);
+    await click("auditRows");
+    assert.match(await content(), /All IDs and the training mean agree/);
+    await note("prediction", "4 from the billing ticket");
+    await go("Debugger");
+    for (let i = 0; i < 7; i++) await click("step");
+    assert.match(await content(), /First leak at line 1/);
+    assert.match(await content(), /Output .int. · 4/);
+    await note(
+      "diagnosis",
+      "Robot overlap and later rows leak. Ticket comes from the label. The centre sees new data.",
+    );
+    await go("Repair");
+    await click("leakTests");
+    assert.match(await content(), /Review failed checks/);
+    const clean = 'train = eligible\nfeature = "heat"\nfit = train';
+    await note(
+      "edit",
+      clean.replace("fit = train", "fit = pd.concat([train, valid])"),
+    );
+    await click("leakTests");
+    assert.match(await content(), /Review failed checks/);
+    await note("edit", clean);
+    await click("leakTests");
+    assert.match(await content(), /Pipeline checks passed/);
+    await click("inspect");
+    for (let i = 0; i < 7; i++) await click("step");
+    assert.doesNotMatch(await content(), /First leak/);
+    assert.match(await content(), /Output .int. · 3/);
+    await go("Model");
+    await click("setfeatureheat");
+    await click("logAudit");
+    assert.match(await content(), /Centre · 7/);
+    await click("setscopetrain");
+    await click("logAudit");
+    assert.match(await content(), /Centre · 6/);
+    await layouts("isolation");
+    await note(
+      "explanation",
+      "The threshold moved but no example crossed it. Validate later on new robots.",
+    );
+    await click("leakFinish");
+    assert.match(await content(), /Case saved/);
+    await p.reload();
+    await p.waitForSelector('[data-action="leakFinish"]');
+    assert.match(await content(), /Completed/);
+    await go("Progress");
+    assert.match(await content(), /007 · The Apparent Genius/);
+    await go("Repair");
+    for (let i = 0; i < 4; i++) await click("hint");
+    assert.match(await content(), /Verified reference/);
+    await p.click("#settings");
+    await click("reset");
+    await go("Repair");
+    assert.doesNotMatch(await content(), /Verified reference/);
+    assert.match(
+      await p.inputValue('[data-note="edit"]'),
+      /feature = "ticket"/,
+    );
     assert.deepEqual(errors, []);
     console.log(engine.name(), "passed");
   } finally {
