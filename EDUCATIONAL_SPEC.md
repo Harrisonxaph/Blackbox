@@ -43,3 +43,7 @@ M12 builds from a typical prediction and signed adjustments to mean absolute fea
 M13 uses a ticket scanner to teach a failing assertion, a repair and a reusable pytest fixture. Transfer the reasoning to a telescope where the direction of the comparison differs. Distinguish an ineffective passing test, a real regression and a setup error. Require a release justification that accounts for persistent model errors.
 
 M14 moves responsibility for choosing tools and designing checks to the learner. Each tool requires a predicted observation. A saved alternative hypothesis provides a comparison when interpreting evidence. Optional examples use warehouse masses and bus times. Each independent incident asks for two individual interventions, a combined repair, a new expected result and a written explanation of residual uncertainty.
+
+## Final qualification review
+
+Last Signal combines a decision boundary and a faulty measure. A beginner can revisit a four-line worked example before investigating. Ask the learner to trace a drill, explain how a missed call could still be counted and predict an example where two candidate repairs differ. Then ask what evidence would justify deploying the change. Review the explanation against the actual rows, including remaining missed calls and false alarms. Refer to M2 and M4 if decision logic and recall are confused.

@@ -1,6 +1,6 @@
 # Build 07 review
 
-M0 through M14 implemented. M15 remains planned. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
+M0 through M15 implemented. Physical release review remains open. Six earlier project READMEs reviewed read-only. The main addition is the separation of model output, counting logic and independent verification.
 
 - Beginner and educational review found a need for a distinct transfer defect. The football case now compares a prediction with itself. Foundation examples remain available. No learner study conducted.
 - Engineering, mathematical and scientific review confirmed first divergence at index 2, unchanged inputs, 3 of 5 correct, 2 misses and 60%. Only deterministic synthetic examples are used. Invalid samples stop before scoring.
@@ -94,4 +94,10 @@ Whiteout and Overtime combine two faults each. Learners predict observations, co
 
 53 Python and 57 JavaScript tests passed. Chromium and WebKit passed the full offline walkthrough, including failed repairs, learner checks, reload and archive masking. Chromium axe checks passed. Inspected both desks and workshops at phone and desktop sizes. Emulation leaves physical iOS, VoiceOver and learner trials open. Synthetic checks cover a limited Python subset.
 
-Next planned milestone is M15 Final Qualification.
+## M15 · Final Qualification
+
+Last Signal combines a missed threshold with an inflated recall calculation. Two of fifteen supported policies pass validation. One also handles the disjoint final manifest. The learner can export successful and failed locked audits. Four competency estimates depend on evidence. Independent transfer and written reasoning need human review.
+
+56 Python and 63 JavaScript tests passed. Chromium and WebKit completed the full offline walkthrough including download, local reopening, rejection of malformed files, reload and reset. Chromium axe checks passed. Inspected phone and desktop screenshots and checked the specified emulated widths and landscape. All records are synthetic. No network submission, new dependency or public deployment. The local assessment is inspectable and editable outside the app.
+
+Release sign-off remains open for physical devices, VoiceOver, browser storage eviction and beginner observation. Follow TESTING.md. Check whether a beginner can justify holding a release after seeing the remaining misses and false alarms. No further milestone is scheduled.

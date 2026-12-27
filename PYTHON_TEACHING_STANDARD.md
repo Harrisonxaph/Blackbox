@@ -31,3 +31,5 @@ M12 covers list means, signed numbers, parentheses and abs. Contrast the assignm
 M13 distinguishes assignment from equality and explains def, indented return, Boolean comparisons, assert and AssertionError. Introduce pytest decorators, fixture lookup by parameter name and test discovery. Show how a call pauses an assignment before the return supplies its value. Trace the fixed contract separately from the learner’s editable test.
 
 M14 asks learners to construct two assignments and interpret their execution independently. Offer separate examples for division, units, inclusive comparisons, signed numbers, abs, accumulation, conditional expressions and missing results. Keep trace commentary factual. Record predicted observations before exposing experiment results.
+
+M15 expands a repeated record check into comparison, Boolean operation and conditional increment. Show both Boolean inputs and the running count before and after each update. Explain why equality can accept two False values and how that differs from requiring two True values. Keep optional help separate from the independent trace.

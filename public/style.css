@@ -1172,3 +1172,26 @@ td {
     max-width: none;
   }
 }
+.hero.signal {
+  background:
+    linear-gradient(90deg, #101728 46%, transparent 71%),
+    url(signal.svg) right center / auto 100% no-repeat,
+    #101728;
+}
+.signal h1 {
+  max-width: 51%;
+  font-size: clamp(34px, 4vw, 60px);
+}
+@media (max-width: 680px) {
+  .hero.signal {
+    background:
+      linear-gradient(0deg, #101728 46%, transparent 68%),
+      url(signal.svg) center top / 100% auto no-repeat,
+      #101728;
+    padding-top: 56%;
+  }
+  .signal h1,
+  .hero.signal p {
+    max-width: none;
+  }
+}

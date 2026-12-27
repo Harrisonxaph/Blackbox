@@ -39,3 +39,5 @@ M12 uses watt-hours throughout. The model adds 10 Wh, 2 Wh per kilometre and 4 W
 M13 counts 9/10 and 8/10 correct on the same inputs. Subtract the candidate percentage from baseline to obtain a 10 percentage point drop. The inclusive cap admits equality. This aggregate condition is necessary but insufficient when the release also requires a boundary assertion.
 
 M14 checks 450 mm ÷ 10 = 45 cm against a 30 cm inclusive boundary. The arena uses signed errors 3, −3 and 6 with one result pending. The original reports 6/4 = 1.5. Magnitudes alone give 12/4 = 3. Correcting only the denominator gives 6/3 = 2. Together they give 12/3 = 4 minutes. No results means None, while an exact prediction contributes zero.
+
+In Last Signal, divide genuine detections by genuine emergencies. A count of four hits for three emergencies gives 133.3% on the broken display, outside the possible range for recall. The corrected validation count is two of three. An unchanged fraction can mask different row errors. Inspect the paired outputs. An absent positive denominator makes recall undefined.
